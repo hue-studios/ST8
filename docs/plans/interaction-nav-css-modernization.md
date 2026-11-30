@@ -279,3 +279,7 @@ Sessions 1 and 2 answer both things Beth raised and can go to her as one preview
   not available to the simulator here).
 - **Next session (Haiku 5.5):** on a real iPhone, confirm the glass toolbar clears the home bar, the puck settles on the
   active link after a tap, and a toast appears above the pill; then log pass or fail here.
+- **Real iPhone check (Haiku 5.5 next-session items): all pass.** Phone menu close button stays put while the links scroll,
+  logo wave starts quickly on open, and the glass toolbar checks all pass on the real iPhone.
+- **Follow-up:** the logo wave in the phone menu was too fast, so it is slowed there only: a 3s pulse and a 0.09s stagger
+  between paths (set at the end of `app/assets/scss/layout/_mobileNav.scss`). The header and other logos are unchanged.

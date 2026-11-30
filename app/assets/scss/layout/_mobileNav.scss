@@ -251,3 +251,13 @@ nav#nav-bar.in-left {
 // .page-container.open {
 //   transform: translateX(300px);
 // }
+// Slower logo wave in the phone menu only. Each blue path pulses on a 2s loop, staggered 0.03s apart in
+// LogoName.vue; here the pulse is 3s and the stagger is 0.09s, so the wave reads at a calm pace.
+.mobile-nav-sheet .logo-name .blue-fill {
+  animation-duration: 3s;
+}
+@for $i from 1 through 12 {
+  .mobile-nav-sheet .logo-name .blue-fill:nth-of-type(#{$i}) {
+    animation-delay: ($i - 1) * 0.09s;
+  }
+}
