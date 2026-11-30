@@ -54,7 +54,11 @@ const year = new Date().getFullYear()
         <p class="w-full uppercase"><span class="label">Fax:</span> {{ organization.fax }}</p>
         <p class="w-full uppercase">
           <span class="label">Email:</span>
-          <a :href="'mailto:' + organization.email" target="_blank">{{ organization.email }}</a>
+          <!-- An address has no spaces to wrap at; in the narrow three-column footer (768px) it ran past the column and
+               widened the page. It may break after the @, and anywhere if still too long. -->
+          <a :href="'mailto:' + organization.email" target="_blank" class="[overflow-wrap:anywhere]">
+            <template v-for="(part, i) in (organization.email || '').split('@')" :key="i"><template v-if="i">@<wbr></template>{{ part }}</template>
+          </a>
         </p>
       </div>
       <div

@@ -183,9 +183,13 @@
       @media (min-width: $breakpoint-small) {
         top: calc(50% + 70px);
       }
+      // 800px wide and centred, but never wider than the hero: at exactly 768px a fixed 800px ran 16px past each side
+      // and widened the page.
       @media (min-width: $breakpoint-medium) {
-        width: 800px;
-        left: calc(50% - 400px);
+        width: min(800px, 98%);
+        left: 0;
+        right: 0;
+        margin-inline: auto;
         top: calc(50% + 70px);
       }
       @media (min-width: $breakpoint-large) {
