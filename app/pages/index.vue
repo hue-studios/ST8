@@ -101,6 +101,8 @@ const partnerRows = computed(() => [
   { id: 'developer-total', label: 'Economic Development Agencies', total: developerPartners.value.length },
   { id: 'workforce-total', label: 'Workforce Partners', total: workforcePartners.value.length },
 ])
+// The hero's scroll arrow goes to How We Help, or to the mission when the core services could not be read.
+const firstSection = computed(() => (data.value!.coreServices.length ? '#home__core-services' : '#home__mission'))
 const today = formatDate(nowInNewYork(), 'MMMM do, yyyy')
 
 useShareMeta({
@@ -301,10 +303,12 @@ onBeforeUnmount(() => {
           </div>
         </div>
       </Transition>
-      <div class="absolute home-intro__scroll-icon" data-section="#home__mission" @click.prevent="scrollToSection('#home__mission')">
+      <div class="absolute home-intro__scroll-icon" :data-section="firstSection" @click.prevent="scrollToSection(firstSection)">
         <Icon name="lucide:chevron-down" size="1.5em" />
       </div>
     </div>
+    <!-- How We Help comes first after the hero: the search field and the five core services are the way in. -->
+    <HomeCoreServices :cores="data!.coreServices" />
     <HomeHousingBanner :banner="data!.housingBanner" />
 
     <div id="home__mission" class="w-full flex items-start justify-end flex-col relative">
@@ -322,7 +326,6 @@ onBeforeUnmount(() => {
       </NuxtLink>
       <div id="cropped-overlay" class="absolute" />
     </div>
-    <HomeCoreServices :cores="data!.coreServices" />
     <div
       v-if="homeData.featured_resource"
       id="home__resource"

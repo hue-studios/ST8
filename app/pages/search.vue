@@ -8,8 +8,6 @@ import { SEARCH_MIN_LENGTH } from '#shared/utils/search'
  */
 const route = useRoute()
 const query = computed(() => String(route.query.q ?? '').slice(0, 200))
-const input = ref(query.value)
-watch(query, v => (input.value = v))
 
 const { data, pending, error } = await useFetch<SearchResponse>('/api/search', {
   query: { q: query, limit: 25 },
@@ -24,36 +22,14 @@ useSeoMeta({
   description: 'Search Southern Tier 8 services, programs, news, events, resources and people.',
   robots: 'noindex, follow',
 })
-
-function submit() {
-  const q = input.value.trim()
-  if (q.length >= SEARCH_MIN_LENGTH) navigateTo({ path: '/search', query: { q } })
-}
 </script>
 
 <template>
   <div id="search-page" class="mx-auto w-full max-w-3xl px-4 pt-24 pb-24 md:px-8">
     <h1 class="uppercase navy thin-font tracking-widest text-center mb-8">Search</h1>
 
-    <form role="search" class="flex items-center gap-2" @submit.prevent="submit">
-      <label for="search-page-input" class="sr-only">Search the site</label>
-      <div class="relative min-w-0 flex-1">
-        <Icon name="lucide:search" class="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-navy/50" />
-        <St8Input
-          id="search-page-input"
-          v-model="input"
-          type="search"
-          name="q"
-          autocomplete="off"
-          maxlength="200"
-          placeholder="Tell us what you need…"
-          class="h-12 pl-9 text-base"
-        />
-      </div>
-      <St8Button type="submit" class="h-12 shrink-0">
-        Search
-      </St8Button>
-    </form>
+    <!-- The shared field; this page renders its own list on the server, so it only submits. -->
+    <SearchBar id="search-page-input" :live="false" :initial="query" />
 
     <div class="mt-8">
       <p v-if="!ready" class="text-navy/70">
