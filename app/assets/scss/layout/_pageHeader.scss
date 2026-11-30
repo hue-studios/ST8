@@ -22,7 +22,8 @@
   width: 100%;
   overflow: hidden;
   height: 70px;
-  z-index: 10;
+  // Above the page's own positioned content (the home mission link is z-index 20), so the bar stays on top on phones too.
+  z-index: 60;
 
   // Frosted rather than solid, so the page reads through it as it scrolls under.
   background: rgba($white, 0.72);

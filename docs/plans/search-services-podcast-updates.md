@@ -657,7 +657,37 @@ Session 7 stays marked as passing.**
 - Checked from computed styles, not a screenshot: the browser pane's emulated frame kept changing size, so no
   screenshot confirmed the look. A visual check is still worth one look on a real phone.
 
-Next session (Haiku 5.5): finish the search-services-podcast plan by running the Session 13 launch check on the Vercel preview at desktop and phone widths for the "done when" lines of Sessions 7 to 12, including one screenshot of the home page's phone bar at 375px after scrolling past the hero (the computed-style check could not show the look), confirm Session 12's Ask ST8 flow with `ANTHROPIC_API_KEY` set on Vercel, and report what still fails or is waiting on Peter (the summit recording link, the duplicate `people` record 41, and the TEST podcast drafts).
+**Session 13 launch check, 2026-11-30 (Haiku 5.5, southerntier8.org, origin/master at 804d63c).** The
+Vercel preview list has no preview of `master`; `master` is production, so production was checked.
+The one older Preview deployment is 5 days old and not the current code.
+- **Session 12, Ask ST8 with `ANTHROPIC_API_KEY` set on Vercel: PASSES.** The key is listed on the `st-8`
+  project for Preview and Production (value not shown). `node scripts/ask-check.mjs https://southerntier8.org`
+  returned the expected result on all ten questions: six covered with cited pages, three "not covered",
+  and the hostile one refused with no links. One rerun was stopped after the first full pass.
+- **Session 10, search: PASSES.** `/api/search` returns "Jen Gregory" once (Team, then Gregory Mezey),
+  "broadband" puts Invest first, "CEDS" puts Plan first, and "we need help applying for a grant" puts
+  Build Capacity and Develop at the top.
+- **Session 11, core services: PASSES.** All five anchors (`#plan`, `#develop`, `#connect`,
+  `#build-capacity`, `#invest`) exist on `/economic-development-services`, and the home page tiles link to them.
+- **Session 12 content note:** the housing answer says ST8 "hosts" a Workforce Housing & Infrastructure
+  Summit on November 18 that "will introduce" a strategy. The cited news page is titled "November 18, 2026",
+  and today is 30 November 2026, so the wording looks out of date. The model only repeats the page text,
+  so staff should check the page itself.
+- **Session 7, phone bar at 375px after scrolling past the hero: FAILS.** Screenshot taken at 375px,
+  scrolled to 1600px on the home page. The compact bar is solid white, but the hero's "LEARN MORE" link
+  (`position: absolute`, `z-index: 20`, in the mission block) paints on top of the bar's logo
+  (the bar is `position: fixed`, `z-index: 10`). The link text and its arrow circle show over
+  "SOUTHERN TIER 8". The earlier computed-style check could not see this. Not fixed here.
+- **Fixed 2026-11-30 (Haiku 5.5, uncommitted):** `app/assets/scss/layout/_pageHeader.scss` raised the bar's
+  phone `z-index` from 10 to 60, the value desktop already used. The home mission's "Learn More" link
+  (z-index 20) no longer paints over it. Re-checked on the local dev server at 375px: with the link scrolled
+  directly under the bar, the bar's logo and search icon are clean and `elementFromPoint` returns the bar.
+  Not re-checked on southerntier8.org until this is deployed.
+- **Session 7, desktop (1024px pane): PASSES.** After scrolling to 1095px, the compact bar sits at the top and
+  is the element at the centre of the bar.
+- **Still open, waiting on Peter:** Session 9 (summit recording link, still parked); the duplicate `people`
+  record 41 is already fixed in Directus and the live search shows Jen Gregory once, so that item is closed;
+  the two TEST podcast drafts are still in Directus as drafts.
 
 ---
 
