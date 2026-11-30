@@ -370,9 +370,12 @@ Sessions 1 and 2 answer both things Beth raised and can go to her as one preview
   miss from the live site, which needs this work deployed.
 - **Session 6 live check (Peter, on southerntier8.org): pass.** Searching "nonsense" showed the no-match page with the
   five core-service tiles, and one row (`nonsense`, 2026-11-30 20:00 UTC) appeared under Search Misses in Directus.
-- **Next session (Sonnet 5.5):** build session 7 from the order table, layering Step B. Put `site.css` and the page and
-  component CSS imported by the 36 `<style>` blocks into `@layer legacy`, below utilities. Restore
-  `@import 'tailwindcss'` in `main.css` and drop its unlayered-utilities workaround. Then compare each page type at 375
-  and 1440px against the `dc9aee5` build with the same computed-style comparison session 5 used. Fix every rule where a
-  utility now beats a legacy rule it used to lose to, one page file at a time. Log pass or fail here. Sonnet, not Haiku,
-  because this step changes which rule wins and every difference needs judging.
+- **Next session (Sonnet 5.5):** build session 7 from the order table, layering Step B. In `main.css`, declare
+  `@layer theme, base, vendor, legacy, components, utilities;`, restore `@import 'tailwindcss'` and drop the
+  unlayered-utilities workaround. Put `site.css`, `vue-sonner/style.css` (as `vendor`) and all 38 component `<style>`
+  blocks into their layers: in each block, the `@import`s get `layer(legacy)` and its own rules go inside
+  `@layer legacy { }` (21 blocks have their own rules). The session 5 computed-style comparison is not in the repo, so
+  rebuild it in `scripts/` this time. Then compare the same 21 pages at 375 and 1440px against the `dc9aee5` build. Fix
+  each difference, one page file at a time, where a utility now beats a legacy rule it used to lose to; watch the 15
+  legacy `!important` rules, which now beat utilities' `!` modifier. Log pass or fail here. Sonnet, not Haiku, because
+  this step changes which rule wins and every difference needs judging.
