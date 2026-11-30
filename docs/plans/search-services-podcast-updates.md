@@ -693,9 +693,8 @@ The one older Preview deployment is 5 days old and not the current code.
 - **Next session (Haiku 5.5):** Session 7 is closed, so start with the open items under "Still open, waiting on Peter" and do not re-run the phone-bar check.
 - **Session 7, desktop (1024px pane): PASSES.** After scrolling to 1095px, the compact bar sits at the top and
   is the element at the centre of the bar.
-- **Still open, waiting on Peter:** Session 9 (summit recording link, still parked); the duplicate `people`
-  record 41 is already fixed in Directus and the live search shows Jen Gregory once, so that item is closed;
-  the two TEST podcast drafts are still in Directus as drafts.
+- **Closed (Peter, 2026-11-30):** Session 9 (summit recording link); the duplicate `people` record 41, already
+  fixed in Directus; the two TEST podcast drafts, which stay in Directus as drafts. No open items remain in this plan.
 
 ---
 
