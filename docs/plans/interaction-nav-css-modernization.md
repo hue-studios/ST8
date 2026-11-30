@@ -232,6 +232,7 @@ shows meaningful traffic below that, use `color-mix(in srgb, var(--x) 50%, trans
 | 5 | Sass to CSS, Step A | 2 and 3 landed, so less to convert | medium |
 | 6 | Search: suggestions, miss log, related links | 4 | medium, optional |
 | 7 | Layering, Step B | 5 | ongoing |
+| 8 | Step B check: hover, focus and in-between widths | 7 | small |
 
 Sessions 1 and 2 answer both things Beth raised and can go to her as one preview.
 
@@ -431,4 +432,16 @@ Sessions 1 and 2 answer both things Beth raised and can go to her as one preview
       rule's 0.25s. That is utilities winning as intended.
   - **Not checked:** hover and focus states (the comparison reads the page at rest) and widths other than 375 and
     1440 in the comparison (the nine-width sweep covered which rules apply, not computed values). `pnpm build` passes.
-    Not committed.
+    Committed and pushed as `c770aea` on `master`.
+- **Next session (Sonnet 5.5):** build session 8 from the order table, the check session 7 left open. (1) Run
+  `scripts/compare-computed.mjs` against the `2487834` build (the last one before layering) at the in-between widths:
+  `--widths 450,640,768,1024,1200,1280,1536`. (2) Add a `--states` option that, for each link, button and
+  `[role=button]`, forces `:hover`, then `:focus-visible`, with CDP `CSS.forcePseudoState` and compares that element and
+  its children in both builds. Skip elements that only move when hovered: logo and nav animations mid-transition.
+  (3) Fix each new difference in the page or component file, the same way as session 7: drop a utility that legacy
+  always overrode, narrow one it overrode in part, and keep only changes that are clearly intended. Log each one.
+  `hover:` utilities against legacy `:hover` rules are the likely cases (the header search button's
+  `hover:bg-transparent hover:text-brand` already restates one). Keep the two intended differences from session 7.
+  Log pass or fail here. Sonnet, not Haiku, because each difference is a judgement about which rule should win.
+  Still open from earlier sessions and not part of this one: `var(--curve)` should point at `--ease-curve` when those
+  pages are next touched (session 5), and the real-iPhone checks from session 2.
