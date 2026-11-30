@@ -4,6 +4,7 @@ import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import type { CoreServiceItem, NewsCardItem, PartnerItem, ProgramListItem, ResourceCardItem } from '#shared/types/st8'
 import { PROGRAM_CARD_FIELDS } from '#shared/utils/programs'
+import { HOME_HERO_LINKS } from '#shared/utils/navigation'
 
 type Panel = 'home' | 'active' | 'regional' | 'now'
 
@@ -115,21 +116,10 @@ useShareMeta({
 // The intro's Active / Regional / Now panels. Moving to a higher-numbered panel slides the new one in from the right.
 const LINK_CLASS =
   'green w-full text-center mt-4 tracking-widest uppercase inline-block flex items-center justify-center flex-col link-font'
-const ACTIVE_LINKS = [
-  { to: '/economic-development-initiatives', label: 'Initiatives' },
-  { to: '/economic-development-programs', label: 'Programs' },
-  { to: '/economic-development-services', label: 'Services' },
-]
-const REGIONAL_LINKS = [
-  { to: '/regional-partnerships', label: 'Partnerships' },
-  { to: '/regional-profile', label: 'Profile' },
-  { to: '/regional-organization', label: 'Organization' },
-]
-const NOW_LINKS = [
-  { to: '/regional-news', label: 'News' },
-  { to: '/regional-events', label: 'Events' },
-  { to: '/regional-news/resources', label: 'Resources' },
-]
+// The three links under each panel come from the shared nav list (shared/utils/navigation.ts).
+const ACTIVE_LINKS = HOME_HERO_LINKS.active
+const REGIONAL_LINKS = HOME_HERO_LINKS.regional
+const NOW_LINKS = HOME_HERO_LINKS.now
 const SLIDE_FORWARD = ['uk-animation-slide-right-medium uk-animation-fast', 'uk-animation-slide-left-medium uk-animation-reverse uk-animation-fast'] as const
 const SLIDE_BACK = ['uk-animation-slide-left-medium uk-animation-fast', 'uk-animation-slide-right-medium uk-animation-reverse uk-animation-fast'] as const
 

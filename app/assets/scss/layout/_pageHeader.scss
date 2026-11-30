@@ -20,7 +20,9 @@
   justify-content: center;
   flex-direction: row;
   width: 100%;
-  overflow: hidden;
+  // Not clipped: the menu panels hang below the bar. The bar is fixed, so the logo and New York graphic sliding in
+  // from off-screen over the home hero cannot widen the page. (overflow-x: clip alone clipped the panels in Chrome.)
+  overflow: visible;
   height: 70px;
   // Above the page's own positioned content (the home mission link is z-index 20), so the bar stays on top on phones too.
   z-index: 60;
@@ -203,8 +205,12 @@
   // The nav never shrinks below its headings; when space runs short the New York graphic gives way instead (it
   // has its own overflow), so nothing in the bar overlaps.
   #page-nav {
+    display: none;
     flex: 1 0 auto;
     padding-left: 20px;
+    @media (min-width: $breakpoint-large) {
+      display: flex;
+    }
   }
 
   // Search: an icon on its own at the right of the small-screen bar, icon and label after the nav on large screens.
@@ -302,9 +308,6 @@
 // its label; from 1200px the graphic is back and the search shows only its icon.
 #page-header {
   @media (min-width: $breakpoint-large) and (max-width: $breakpoint-xlarge - 1px) {
-    #page-nav .page-nav__drop-container {
-      padding: 0 18px;
-    }
     .page-header__search {
       margin-right: 16px;
       padding: 0 4px;
@@ -364,16 +367,6 @@
   }
   .new-york-state {
     display: none;
-  }
-  // The dropdowns hang closer to their heading so they still fit inside the shorter bar.
-  #page-nav .page-nav__drop-container {
-    h3:after {
-      height: 12px;
-      bottom: -12px;
-    }
-    .page-nav__drop-links {
-      bottom: -18px;
-    }
   }
 }
 #page-header .logo svg {

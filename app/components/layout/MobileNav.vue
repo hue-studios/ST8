@@ -1,7 +1,21 @@
 <script setup lang="ts">
-// The phone menu: the same full-screen navy panel as before, now on the ST8 sheet wrapper. The burger button (fixed,
-// bottom right) opens it; a tap anywhere on the panel, Escape or a route change closes it.
+import { NAV_EXTRA_LINKS, NAV_GROUPS, visibleLinks } from '#shared/utils/navigation'
+
+// The phone menu: the full-screen navy panel on the ST8 sheet wrapper. The burger button (fixed, bottom right) opens
+// it; a tap anywhere on the panel, Escape or a route change closes it. Its links are the desktop menu's (the shared
+// nav list), grouped under the same headings, with Search first and ARC Opportunities last.
 const open = defineModel<boolean>('open', { default: false })
+
+const hasPodcast = useHasPodcast()
+const groups = computed(() => NAV_GROUPS.map(g => ({ ...g, links: visibleLinks(g.links, hasPodcast.value) })))
+
+// Each row enters a step after the one above it (the stagger in _mobileNav.scss stops at 15 rows), so number them.
+const rows = computed(() => {
+  let n = 1
+  return groups.value.map(g => ({ ...g, step: n++, links: g.links.map(l => ({ ...l, step: n++ })) }))
+})
+const extraStep = computed(() => rows.value.reduce((max, g) => Math.max(max, ...g.links.map(l => l.step)), 0) + 1)
+const delay = (step: number) => ({ transitionDelay: `${0.17 + step * 0.02}s` })
 
 // The staggered entrance in _mobileNav.scss runs on `.in-left`, so add it a frame after the panel mounts.
 const shown = ref(false)
@@ -14,6 +28,14 @@ watch(open, (isOpen) => {
 
 const route = useRoute()
 watch(() => route.fullPath, () => (open.value = false))
+
+// Search hands over to the search panel once this sheet has closed, so the sheet's focus return does not steal focus
+// from the panel's field.
+const { open: searchOpen } = useSearchOpen()
+function openSearch() {
+  open.value = false
+  setTimeout(() => (searchOpen.value = true), 50)
+}
 </script>
 
 <template>
@@ -23,18 +45,23 @@ watch(() => route.fullPath, () => (open.value = false))
     side="left"
     class="mobile-nav-sheet inset-0 h-screen w-full max-w-none border-0 bg-navy p-0 sm:max-w-none"
   >
-    <nav id="nav-bar" :class="{ 'in-left': shown }" @click="open = false">
+    <nav id="nav-bar" aria-label="Main" :class="{ 'in-left': shown }" @click="open = false">
       <LayoutLogoName />
-      <p><NuxtLink to="/economic-development-initiatives/" class="mobile-nav-link">Initiatives</NuxtLink></p>
-      <p><NuxtLink to="/economic-development-programs/" class="mobile-nav-link">Programs</NuxtLink></p>
-      <p><NuxtLink to="/economic-development-services/" class="mobile-nav-link">Services</NuxtLink></p>
-      <p><NuxtLink to="/regional-partnerships" class="mobile-nav-link">Partnerships</NuxtLink></p>
-      <p><NuxtLink to="/regional-profile" class="mobile-nav-link">Regional Profile</NuxtLink></p>
-      <p><NuxtLink to="/regional-news" class="mobile-nav-link">News</NuxtLink></p>
-      <p><NuxtLink to="/regional-events" class="mobile-nav-link">Events</NuxtLink></p>
-      <p><NuxtLink to="/regional-news/resources" class="mobile-nav-link">Resources</NuxtLink></p>
-      <p><NuxtLink to="/regional-organization" class="mobile-nav-link">Organization</NuxtLink></p>
-      <p><NuxtLink to="/how-to-apply" class="mobile-nav-link">ARC Opportunities</NuxtLink></p>
+      <p :style="delay(0)">
+        <button type="button" class="mobile-nav-search" @click.stop="openSearch">
+          <Icon name="lucide:search" class="size-4" aria-hidden="true" />
+          Search
+        </button>
+      </p>
+      <template v-for="group in rows" :key="group.key">
+        <p class="mobile-nav-title" :style="delay(group.step)">{{ group.label }}</p>
+        <p v-for="link in group.links" :key="link.to" :style="delay(link.step)">
+          <NuxtLink :to="link.to" class="mobile-nav-link">{{ link.label }}</NuxtLink>
+        </p>
+      </template>
+      <p v-for="link in NAV_EXTRA_LINKS" :key="link.to" class="mobile-nav-extra" :style="delay(extraStep)">
+        <NuxtLink :to="link.to" class="mobile-nav-link">{{ link.label }}</NuxtLink>
+      </p>
       <div class="absolute tagline">
         <h4>Active</h4>
         <h4>Regional</h4>
@@ -54,6 +81,30 @@ watch(() => route.fullPath, () => (open.value = false))
   transform: none;
   height: 100%;
   min-height: 100vh;
+  // Grouped, the list can be taller than a short phone; `safe` keeps its top reachable instead of cut off.
+  justify-content: safe center;
+  padding: 24px 0;
+}
+.mobile-nav-sheet nav#nav-bar {
+  .mobile-nav-search {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 20px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 999px;
+    color: #fff;
+    font-size: 13px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  p.mobile-nav-title:not(:first-of-type) {
+    margin-top: 18px;
+  }
+  p.mobile-nav-extra {
+    margin-top: 22px;
+  }
 }
 // The sheet's own close button, on navy.
 .mobile-nav-sheet > button {
