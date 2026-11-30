@@ -284,3 +284,5 @@ Sessions 1 and 2 answer both things Beth raised and can go to her as one preview
 - **Follow-up:** the logo wave in the phone menu was too fast, so it is slowed there only: a 3s pulse and a 0.09s stagger
   between paths (set at the end of `app/assets/scss/layout/_mobileNav.scss`). The header and other logos are unchanged.
 - **Next session (Haiku 5.5):** build session 3 from the order table, buttons and link arrows: add the `outline` and `cta` variants to `St8Button`, add `St8LinkArrow`, and replace every `UniversalLinkIcon` and `UniversalPulseIcon` use, so no template uses either and every link and button shows a focus ring when tabbed to.
+- **Session 3 done (Claude Haiku 5.5):** `St8Button` has `outline` and `cta` variants, `St8LinkArrow` replaces every `UniversalLinkIcon` and `UniversalPulseIcon` use (both components removed), and every link and button shows a focus ring when tabbed to. Commit `4c36d47` on `buttons-and-link-arrows`.
+- **Next session (Haiku 5.5):** build session 4 from the order table, search: arrow keys in the panel, the prompts list, the no-match tiles and the type filters on `/search`, then log pass or fail here.
