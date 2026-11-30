@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { NAV_EXTRA_LINKS, NAV_GROUPS, visibleLinks } from '#shared/utils/navigation'
 
-// The phone menu: the full-screen navy panel on the ST8 sheet wrapper. It sits at z 70: above the page header (60), so
-// the header no longer covers the panel's logo and close button, and below the burger (100), which stays its toggle. The burger button (fixed, bottom right) opens
-// it; a tap anywhere on the panel, Escape or a route change closes it. Its links are the desktop menu's (the shared
-// nav list), grouped under the same headings, with Search first and ARC Opportunities last.
+// The phone menu: the full-screen navy panel on the ST8 sheet wrapper. The floating toolbar's Menu button opens it; a
+// tap anywhere on the panel, its close button, Escape or a route change closes it. It sits at z 70, above the page
+// header (60) so the header does not cover its logo and close button, and above the toolbar (40). Its links are the
+// desktop menu's (the shared nav list), grouped under the same headings, with Search first and ARC Opportunities last.
 const open = defineModel<boolean>('open', { default: false })
 
 const hasPodcast = useHasPodcast()

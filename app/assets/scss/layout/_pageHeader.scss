@@ -213,8 +213,12 @@
     }
   }
 
-  // Search: an icon on its own at the right of the small-screen bar, icon and label after the nav on large screens.
+  // Search: icon and label after the nav on large screens. Below 1024px it lives in the floating toolbar instead.
   .page-header__search {
+    display: none;
+    @media (min-width: $breakpoint-large) {
+      display: inline-flex;
+    }
     position: absolute;
     top: 50%;
     right: 12px;

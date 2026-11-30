@@ -84,7 +84,11 @@
   }
   h5#web-designer {
     margin-top: 20px;
-    margin-bottom: 50px;
+    // Clear of the floating toolbar (48px buttons, 12px padding and 12px from the bottom) below 1024px.
+    margin-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+    @media (min-width: $breakpoint-large) {
+      margin-bottom: 50px;
+    }
     a {
       font-size: 10px;
       color: rgba($navy, 1);

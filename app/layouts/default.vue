@@ -16,29 +16,10 @@ const menuOpen = ref(false)
     </div>
 
     <LayoutMobileNav v-model:open="menuOpen" />
-    <!-- The phone menu's button (fixed, bottom right, under 1024px). A real button so it can be reached with Tab, opened
-         with Enter or Space, and announced as "Menu, button, collapsed/expanded"; closing the menu returns focus here. -->
-    <button
-      id="nav-btn"
-      type="button"
-      aria-label="Menu"
-      aria-haspopup="dialog"
-      :aria-expanded="menuOpen"
-      :class="{ open: menuOpen }"
-      @click="menuOpen = !menuOpen"
-    >
-      <span id="nav-icon" aria-hidden="true"><span /> <span /> <span /></span>
-    </button>
-    <div id="mobile-toolbar">
-      <NuxtLink to="/regional-news/">News</NuxtLink>
-      <NuxtLink to="/economic-development-initiatives/">Initiatives</NuxtLink>
-    </div>
+    <!-- Under 1024px: the floating toolbar (Home, News, Initiatives, Search, Menu). -->
+    <LayoutMobileToolbar v-model:menu-open="menuOpen" />
     <LayoutResourceRequestDialog />
     <LayoutSearchDialog />
   </div>
 </template>
 
-<style lang="scss">
-@use '~/assets/scss/layout/mobileNavBtn';
-@use '~/assets/scss/layout/mobileToolbar';
-</style>
