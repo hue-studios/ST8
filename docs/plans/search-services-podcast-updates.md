@@ -685,6 +685,12 @@ The one older Preview deployment is 5 days old and not the current code.
   Not re-checked on southerntier8.org until this is deployed.
 - **Next session (Haiku 5.5):** once `fc31016` is live on southerntier8.org, repeat the 375px phone-bar check
   after scrolling past the hero, with a screenshot of the Learn More overlap area, and mark Session 7 as passing or failing.
+- **Session 7, phone bar at 375px after scrolling past the hero (re-check 2026-11-30, Haiku 5.5, southerntier8.org
+  at f303ce7, which contains fc31016): PASSES.** The live page's inline `#page-header` CSS has `z-index: 60` at all
+  widths. At 375px, scrolled to 1600px, the compact bar (54px, top 0) is the element at the bar's centre and at the
+  logo. The hero's "Learn More About Southern Tier 8" link (z-index 20) sits under the bar; the bar's logo and search
+  icon show with no link text over them. Screenshot of the top bar checked by eye.
+- **Next session (Haiku 5.5):** Session 7 is closed, so start with the open items under "Still open, waiting on Peter" and do not re-run the phone-bar check.
 - **Session 7, desktop (1024px pane): PASSES.** After scrolling to 1095px, the compact bar sits at the top and
   is the element at the centre of the bar.
 - **Still open, waiting on Peter:** Session 9 (summit recording link, still parked); the duplicate `people`
