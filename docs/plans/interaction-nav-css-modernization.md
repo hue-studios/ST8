@@ -368,6 +368,11 @@ Sessions 1 and 2 answer both things Beth raised and can go to her as one preview
   reports no changes. A test miss posted through the local dev server became row 1 with its query and date. A public
   read of `/items/search_misses` gets 403. The test row was then deleted, so the log starts empty. **Not checked:** a
   miss from the live site, which needs this work deployed.
-- **Next session (Haiku 5.5):** once the session 6 commit is live on southerntier8.org, search for nonsense there,
-  confirm one row appears under Search Misses in Directus, delete it, and log pass or fail here. Session 7, layering
-  Step B, comes after it and should be Sonnet 5.5, because each page needs a careful before-and-after check.
+- **Session 6 live check (Peter, on southerntier8.org): pass.** Searching "nonsense" showed the no-match page with the
+  five core-service tiles, and one row (`nonsense`, 2026-11-30 20:00 UTC) appeared under Search Misses in Directus.
+- **Next session (Sonnet 5.5):** build session 7 from the order table, layering Step B. Put `site.css` and the page and
+  component CSS imported by the 36 `<style>` blocks into `@layer legacy`, below utilities. Restore
+  `@import 'tailwindcss'` in `main.css` and drop its unlayered-utilities workaround. Then compare each page type at 375
+  and 1440px against the `dc9aee5` build with the same computed-style comparison session 5 used. Fix every rule where a
+  utility now beats a legacy rule it used to lose to, one page file at a time. Log pass or fail here. Sonnet, not Haiku,
+  because this step changes which rule wins and every difference needs judging.
