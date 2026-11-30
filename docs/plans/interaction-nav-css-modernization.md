@@ -272,3 +272,10 @@ Sessions 1 and 2 answer both things Beth raised and can go to her as one preview
   apart after the tap. The first shows the sheet still sliding in and the wave not yet complete. By the second, the logo is
   fully drawn and every link is in. **Not done:** a real iPhone, and a true short-height device (no SE-class simulator is
   installed; the simulator was only allowed for iPhone 17 and 18 Pro).
+- **Glass toolbar check (Haiku 5.5, iPhone 17 simulator, portrait): partial.** Tapping News moved the page to News and put the
+  active pill on News. The frame was caught mid-slide, so the puck was still settling. **Not checked:** the pill clears the
+  home bar (Safari's own bottom bar covers that area in the simulator, so it can't be judged here), a toast above the pill
+  (no toast trigger was tried), and the desktop-menu tap-open and tap-close (needs a width over 1024px; a landscape iPad is
+  not available to the simulator here).
+- **Next session (Haiku 5.5):** on a real iPhone, confirm the glass toolbar clears the home bar, the puck settles on the
+  active link after a tap, and a toast appears above the pill; then log pass or fail here.
