@@ -393,7 +393,7 @@ useScrollLine({ paths: ['straight-line', 'program-line'] })
   </div>
 </template>
 
-<style lang="scss">
-@use '~/assets/scss/pages/program';
-@use '~/assets/scss/pages/housing';
+<style>
+@import '~/assets/css/pages/program.css';
+@import '~/assets/css/pages/housing.css';
 </style>

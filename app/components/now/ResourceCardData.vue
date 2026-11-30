@@ -53,17 +53,15 @@ function onClick(event: MouseEvent) {
   </a>
 </template>
 
-<style lang="scss">
-@use '~/assets/scss/vars' as *;
-
+<style>
 .resource-card-data {
-  color: $navy;
+  color: var(--color-navy);
   border-radius: 0px;
-  background: $white;
+  background: var(--color-white);
   width: 100%;
   position: relative;
   box-shadow: 0px 2px 15px rgba(0, 0, 0, 0);
-  transition: all 0.25s $curve;
+  transition: all 0.25s var(--ease-curve);
   padding-top: 1.5rem;
   padding-bottom: 1rem;
   .resource-card-data__container {
@@ -73,46 +71,46 @@ function onClick(event: MouseEvent) {
   .resource-card-data__program {
     font-size: 9px;
     line-height: 10px;
-    font-family: $bold-font;
-    color: $green;
+    font-family: var(--font-bold);
+    color: var(--color-brand);
     width: 100%;
-    transition: all 0.25s $curve 0.01s;
+    transition: all 0.25s var(--ease-curve) 0.01s;
     span {
-      color: $darkGrey;
+      color: var(--color-dark-grey);
       display: block;
     }
   }
   .resource-card-data__title {
     font-size: 16px;
     line-height: 20px;
-    transition: all 0.25s $curve 0s;
-    font-family: $bold-font;
-    @media (min-width: $breakpoint-medium) {
+    transition: all 0.25s var(--ease-curve) 0s;
+    font-family: var(--font-bold);
+    @media (min-width: 768px) {
       font-size: 18px;
     }
-    @media (min-width: $breakpoint-large) {
+    @media (min-width: 1024px) {
       font-size: 22px;
       line-height: 22px;
     }
   }
   .resource-card-data__description {
-    transition: all 0.25s $curve 0.02s;
+    transition: all 0.25s var(--ease-curve) 0.02s;
     p {
       font-size: 13px;
     }
   }
   .resource-card-data__link {
     min-height: 30px;
-    transition: all 0.25s $curve 0.03s;
+    transition: all 0.25s var(--ease-curve) 0.03s;
     .link-icon {
       background: none;
-      color: $green;
-      stroke: $green;
+      color: var(--color-brand);
+      stroke: var(--color-brand);
       margin-left: 0px;
     }
   }
   .resource-card-data__description.addBorder {
-    border-top: thin solid $navy;
+    border-top: thin solid var(--color-navy);
   }
   a {
     font-size: 10px;

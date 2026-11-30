@@ -47,12 +47,12 @@ const options = computed(() => ({ resources, programs, initiative })[props.prese
   </Swiper>
 </template>
 
-<style lang="scss">
-// Swiper's own CSS is imported in assets/css/main.css, in a low layer, so the site's Sass and utilities beat it.
-@use '~/assets/scss/layout/swiper';
+<style>
+/* Swiper's own CSS is imported in assets/css/main.css, in a low layer, so the site's Sass and utilities beat it. */
+@import '~/assets/css/layout/swiper.css';
 
-// Swiper 12 draws its arrows as inline SVG; the site's Sass draws them with an icon font's :after (the look on the
-// live site), so hide the SVG and let that stand.
+/* Swiper 12 draws its arrows as inline SVG; the site's Sass draws them with an icon font's :after (the look on the */
+/* live site), so hide the SVG and let that stand. */
 .swiper-button-prev > svg,
 .swiper-button-next > svg {
   display: none;

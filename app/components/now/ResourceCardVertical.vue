@@ -52,6 +52,6 @@ function onFileClick(event: MouseEvent) {
   </div>
 </template>
 
-<style lang="scss">
-@use '~/assets/scss/components/resourceCardVertical';
+<style>
+@import '~/assets/css/components/resourceCardVertical.css';
 </style>

@@ -1,0 +1,106 @@
+.program-card {
+  height: auto !important;
+  /* border: thin solid color-mix(in srgb, var(--color-grey) 20%, transparent); */
+  background: var(--color-white);
+  backdrop-filter: blur(10px);
+  max-width: 840px;
+  .program-card__background {
+    left: 0px;
+    top: 0px;
+    z-index: -1;
+    background-color: var(--color-white);
+  }
+  .progam-card__image {
+    width: 100px;
+    height: 100px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    border-right: thin solid color-mix(in srgb, var(--color-grey) 25%, transparent);
+    /* border-radius: 3px 0px 0px 3px; */
+    background-color: color-mix(in srgb, var(--color-grey) 25%, transparent);
+    filter: grayscale(0.5);
+    z-index: 5;
+    @media (min-width: 640px) {
+      width: 200px;
+      height: 200px;
+    }
+  }
+  .program-card__content {
+    width: calc(100% - 150px);
+    margin-left: 10px;
+    margin-right: 0px;
+    z-index: 5;
+    @media (min-width: 640px) {
+      width: calc(100% - 270px);
+      margin-left: 20px;
+    }
+    @media (min-width: 768px) {
+    }
+    .progam-card__title {
+      font-size: 12px;
+      line-height: 15px;
+      letter-spacing: 0.05em;
+      max-height: 45px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      font-weight: 400;
+      color: var(--color-navy);
+      @media (min-width: 640px) {
+        font-size: 18px;
+
+        line-height: 20px;
+        max-height: 54px;
+      }
+      @media (min-width: 768px) {
+        font-size: 24px;
+        line-height: 25px;
+        max-height: 75px;
+        font-weight: 100;
+        letter-spacing: 0.1em;
+      }
+      @media (min-width: 1024px) {
+        /* font-size: 18px; */
+      }
+    }
+
+    .progam-card__tags {
+      font-size: 8px;
+      letter-spacing: 0.1em;
+      @media (min-width: 640px) {
+        font-size: 10px;
+      }
+      @media (min-width: 768px) {
+        font-size: 12px;
+      }
+      h5 {
+        font-weight: 400;
+      }
+    }
+    .progam-card__description {
+      font-size: 13px;
+      font-weight: 400;
+      @media (min-width: 640px) {
+      }
+      @media (min-width: 768px) {
+      }
+    }
+  }
+  .progam-card__link {
+    width: 40px;
+    @media (min-width: 640px) {
+      width: 50px;
+    }
+    @media (min-width: 768px) {
+    }
+  }
+}
+
+.program-card.blur-bg {
+  .program-card__background {
+    background-color: color-mix(in srgb, var(--color-white) 25%, transparent);
+    backdrop-filter: blur(5px);
+  }
+}

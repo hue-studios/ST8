@@ -243,7 +243,7 @@ useScrollLine({ paths: ['straight-line'] })
   </div>
 </template>
 
-<style lang="scss">
-@use '~/assets/scss/pageStyles';
-@use '~/assets/scss/pages/organization';
+<style>
+@import '~/assets/css/pageStyles.css';
+@import '~/assets/css/pages/organization.css';
 </style>

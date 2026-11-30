@@ -70,8 +70,8 @@ useShareMeta({
   </div>
 </template>
 
-<style lang="scss">
-@use '~/assets/scss/pages/news';
+<style>
+@import '~/assets/css/pages/news.css';
 .list {
   transition: all 0.3s var(--curve);
 }

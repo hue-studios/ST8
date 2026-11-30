@@ -144,28 +144,26 @@
   </div>
 </template>
 
-<style lang="scss">
-@use '~/assets/scss/vars' as *;
-
+<style>
 .logo {
   .cls-1 {
-    fill: $darkBlue;
-    animation: animateBlueFill 5s $curve infinite;
+    fill: var(--color-dark-blue);
+    animation: animateBlueFill 5s var(--ease-curve) infinite;
   }
   .cls-2 {
-    fill: $green;
+    fill: var(--color-brand);
   }
   .cls-3 {
-    fill: $darkBlue;
+    fill: var(--color-dark-blue);
   }
 }
 @keyframes animateBlueFill {
   0%,
   100% {
-    fill: $darkBlue;
+    fill: var(--color-dark-blue);
   }
   50% {
-    fill: rgba($grey, 1);
+    fill: var(--color-grey);
   }
 }
 </style>

@@ -79,16 +79,14 @@
   </div>
 </template>
 
-<style lang="scss">
-@use '~/assets/scss/vars' as *;
-
+<style>
 .logo-name {
   .blue-fill {
-    fill: $darkBlue;
-    animation: animateBlueFill 2s $curve infinite;
+    fill: var(--color-dark-blue);
+    animation: animateBlueFill 2s var(--ease-curve) infinite;
   }
   .green-fill {
-    fill: $green;
+    fill: var(--color-brand);
     transition-delay: 0.12s;
     animation-delay: 0.12s;
   }

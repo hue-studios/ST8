@@ -147,6 +147,6 @@ useScrollLine({ paths: ['straight-line', 'initiatives-line'] })
   </div>
 </template>
 
-<style lang="scss">
-@use '~/assets/scss/pages/initiatives';
+<style>
+@import '~/assets/css/pages/initiatives.css';
 </style>

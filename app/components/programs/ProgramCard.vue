@@ -51,6 +51,6 @@ const image = computed(() => {
   </div>
 </template>
 
-<style lang="scss">
-@use '~/assets/scss/components/programCard';
+<style>
+@import '~/assets/css/components/programCard.css';
 </style>

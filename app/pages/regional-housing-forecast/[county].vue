@@ -110,8 +110,7 @@ useHead(() => ({
   </div>
 </template>
 
-<style lang="scss">
-@use '~/assets/scss/vars' as *;
-@use '~/assets/scss/pageStyles';
-@use '~/assets/scss/pages/housingForecast';
+<style>
+@import '~/assets/css/pageStyles.css';
+@import '~/assets/css/pages/housingForecast.css';
 </style>

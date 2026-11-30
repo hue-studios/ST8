@@ -78,19 +78,13 @@ const label = computed(() => (embed.value?.kind === 'spotify' ? 'Play on Spotify
   <a v-else :href="url" target="_blank" rel="noreferrer" class="video-embed__link">Open {{ title }}</a>
 </template>
 
-<style lang="scss">
-@use '~/assets/scss/vars' as *;
-
+<style>
 .video-embed {
   position: relative;
   width: 100%;
   overflow: hidden;
   border-radius: 4px;
-  background: $navy;
-
-  &--youtube,
-  &--vimeo { aspect-ratio: 16 / 9; }
-  &--spotify { min-height: 152px; background: transparent; }
+  background: var(--color-navy);
 
   .video-embed__frame {
     display: block;
@@ -98,7 +92,6 @@ const label = computed(() => (embed.value?.kind === 'spotify' ? 'Play on Spotify
     height: 100%;
     border: 0;
   }
-  &--spotify .video-embed__frame { border-radius: 12px; }
 
   .video-embed__start {
     position: relative;
@@ -111,11 +104,10 @@ const label = computed(() => (embed.value?.kind === 'spotify' ? 'Play on Spotify
     height: 100%;
     min-height: inherit;
     color: #fff;
-    background: $navy;
+    background: var(--color-navy);
     border-radius: inherit;
     cursor: pointer;
   }
-  &--spotify .video-embed__start { border-radius: 12px; }
 
   .video-embed__poster {
     position: absolute;
@@ -135,7 +127,7 @@ const label = computed(() => (embed.value?.kind === 'spotify' ? 'Play on Spotify
     font-weight: 700;
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    background: $green;
+    background: var(--color-brand);
     border-radius: 999px;
     transition: transform 0.15s ease;
   }
@@ -148,8 +140,15 @@ const label = computed(() => (embed.value?.kind === 'spotify' ? 'Play on Spotify
     opacity: 0.75;
   }
 }
+/* Plain CSS nesting has no `&--suffix`, so the modifiers are written out. They follow the rules above so the
+   Spotify radius still wins over `border-radius: inherit`. */
+.video-embed--youtube,
+.video-embed--vimeo { aspect-ratio: 16 / 9; }
+.video-embed--spotify { min-height: 152px; background: transparent; }
+.video-embed--spotify .video-embed__frame,
+.video-embed--spotify .video-embed__start { border-radius: 12px; }
 .video-embed__link {
-  color: $green;
+  color: var(--color-brand);
   font-weight: 700;
   text-decoration: underline;
 }

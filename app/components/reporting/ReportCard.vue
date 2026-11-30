@@ -37,12 +37,10 @@ const date = computed(() => {
   </div>
 </template>
 
-<style lang="scss">
-@use '~/assets/scss/vars' as *;
-
+<style>
 .report-card {
-  border: thin solid rgba($grey, 0.2);
-  background: rgba($grey, 0.05);
+  border: thin solid color-mix(in srgb, var(--color-grey) 20%, transparent);
+  background: color-mix(in srgb, var(--color-grey) 5%, transparent);
   backdrop-filter: blur(2px);
   max-width: 680px;
   .report-card__content {
@@ -54,9 +52,9 @@ const date = computed(() => {
       align-items: center;
       justify-content: flex-start;
       font-weight: 400;
-      color: $navy;
+      color: var(--color-navy);
       letter-spacing: 0.2em;
-      @media (min-width: $breakpoint-small) {
+      @media (min-width: 640px) {
         font-size: 18px;
         line-height: 20px;
       }
@@ -71,7 +69,7 @@ const date = computed(() => {
     padding: 1rem;
     .parent {
       width: 75px;
-      @media (min-width: $breakpoint-small) {
+      @media (min-width: 640px) {
         width: 150px;
       }
     }
@@ -79,7 +77,7 @@ const date = computed(() => {
       height: 20px;
       width: auto;
       path {
-        fill: $green;
+        fill: var(--color-brand);
       }
     }
   }

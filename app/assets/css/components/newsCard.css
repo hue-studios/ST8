@@ -1,0 +1,106 @@
+.news-card {
+  height: auto !important;
+  border: thin solid color-mix(in srgb, var(--color-grey) 20%, transparent);
+  background: color-mix(in srgb, var(--color-grey) 5%, transparent);
+  backdrop-filter: blur(2px);
+
+  max-width: 840px;
+
+  .news-card__image {
+    margin-top: 0px;
+    height: 100px;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    width: 100px;
+    border-right: thin solid color-mix(in srgb, var(--color-grey) 25%, transparent);
+
+    background-color: color-mix(in srgb, var(--color-grey) 25%, transparent);
+    @media (min-width: 640px) {
+      width: 150px;
+      height: 150px;
+    }
+    @media (min-width: 768px) {
+      /* width: 200px; */
+      /* height: 200px; */
+    }
+    @media (min-width: 1024px) {
+    }
+  }
+  .news-card__content {
+    width: calc(100% - 150px);
+    margin-left: 10px;
+    margin-right: 0px;
+    z-index: 5;
+    @media (min-width: 640px) {
+      width: calc(100% - 150px);
+      margin-left: 20px;
+    }
+    @media (min-width: 768px) {
+      /* width: calc(100% - 290px); */
+    }
+    .news-card__title {
+      font-size: 12px;
+      line-height: 15px;
+
+      max-height: 45px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      font-weight: 400;
+      color: var(--color-navy);
+      @media (min-width: 640px) {
+        font-size: 18px;
+
+        line-height: 20px;
+        max-height: 54px;
+      }
+      @media (min-width: 768px) {
+        font-size: 18px;
+
+        line-height: 20px;
+        max-height: 75px;
+      }
+      @media (min-width: 1024px) {
+        /* font-size: 18px; */
+      }
+    }
+    .news-card__tags {
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      display: none;
+      @media (min-width: 640px) {
+        display: inline-block;
+      }
+      h5 {
+        background: var(--color-brand);
+        border-radius: 9999px;
+        padding: 5px 10px;
+        font-weight: 400;
+        font-size: 8px;
+        width: auto;
+      }
+    }
+    .news-card__date {
+      font-size: 8px;
+    }
+    .news-card__description {
+      display: none;
+      font-size: 13px;
+      line-height: 1.2em;
+      @media (min-width: 640px) {
+      }
+      @media (min-width: 768px) {
+        display: inline-block;
+      }
+    }
+  }
+
+  .news-card__link {
+    width: 40px;
+    @media (min-width: 640px) {
+      width: 50px;
+    }
+  }
+}

@@ -1,0 +1,86 @@
+#events {
+  #events__intro {
+    @media (min-width: 640px) {
+      height: 250px;
+    }
+    @media (min-width: 768px) {
+    }
+    @media (min-width: 1024px) {
+      height: 200px;
+    }
+    h1 {
+      font-size: 42px;
+      line-height: 1.2em;
+      position: relative;
+      margin-top: 70px;
+      @media (min-width: 640px) {
+        font-size: 62px;
+      }
+      @media (min-width: 768px) {
+        margin-top: 0px;
+      }
+    }
+    h1:after {
+      content: '';
+      position: absolute;
+      bottom: 0px;
+      left: 0px;
+      width: 100%;
+      height: 1px;
+      background: var(--color-navy);
+      @media (min-width: 640px) {
+        width: 120%;
+        left: -10%;
+      }
+      @media (min-width: 768px) {
+      }
+    }
+    p {
+      font-size: 14px;
+    }
+  }
+
+  #calendar-loader {
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    z-index: 10;
+    height: 100%;
+    width: 100%;
+    backdrop-filter: blur(6px);
+    img {
+      width: 40px;
+      height: 40px;
+    }
+  }
+  #events__featured-container {
+    max-width: 700px;
+    @media (min-width: 1024px) {
+      border-right: thin solid color-mix(in srgb, var(--color-grey) 50%, transparent);
+    }
+  }
+  #events__featured {
+    height: auto;
+    max-width: 700px;
+    @media (min-width: 768px) {
+      height: 300px;
+    }
+    #title {
+      font-size: 18px;
+      letter-spacing: 0.35em;
+    }
+    .swiper-slide {
+      height: 140px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      @media (min-width: 768px) {
+        height: 200px;
+      }
+    }
+    /* The cards themselves are styled in components/events/EventCard.vue. */
+  }
+  #events__calendar {
+    max-width: 700px;
+  }
+}

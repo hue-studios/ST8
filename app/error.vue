@@ -15,8 +15,8 @@ const props = defineProps<{ error: NuxtError }>()
   </div>
 </template>
 
-<style lang="scss">
-@use '~/assets/scss/layout/mobileNav';
+<style>
+@import '~/assets/css/layout/mobileNav.css';
 #error {
   .link-icon {
     transform: scale(0.8);

@@ -10,7 +10,7 @@ const open = defineModel<boolean>('open', { default: false })
 const hasPodcast = useHasPodcast()
 const groups = computed(() => NAV_GROUPS.map(g => ({ ...g, links: visibleLinks(g.links, hasPodcast.value) })))
 
-// Each row enters a step after the one above it (the stagger in _mobileNav.scss stops at 15 rows), so number them.
+// Each row enters a step after the one above it (the stagger in layout/mobileNav.css stops at 15 rows), so number them.
 const rows = computed(() => {
   let n = 1
   return groups.value.map(g => ({ ...g, step: n++, links: g.links.map(l => ({ ...l, step: n++ })) }))
@@ -18,7 +18,7 @@ const rows = computed(() => {
 const extraStep = computed(() => rows.value.reduce((max, g) => Math.max(max, ...g.links.map(l => l.step)), 0) + 1)
 const delay = (step: number) => ({ transitionDelay: `${0.17 + step * 0.02}s` })
 
-// The staggered entrance in _mobileNav.scss runs on `.in-left`, so add it a frame after the panel mounts.
+// The staggered entrance in layout/mobileNav.css runs on `.in-left`, so add it a frame after the panel mounts.
 const shown = ref(false)
 watch(open, (isOpen) => {
   shown.value = false
@@ -72,24 +72,24 @@ function openSearch() {
   </St8Sheet>
 </template>
 
-<style lang="scss">
-@use '~/assets/scss/layout/mobileNav';
+<style>
+@import '~/assets/css/layout/mobileNav.css';
 
-// The old panel positioned and slid itself (translateX); the sheet does that now, so the nav fills the sheet.
+/* The old panel positioned and slid itself (translateX); the sheet does that now, so the nav fills the sheet. */
 .mobile-nav-sheet nav#nav-bar,
 .mobile-nav-sheet nav#nav-bar.in-left {
   position: relative;
   transform: none;
-  // The nav is the only thing that scrolls, so the sheet's close button (a child of the sheet) stays put.
+  /* The nav is the only thing that scrolls, so the sheet's close button (a child of the sheet) stays put. */
   height: 100%;
   min-height: 0;
   overscroll-behavior: contain;
-  // Grouped, the list can be taller than a short phone; `safe` keeps its top reachable instead of cut off.
+  /* Grouped, the list can be taller than a short phone; `safe` keeps its top reachable instead of cut off. */
   justify-content: safe center;
   padding: 24px 0;
 }
 .mobile-nav-sheet nav#nav-bar {
-  // The logo SVG has no width of its own and filled the panel edge to edge; inset it like the links below it.
+  /* The logo SVG has no width of its own and filled the panel edge to edge; inset it like the links below it. */
   .logo-name svg {
     display: block;
     width: 80%;
@@ -117,7 +117,7 @@ function openSearch() {
     margin-top: 22px;
   }
 }
-// The sheet's own close button, on navy. Above #nav-bar (z-index 100 in _mobileNav.scss), with a 44px tap area.
+/* The sheet's own close button, on navy. Above #nav-bar (z-index 100 in layout/mobileNav.css), with a 44px tap area. */
 .mobile-nav-sheet > button {
   color: #fff;
   z-index: 101;

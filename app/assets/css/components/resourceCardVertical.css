@@ -1,0 +1,43 @@
+.resource-card-vertical {
+  height: 220px;
+  border: thin solid color-mix(in srgb, var(--color-grey) 20%, transparent);
+  background: var(--color-navy);
+  color: var(--color-white);
+  border-radius: 3px;
+  width: 220px;
+  .resource-card__title {
+    font-size: 16px;
+    line-height: 18px;
+
+    @media (min-width: 640px) {
+    }
+    @media (min-width: 768px) {
+      font-size: 16px;
+    }
+    @media (min-width: 1024px) {
+      font-size: 18px;
+    }
+  }
+  .resource-card__title.text-xs {
+    font-size: 12px;
+    line-height: 16px;
+
+    @media (min-width: 640px) {
+    }
+    @media (min-width: 768px) {
+    }
+    @media (min-width: 1024px) {
+      font-size: 16px;
+    }
+  }
+  .resource-card__description {
+    font-size: 13px;
+    @media (min-width: 640px) {
+    }
+    @media (min-width: 768px) {
+    }
+  }
+  a {
+    font-size: 10px;
+  }
+}

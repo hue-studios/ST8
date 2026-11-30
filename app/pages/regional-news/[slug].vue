@@ -117,9 +117,9 @@ useSchemaOrg([
   </div>
 </template>
 
-<style lang="scss">
-@use '~/assets/scss/pages/article';
-// The live page draws the link arrow 35px with a 4px lead-in; the shared icon is 30px.
+<style>
+@import '~/assets/css/pages/article.css';
+/* The live page draws the link arrow 35px with a 4px lead-in; the shared icon is 30px. */
 #article .article__links .link-icon {
   width: 35px;
   height: 35px;

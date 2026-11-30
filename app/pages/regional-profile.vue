@@ -68,9 +68,9 @@ useShareMeta({
   </div>
 </template>
 
-<style lang="scss">
-@use '~/assets/scss/pageStyles';
-@use '~/assets/scss/pages/regional';
+<style>
+@import '~/assets/css/pageStyles.css';
+@import '~/assets/css/pages/regional.css';
 
 iframe#ceds-iframe {
   height: 2000px;

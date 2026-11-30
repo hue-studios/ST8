@@ -1,0 +1,121 @@
+#page-footer {
+  min-height: 500px;
+  box-shadow: 0px 2px 10px color-mix(in srgb, var(--color-black) 10%, transparent);
+  font-weight: 400;
+  background: var(--color-white);
+  @media (min-width: 640px) {
+  }
+  @media (min-width: 1024px) {
+  }
+  .footer-col {
+    max-width: 350px;
+    h4 {
+      font-size: 12px;
+      letter-spacing: 0.3em;
+      border-bottom: thin solid color-mix(in srgb, var(--color-dark-grey) 75%, transparent);
+      color: var(--color-dark-grey);
+      padding-bottom: 5px;
+      margin-bottom: 20px;
+    }
+    a.footer-link {
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      padding-top: 8px;
+      padding-bottom: 8px;
+      margin-bottom: 4px;
+      color: var(--color-dark-grey);
+      font-family: var(--font-bold);
+    }
+    a.footer-link.router-link-exact-active {
+      color: var(--color-brand);
+    }
+    .footer-col__contact-section {
+      margin-bottom: 20px;
+      p {
+        font-size: 12px;
+        letter-spacing: 0.1em;
+        padding-top: 2px;
+        padding-bottom: 2px;
+        margin-bottom: 4px;
+      }
+    }
+    .footer-col__contact-section.location {
+      h5 {
+        font-size: 12px;
+        letter-spacing: 0.1em;
+        padding-top: 2px;
+        padding-bottom: 0px;
+        margin-bottom: 0px;
+      }
+      p {
+        white-space: pre-line;
+        font-size: 12px;
+        letter-spacing: 0.1em;
+        padding-top: 2px;
+        padding-bottom: 2px;
+        margin-bottom: 4px;
+      }
+    }
+    .footer-col__contact-section.social {
+      a {
+        background: var(--color-navy);
+        color: var(--color-brand) !important;
+        cursor: pointer;
+        z-index: 5;
+        svg {
+          fill: var(--color-brand) !important;
+          path {
+            stroke: var(--color-brand);
+          }
+        }
+        svg.instagram {
+          fill: color-mix(in srgb, var(--color-grey) 1%, transparent) !important;
+        }
+      }
+    }
+  }
+  h5#copyright {
+    font-size: 9px;
+
+    color: var(--color-navy);
+    margin-top: 50px;
+  }
+  h5#web-designer {
+    margin-top: 20px;
+    /* Clear of the floating toolbar (48px buttons, 12px padding and 12px from the bottom) below 1024px. */
+    margin-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+    @media (min-width: 1024px) {
+      margin-bottom: 50px;
+    }
+    a {
+      font-size: 10px;
+      color: var(--color-navy);
+      svg {
+        width: 35px;
+        height: auto;
+        display: inline;
+        fill: var(--color-navy);
+        stroke: none;
+        margin-top: -11px;
+        margin-left: 3px;
+        path {
+          transition: all 0.3s linear;
+        }
+        path:nth-of-type(1) {
+          transition-delay: 0.1s;
+        }
+        path:nth-of-type(2) {
+          transition-delay: 0.2s;
+        }
+        path:nth-of-type(3) {
+          transition-delay: 0.3s;
+        }
+      }
+    }
+    a:hover {
+      svg path {
+        fill: #f90;
+      }
+    }
+  }
+}

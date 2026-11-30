@@ -62,6 +62,6 @@ const tags = computed(() => props.item.tags || [])
   </div>
 </template>
 
-<style lang="scss">
-@use '~/assets/scss/components/newsCardVertical';
+<style>
+@import '~/assets/css/components/newsCardVertical.css';
 </style>

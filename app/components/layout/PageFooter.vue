@@ -114,8 +114,8 @@ const year = new Date().getFullYear()
   </div>
 </template>
 
-<style lang="scss">
-@use '~/assets/scss/layout/pageFooter';
+<style>
+@import '~/assets/css/layout/pageFooter.css';
 #extra-link {
   opacity: 0;
   height: 20px;

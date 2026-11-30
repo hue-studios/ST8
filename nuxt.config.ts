@@ -43,16 +43,11 @@ export default defineNuxtConfig({
   // components from their barrel. Pages and feature components use the St8 wrappers, never ui/ directly.
   components: [{ path: '~/components', extensions: ['vue'], ignore: ['ui/**'] }],
 
-  // Tailwind first, then the site's Sass, so the Sass wins ties exactly as it did on the Nuxt 2 site.
-  css: ['~/assets/css/main.css', '~/assets/scss/main.scss', 'vue-sonner/style.css'],
+  // Tailwind first, then the site's own CSS, so it wins ties exactly as the Sass did on the Nuxt 2 site.
+  css: ['~/assets/css/main.css', '~/assets/css/site.css', 'vue-sonner/style.css'],
 
   vite: {
     plugins: [tailwindcss()],
-    css: {
-      preprocessorOptions: {
-        scss: { quietDeps: true },
-      },
-    },
   },
 
   site: {
@@ -101,7 +96,7 @@ export default defineNuxtConfig({
         { rel: 'manifest', href: '/manifest.json', crossorigin: 'use-credentials' as const },
       ],
     },
-    // Pages cross-fade, as on the Nuxt 2 site (`.page-*` in assets/scss/_transitions.scss).
+    // Pages cross-fade, as on the Nuxt 2 site (`.page-*` in assets/css/transitions.css).
     pageTransition: { name: 'page', mode: 'out-in' },
   },
 

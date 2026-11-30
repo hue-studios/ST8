@@ -34,23 +34,21 @@ const asset = useAsset()
   </div>
 </template>
 
-<style lang="scss">
-@use '~/assets/scss/vars' as *;
-
+<style>
 .events__event {
   width: 96%;
-  border: thin solid rgba($grey, 0.2);
-  background: $white;
+  border: thin solid color-mix(in srgb, var(--color-grey) 20%, transparent);
+  background: var(--color-white);
 
   .events__event-image {
     width: 100px;
     height: 100px;
     flex-shrink: 0;
-    background-color: $navy;
+    background-color: var(--color-navy);
   }
 
   .events__event-description {
-    border-left: thin solid rgba($grey, 0.5);
+    border-left: thin solid color-mix(in srgb, var(--color-grey) 50%, transparent);
     padding: 20px;
     font-size: 12px;
     line-height: 1.2em;

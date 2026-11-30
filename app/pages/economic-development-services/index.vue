@@ -286,6 +286,6 @@ const published = (news: { date_published?: string | null, date_updated?: string
   </div>
 </template>
 
-<style lang="scss">
-@use '~/assets/scss/pages/services';
+<style>
+@import '~/assets/css/pages/services.css';
 </style>

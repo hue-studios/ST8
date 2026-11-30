@@ -52,6 +52,6 @@ const date = computed(() => {
   </div>
 </template>
 
-<style lang="scss">
-@use '~/assets/scss/components/newsCard';
+<style>
+@import '~/assets/css/components/newsCard.css';
 </style>

@@ -407,6 +407,6 @@ onBeforeUnmount(() => {
   </div>
 </template>
 
-<style lang="scss">
-@use '~/assets/scss/pages/home';
+<style>
+@import '~/assets/css/pages/home.css';
 </style>

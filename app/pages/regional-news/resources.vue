@@ -63,9 +63,8 @@ useShareMeta({
   </div>
 </template>
 
-<style lang="scss" scoped>
-@use '~/assets/scss/vars' as *;
-@use '~/assets/scss/pages/resources';
+<style scoped>
+@import '~/assets/css/pages/resources.css';
 
 .resources__title-container {
   max-width: 800px;
@@ -75,11 +74,11 @@ useShareMeta({
   line-height: 24px;
   padding-left: 5px;
   padding-right: 15px;
-  border-left: 10px solid $navy;
-  @media (min-width: $breakpoint-medium) {
+  border-left: 10px solid var(--color-navy);
+  @media (min-width: 768px) {
     font-size: 46px;
     line-height: 36px;
-    border-left: 15px solid $navy;
+    border-left: 15px solid var(--color-navy);
   }
   .badge {
     position: absolute;
@@ -88,17 +87,17 @@ useShareMeta({
     width: 20px;
     height: 20px;
     line-height: 20px;
-    background: $navy;
-    color: $green;
+    background: var(--color-navy);
+    color: var(--color-brand);
     font-size: 10px;
-    font-family: $bold-font;
+    font-family: var(--font-bold);
     border-radius: 50%;
     letter-spacing: normal;
   }
 }
 .resources__title-border {
   height: 0px;
-  background: rgba($grey, 0.5);
+  background: color-mix(in srgb, var(--color-grey) 50%, transparent);
 }
 .resource-card-data:nth-of-type(even) {
   background: #eeeeee;

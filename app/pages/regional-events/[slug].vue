@@ -125,8 +125,8 @@ useSchemaOrg([
   </div>
 </template>
 
-<style lang="scss">
-@use '~/assets/scss/pages/event';
+<style>
+@import '~/assets/css/pages/event.css';
 #event .event__links .link-icon {
   margin-left: 4px;
 }

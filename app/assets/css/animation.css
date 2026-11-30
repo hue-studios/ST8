@@ -1,0 +1,51 @@
+/* The UIkit animation classes the templates use (fade, fast, reverse, slide-left, slide-left-small,
+   slide-left-medium, slide-right-medium), cut down from UIkit's animation.scss. */
+
+[class*='uk-animation-'] {
+  animation-duration: 0.5s;
+  animation-timing-function: ease-out;
+  animation-fill-mode: both;
+}
+
+.uk-animation-reverse {
+  animation-direction: reverse;
+  animation-timing-function: ease-in;
+}
+
+.uk-animation-fade {
+  animation-name: uk-fade;
+  animation-duration: 0.8s;
+  animation-timing-function: linear;
+}
+
+.uk-animation-slide-left { animation-name: uk-fade-left; }
+.uk-animation-slide-left-small { animation-name: uk-fade-left-small; }
+.uk-animation-slide-left-medium { animation-name: uk-fade-left-medium; }
+.uk-animation-slide-right-medium { animation-name: uk-fade-right-medium; }
+
+.uk-animation-fast { animation-duration: 0.1s; }
+
+@keyframes uk-fade {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes uk-fade-left {
+  0% { opacity: 0; transform: translateX(-100%); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes uk-fade-left-small {
+  0% { opacity: 0; transform: translateX(-10px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes uk-fade-left-medium {
+  0% { opacity: 0; transform: translateX(-50px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes uk-fade-right-medium {
+  0% { opacity: 0; transform: translateX(50px); }
+  100% { opacity: 1; transform: translateX(0); }
+}

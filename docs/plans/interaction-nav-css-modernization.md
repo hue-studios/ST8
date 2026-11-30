@@ -1,6 +1,6 @@
 # Modernization: finding things, desktop navigation, buttons, and retiring Sass
 
-Status: sessions 1 and 2 built 2026-11-30 (see Progress at the end); 3 to 7 not started. Written 2026-11-30 from Beth's reaction to the home page's
+Status: sessions 1 to 5 built 2026-11-30 (see Progress at the end); 6 and 7 not started. Written 2026-11-30 from Beth's reaction to the home page's
 "How We Help" section ("Love this!", "Shouldn't this be on the top?", "Are you working on new
 buttons?"), her note that the desktop dropdowns are hard to use, and Peter's question about
 leaving SCSS. Follows `search-services-podcast-updates.md`, which built the search this plan
@@ -290,3 +290,47 @@ Sessions 1 and 2 answer both things Beth raised and can go to her as one preview
 - **Item 2 done (Claude Haiku 5.5), on `manage.southerntier8.org`:** `search_prompts` created by `scripts/directus/search-prompts-setup.mjs` (dry run, then `--apply`; schema snapshot saved to `scripts/directus/backups/`). Fields: status, sort, question (required), link (optional). Public read of published rows; staff can create, read, update and delete. No rows seeded. The panel lists the staff prompts first, then the five core need lines, six at a time; the no-match tiles stay core-only. Anonymous read returns 200. **Not checked:** a published row showing in the panel, since no live row was added. Add one in Directus and confirm it appears first. Not committed.
 - **Committed and pushed:** search work in `991ccc0` on `master`.
 - **Next session (Sonnet 5.5):** build session 5 from the order table, Sass to CSS Step A: record the `pnpm build` CSS baseline, move the Sass variables into `main.css`, convert each partial with a script, and compare the emitted CSS with the baseline before any screenshot check. Sonnet, not Haiku, because the comparison and the 39 style blocks need careful checking.
+- **Session 5 done (Claude Sonnet 5.5), Sass to CSS Step A: pass.** No Sass is left. `sass` is out of `package.json` and the
+  `preprocessorOptions` are gone from `nuxt.config.ts`. `main.scss` is now `app/assets/css/site.css`. The partials are in
+  `app/assets/css/{components,layout,pages}/` without the underscore, and the 36 `<style lang="scss">` blocks are plain
+  `<style>` blocks that `@import` them. The fonts moved to `app/assets/css/fonts/`. The variables are in `main.css`:
+  colours and easings in an `@theme static` block (`--color-grey`, `--color-dark-grey`, `--color-dark-blue`, `--color-cyan`,
+  `--color-lime`, `--ease-curve`, `--ease-bounce`, with navy, brand, black and white moved in so they are always
+  emitted), and the three font stacks and the white glow in `:root` (`--font-thin`, `--font-light`, `--font-bold`,
+  `--gradient-white-radial`). They are not theme values, because `--font-thin` would take over the `font-thin` weight
+  utility. Decisions:
+  - `rgba($x, a)` became `color-mix(in srgb, var(--x) a%, transparent)`, not `rgb(from …)`: GA4 was not checked, so
+    this takes the wider browser floor (Safari 16.2). Breakpoints are written as their pixel values, not `theme()`,
+    because each component style block is compiled on its own and would need a `@reference` to see the theme.
+  - Hand fixes: the two `@for` loops written out (phone-menu wave, calendar dots), the housing-forecast table-of-contents
+    sizes worked out, VideoEmbed's `&--` modifiers written out, two `@keyframes` moved out of a rule in `home.css`, and
+    three `drop-shadow((…))` double parentheses removed.
+  - Deleted, not converted: `tailwind.scss`, `layout/_layout.scss` (empty), the `#loading` spinner (nothing renders it),
+    six partials nothing imported (`_logo`, `_mobileHeader`, `_pagePartners`, `_programCardVertical`, `_resourceCard`,
+    `_resourceCardInfo`), two unreferenced font files, and every UIkit animation class except the seven the templates
+    use (`animation.css`).
+  - One specificity fix: Swiper's bullet rules sat under a two-selector parent, which plain nesting wraps in `:is()`
+    and so raises its specificity. They are written out in `layout/swiper.css`.
+  - One intentional change: `--swiper-theme-color` was the literal text `$green` (Dart Sass does not evaluate
+    variables inside custom properties), so it was invalid. It is now the brand colour. It changes nothing on screen,
+    because the site's own rules set the arrow and active-bullet colours.
+  - Left as it was: `var(--curve)` in `transitions.css`, `reporting/index.vue` and `regional-news/index.vue` refers to a
+    custom property that was never defined (the Sass wrote `var(--curve)`, not `$curve`), so those transitions fall
+    back to `ease`. Step A keeps the
+    output the same; point them at `--ease-curve` when those pages are next touched.
+
+  Checked three ways. (1) Each old Sass block from `HEAD`, compiled with Sass, against its new CSS, with nesting
+  lowered by Lightning CSS and compared rule by rule in order: 28 of 37 units (the 36 style blocks and `site.css`)
+  match exactly. Every difference in the other nine was reviewed: the deliberate changes above, rules reordered with no conflicting property, and `:is()`
+  lists whose selectors have the same specificity. (2) `pnpm build` succeeds. (3) The baseline commit and the
+  converted build were served side by side, and headless Chrome compared about 55 computed properties (plus
+  `::before` and `::after`) on every element of 21 pages at 375 and 1440px: home, programs, a program, housing,
+  services, initiatives, an initiative, news, an article, resources, events, an event, the housing forecast, a county,
+  organization, partnerships, profile, how to apply, reporting, `/search?q=broadband` and a 404. The result was 0
+  differences, after normalising colour notation and ignoring logo fills that are mid-animation. One run showed a
+  county page's Community Scale iframe at a different height; it matched on two reruns, so it was load timing. **Not
+  done:** the screenshot pass against production. The comparison above, against the baseline build, replaced it. Not
+  committed.
+- **Next session (Sonnet 5.5):** build session 6 from the order table (optional): search suggestions while typing, the
+  miss log (a Directus collection, so it waits for a yes), and related links on content pages. Session 7, layering
+  Step B, is now unblocked too and can go first if the CSS work matters more.

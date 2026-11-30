@@ -60,16 +60,15 @@ useShareMeta({
   </div>
 </template>
 
-<style lang="scss">
-@use '~/assets/scss/vars' as *;
-@use '~/assets/scss/pageStyles';
+<style>
+@import '~/assets/css/pageStyles.css';
 #reporting {
   #reporting__intro {
     height: 200px;
-    @media (min-width: $breakpoint-small) {
+    @media (min-width: 640px) {
       height: 250px;
     }
-    @media (min-width: $breakpoint-large) {
+    @media (min-width: 1024px) {
       height: 200px;
     }
     h1 {
@@ -77,10 +76,10 @@ useShareMeta({
       line-height: 1.2em;
       position: relative;
       margin-top: 70px;
-      @media (min-width: $breakpoint-small) {
+      @media (min-width: 640px) {
         font-size: 62px;
       }
-      @media (min-width: $breakpoint-large) {
+      @media (min-width: 1024px) {
         margin-top: 0px;
       }
     }
@@ -91,8 +90,8 @@ useShareMeta({
       left: 0px;
       width: 100%;
       height: 1px;
-      background: $navy;
-      @media (min-width: $breakpoint-small) {
+      background: var(--color-navy);
+      @media (min-width: 640px) {
         width: 120%;
         left: -10%;
       }

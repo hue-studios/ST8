@@ -119,6 +119,6 @@ useShareMeta({
   </div>
 </template>
 
-<style lang="scss">
-@use '~/assets/scss/pages/partnerships';
+<style>
+@import '~/assets/css/pages/partnerships.css';
 </style>

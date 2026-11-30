@@ -1758,7 +1758,7 @@
   </div>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 
 #industry-chart {
   width: 100%;

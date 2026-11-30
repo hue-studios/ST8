@@ -1,10 +1,11 @@
 /* Tailwind 4 foundation for the Nuxt 4 port.
 
-   Layer order matters here. The site's ~8,100 lines of Sass are unlayered, and on the Nuxt 2 site they won ties with
+   Layer order matters here. The site's own CSS (site.css and assets/css/*, converted from Sass) is unlayered, and on the Nuxt 2 site it won ties with
    Tailwind 3's utilities by source order and specificity. Tailwind 4 normally puts utilities in a cascade layer, which
-   every unlayered rule then beats outright (an `h3 { margin: 0 }` in the Sass would silently defeat `mb-4`). So theme and
-   preflight stay layered, utilities are imported unlayered, and main.css loads before main.scss: the same ties, the same
-   winners as before. When the Sass is retired this can go back to `@import 'tailwindcss'`. */
+   every unlayered rule then beats outright (an `h3 { margin: 0 }` in that CSS would silently defeat `mb-4`). So theme and
+   preflight stay layered, utilities are imported unlayered, and main.css loads before site.css: the same ties, the same
+   winners as before. Step B of the plan puts that CSS in a `legacy` layer, and then this can go back to
+   `@import 'tailwindcss'`. */
 @layer theme, base, vendor, components, utilities;
 @import 'tailwindcss/theme.css' layer(theme);
 @import 'tailwindcss/preflight.css' layer(base);
@@ -17,7 +18,7 @@
 @import 'swiper/css/navigation' layer(vendor);
 @import 'swiper/css/pagination' layer(vendor);
 
-/* v-calendar's stylesheet, also below the site's Sass: the events page restyles .vc-* classes. */
+/* v-calendar's stylesheet, also below the site's CSS: the events page restyles .vc-* classes. */
 @import 'v-calendar/style.css' layer(vendor);
 
 /* Dark mode follows the `dark` class @nuxtjs/color-mode puts on <html>. It is held on `light` for now. */
@@ -29,8 +30,6 @@
   --color-*: initial;
   --color-transparent: transparent;
   --color-current: currentColor;
-  --color-black: #000;
-  --color-white: #fff;
   --color-gray-100: #f7fafc;
   --color-gray-200: #edf2f7;
   --color-gray-300: #e2e8f0;
@@ -45,10 +44,6 @@
   --color-pink: #fb00da;
   --color-green: #00ff1b;
   --color-yellow: #fff500;
-
-  /* The brand colours the Sass calls $navy and $green (assets/scss/_vars.scss). */
-  --color-navy: #193658;
-  --color-brand: #1accb8;
 
   --breakpoint-xs: 450px;
 
@@ -80,6 +75,33 @@
   --tracking-wide: 0.05em;
   --tracking-wider: 0.1em;
   --tracking-widest: 0.2em;
+}
+
+/* ── Site colours and easings, once the Sass variables ───────────────────────────────────────────────────────────
+   `static` so they are always emitted: the site's own CSS (site.css, the files under assets/css/ and the components'
+   style blocks) reads them with var(), which Tailwind does not see when it decides which theme variables are used. */
+@theme static {
+  --color-black: #000;
+  --color-white: #fff;
+  --color-navy: #193658;
+  --color-brand: #1accb8;
+  --color-cyan: #03b2e9;
+  --color-dark-blue: #013e51;
+  --color-lime: #99e00d;
+  --color-grey: #ccc;
+  --color-dark-grey: #777;
+
+  --ease-curve: cubic-bezier(0.65, 0, 0.45, 1);
+  --ease-bounce: cubic-bezier(0.205, 0.47, 0.36, 1.385);
+}
+
+/* The site's three Proxima Nova stacks and the white glow. Plain custom properties, not theme values: as theme values
+   `--font-thin` and `--font-bold` would turn the font-weight utilities of the same names into font-family ones. */
+:root {
+  --font-thin: 'Proxima Nova W01 Thin', -apple-system, Roboto, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-light: 'Proxima Nova W01 Light', -apple-system, Roboto, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-bold: 'Proxima Nova W01 Regular', -apple-system, Roboto, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --gradient-white-radial: radial-gradient(circle, rgb(255 255 255 / 100%) 70%, rgb(255 255 255 / 0%) 100%);
 }
 
 /* ── shadcn-vue tokens mapped to ST8 ─────────────────────────────────────────────────────────────────────────────
@@ -153,7 +175,7 @@
   --ring: #1accb8;
 }
 
-/* The site's own body colours (navy on white, Proxima Nova Light) are set in assets/scss/main.scss, which wins over
+/* The site's own body colours (navy on white, Proxima Nova Light) are set in assets/css/site.css, which wins over
    this, so shadcn's `bg-background text-foreground` on <body> is deliberately not applied here. */
 @layer base {
   /* Tailwind 4 defaults to currentColor; Tailwind 3 here gave borders the palette's gray-200. */

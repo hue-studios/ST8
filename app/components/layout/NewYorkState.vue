@@ -381,21 +381,19 @@
   </div>
 </template>
 
-<style lang="scss">
-@use '~/assets/scss/vars' as *;
-
+<style>
 .new-york-state {
   .nys-bg {
-    // fill: #001a38;
+    /* fill: #001a38; */
     fill: none;
-    stroke: $navy;
+    stroke: var(--color-navy);
   }
   .st8-bg {
-    fill: $navy;
+    fill: var(--color-navy);
   }
   .st8-outlines {
     fill: none;
-    stroke: $green;
+    stroke: var(--color-brand);
     stroke-linecap: round;
     stroke-linejoin: round;
     stroke-width: 2px;

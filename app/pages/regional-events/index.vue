@@ -157,16 +157,15 @@ useShareMeta({
   </div>
 </template>
 
-<style lang="scss">
-@use '~/assets/scss/vars' as *;
-@use '~/assets/scss/pages/events';
+<style>
+@import '~/assets/css/pages/events.css';
 #events {
   .vc-container {
     max-width: 700px;
     border-radius: 0px;
     border: none !important;
-    border-color: $white !important;
-    font-family: $body-font;
+    border-color: var(--color-white) !important;
+    font-family: var(--font-light);
     background: none;
     width: 100%;
     .vc-pane-container {
@@ -175,12 +174,12 @@ useShareMeta({
       .vc-pane-layout {
         width: 100%;
         max-width: 1200px;
-        @media (min-width: $breakpoint-medium) {
+        @media (min-width: 768px) {
           height: 600px !important;
         }
         .vc-weeks {
           height: 400px !important;
-          @media (min-width: $breakpoint-medium) {
+          @media (min-width: 768px) {
             height: 450px !important;
           }
         }
@@ -209,10 +208,35 @@ useShareMeta({
       }
     }
     .vc-dots {
-      @for $i from 1 through 10 {
-        .vc-dot:nth-of-type(#{$i}) {
-          opacity: 1 - ($i - 1) * 0.05;
-        }
+      .vc-dot:nth-of-type(1) {
+        opacity: 1;
+      }
+      .vc-dot:nth-of-type(2) {
+        opacity: 0.95;
+      }
+      .vc-dot:nth-of-type(3) {
+        opacity: 0.9;
+      }
+      .vc-dot:nth-of-type(4) {
+        opacity: 0.85;
+      }
+      .vc-dot:nth-of-type(5) {
+        opacity: 0.8;
+      }
+      .vc-dot:nth-of-type(6) {
+        opacity: 0.75;
+      }
+      .vc-dot:nth-of-type(7) {
+        opacity: 0.7;
+      }
+      .vc-dot:nth-of-type(8) {
+        opacity: 0.65;
+      }
+      .vc-dot:nth-of-type(9) {
+        opacity: 0.6;
+      }
+      .vc-dot:nth-of-type(10) {
+        opacity: 0.55;
       }
     }
   }
@@ -235,7 +259,7 @@ useShareMeta({
           left: 0px;
           top: 5px;
           height: 10px;
-          background: $navy;
+          background: var(--color-navy);
         }
       }
     }

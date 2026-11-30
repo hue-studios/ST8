@@ -70,6 +70,6 @@ const { open: searchOpen, toggle: toggleSearch } = useSearchOpen()
   </div>
 </template>
 
-<style lang="scss">
-@use '~/assets/scss/layout/pageHeader';
+<style>
+@import '~/assets/css/layout/pageHeader.css';
 </style>
