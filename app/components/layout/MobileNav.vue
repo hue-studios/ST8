@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { NAV_EXTRA_LINKS, NAV_GROUPS, visibleLinks } from '#shared/utils/navigation'
 
-// The phone menu: the full-screen navy panel on the ST8 sheet wrapper. The burger button (fixed, bottom right) opens
+// The phone menu: the full-screen navy panel on the ST8 sheet wrapper. It sits at z 70: above the page header (60), so
+// the header no longer covers the panel's logo and close button, and below the burger (100), which stays its toggle. The burger button (fixed, bottom right) opens
 // it; a tap anywhere on the panel, Escape or a route change closes it. Its links are the desktop menu's (the shared
 // nav list), grouped under the same headings, with Search first and ARC Opportunities last.
 const open = defineModel<boolean>('open', { default: false })
@@ -43,7 +44,7 @@ function openSearch() {
     v-model:open="open"
     title="Menu"
     side="left"
-    class="mobile-nav-sheet inset-0 h-screen w-full max-w-none border-0 bg-navy p-0 sm:max-w-none"
+    class="mobile-nav-sheet z-[70] inset-0 h-screen w-full max-w-none border-0 bg-navy p-0 sm:max-w-none"
   >
     <nav id="nav-bar" aria-label="Main" :class="{ 'in-left': shown }" @click="open = false">
       <LayoutLogoName />
@@ -106,9 +107,17 @@ function openSearch() {
     margin-top: 22px;
   }
 }
-// The sheet's own close button, on navy.
+// The sheet's own close button, on navy. Above #nav-bar (z-index 100 in _mobileNav.scss), with a 44px tap area.
 .mobile-nav-sheet > button {
   color: #fff;
-  z-index: 1;
+  z-index: 101;
+  top: 6px;
+  right: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  opacity: 0.85;
 }
 </style>

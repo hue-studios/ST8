@@ -124,3 +124,8 @@
     }
   }
 }
+// While the menu is open the burger's X (above) would sit beside the menu's own close button, but the open menu makes
+// the rest of the page inert, so it could not be tapped. The menu's own button closes it; the burger steps aside.
+#nav-btn.open {
+  visibility: hidden;
+}
