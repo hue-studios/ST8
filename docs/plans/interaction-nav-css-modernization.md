@@ -1,6 +1,6 @@
 # Modernization: finding things, desktop navigation, buttons, and retiring Sass
 
-Status: proposed, nothing built. Written 2026-11-30 from Beth's reaction to the home page's
+Status: sessions 1 and 2 built 2026-11-30 (see Progress at the end); 3 to 7 not started. Written 2026-11-30 from Beth's reaction to the home page's
 "How We Help" section ("Love this!", "Shouldn't this be on the top?", "Are you working on new
 buttons?"), her note that the desktop dropdowns are hard to use, and Peter's question about
 leaving SCSS. Follows `search-services-podcast-updates.md`, which built the search this plan
@@ -240,3 +240,19 @@ Sessions 1 and 2 answer both things Beth raised and can go to her as one preview
 1. "On the top" is the top of the home page.
 2. "New buttons" are the desktop navigation buttons.
 3. Menus: try instant hover first, with click, tap and keyboard also working.
+
+## Progress
+
+- **Session 1, built (`c683557`).** How We Help is first after the hero, with the shared `SearchBar` (panel,
+  `/search`, home). Checked at 375, 768, 1024 and 1440px: home field results match the panel's, Enter goes to
+  `/search?q=`.
+- **Session 2, built (`06b4005`).** `St8NavMenu` on the desktop bar, `shared/utils/navigation.ts`, grouped phone menu.
+  Checked: keyboard reaches every link, pointer path holds, headings announce as buttons with expanded state. The
+  landscape-iPad tap test used simulated touch events only.
+- **Extras the same day.** Phone menu above the header with one working close button (`118697a`), its logo inset
+  (`6e265e6`), no sideways scroll at 768px from the hero row or footer email (`db49c31`), and the phone toolbar
+  rebuilt as a floating glass pill (Home, News, Initiatives, Search, Menu) with a sliding active puck, search moved
+  off the phone header (`3699adc`, `2e6851d`).
+- **Next session (Haiku 5.5):** once `2e6851d` is live on southerntier8.org, check on a real iPhone and a landscape
+  iPad that the glass toolbar clears the home bar, the puck slides on navigation, a toast appears above the pill,
+  and a tap opens and a second tap closes a desktop-menu heading, then log pass or fail here.
