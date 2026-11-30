@@ -2,7 +2,7 @@
 // Compares the computed styles of two running builds of the site, element by element, in headless Chrome.
 //
 //   node scripts/compare-computed.mjs --a http://localhost:3101 --b http://localhost:3102 [--pages /,/news] \
-//     [--widths 375,1440] [--out report.json] [--settle 2500]
+//     [--widths 375,1440] [--out report.json] [--settle 2500] [--states hover,focus-visible]
 //
 // --a is the baseline build, --b the build under test. For every page and width it loads both, stops every running
 // animation at its start, then reads about 65 computed properties (and the box) of every element under <body>, plus
@@ -11,6 +11,14 @@
 // the root causes first (`ROOT`: a property that differs where a utility and a legacy rule both set it on that
 // element, so the utility now wins), then every difference grouped as `element  property: a → b`, and exits 1 if
 // there are any. --out saves the full report as JSON.
+//
+// --states also checks interaction states. On each page width, for every visible link, button and [role=button], it
+// forces each state in turn with CDP `CSS.forcePseudoState`, runs any CSS transition that starts to its end (so a
+// hover effect is read where it settles, not mid-move), and reads that element and everything inside it in both
+// builds. Differences the page already shows at rest are left out, and the elements with differences are checked
+// again on a fresh load of both builds, so only repeatable ones are reported, as `STATE :hover  element  prop: a → b`.
+// Forced states do not fire events, so hover menus opened by JavaScript are not covered, and rules on siblings
+// (`a:hover + x`) are not read.
 //
 // To compare against an older commit: build it, copy .output somewhere, and serve the two builds side by side
 // (`PORT=3101 node --env-file=.env <copy>/server/index.mjs`, the current build on 3102).
@@ -64,6 +72,9 @@ const settle = Number(args.settle ?? 2500)
 const CHROME = args.chrome ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 const PORT = 9333 + Math.floor(Math.random() * 500)
 
+const INTERACTIVE = 'a, button, [role=button]'
+const states = args.states ? args.states.split(',') : []
+
 const PROPS = [
   'display', 'position', 'top', 'right', 'bottom', 'left', 'z-index', 'float', 'box-sizing',
   'width', 'height', 'min-width', 'max-width', 'min-height', 'max-height',
@@ -85,6 +96,7 @@ const PROPS = [
 const COLLECT = `(() => {
   for (const a of document.getAnimations()) { try { a.pause(); a.currentTime = 0 } catch {} }
   const props = ${JSON.stringify(PROPS)}
+  const pathOf = (el) => { const parts = []; while (el && el !== document.body) { const p = el.parentElement; parts.unshift(el.tagName.toLowerCase() + ':' + [...p.children].indexOf(el)); el = p } return ['body', ...parts].join('>') }
   const read = (cs) => { const o = {}; for (const p of props) o[p] = cs.getPropertyValue(p); return o }
   const out = {}
   const walk = (el, path) => {
@@ -95,7 +107,7 @@ const COLLECT = `(() => {
       const content = ps.getPropertyValue('content')
       return content === 'none' || content === 'normal' ? null : { content, ...read(ps) }
     }
-    out[path] = {
+    ;(window.__st8?.out ?? out)[path] = {
       tag: el.tagName.toLowerCase(),
       cls: (typeof el.className === 'string' ? el.className : el.getAttribute('class') || '').trim().split(/\\s+/).slice(0, 4).join('.'),
       box: [r.x, r.y + scrollY, r.width, r.height].map((n) => Math.round(n)).join(','),
@@ -106,7 +118,19 @@ const COLLECT = `(() => {
     let i = 0
     for (const child of el.children) walk(child, path + '>' + child.tagName.toLowerCase() + ':' + i++)
   }
+  // Kept for --states: the interactive elements, in document order (the same order as CDP DOM.querySelectorAll).
+  window.__st8 = { walk, pathOf, out, els: [...document.querySelectorAll(${JSON.stringify(INTERACTIVE)})] }
   walk(document.body, 'body')
+  return out
+})()`
+
+// --states, in the page: run the CSS transitions a forced state started to their end, then read element i and its
+// children. Animations (logo, nav) stay paused at their start, as at rest.
+const READ_STATE = (i) => `(() => {
+  for (const a of document.getAnimations()) if (a instanceof CSSTransition) { try { a.finish() } catch {} }
+  const { walk, pathOf, els } = window.__st8
+  const out = window.__st8.out = {}
+  walk(els[${i}], pathOf(els[${i}]))
   return out
 })()`
 
@@ -178,6 +202,10 @@ const { targetId } = await send('Target.createTarget', { url: 'about:blank' })
 const { sessionId } = await send('Target.attachToTarget', { targetId, flatten: true })
 await send('Page.enable', {}, sessionId)
 await send('Runtime.enable', {}, sessionId)
+if (states.length) {
+  await send('DOM.enable', {}, sessionId)
+  await send('CSS.enable', {}, sessionId)
+}
 
 const waitForLoad = (timeout = 30000) =>
   new Promise((resolve) => {
@@ -203,6 +231,38 @@ async function snapshot(base, path, width, conflicts = false) {
   await sleep(settle)
   const styles = await evaluate(COLLECT)
   return conflicts ? { styles, conflicts: await evaluate(CONFLICTS) } : styles
+}
+
+// --states: on the page as `snapshot` left it, force each state on each visible interactive element (or only the
+// ones listed in `only`) and read it. Returns { 'state|elementPath': { path: element } }.
+async function stateSnapshot(only) {
+  const { root } = await send('DOM.getDocument', { depth: 0 }, sessionId)
+  const { nodeIds } = await send('DOM.querySelectorAll', { nodeId: root.nodeId, selector: INTERACTIVE }, sessionId)
+  const els = await evaluate(`window.__st8.els.map((el) => [window.__st8.pathOf(el), el.getClientRects().length > 0])`)
+  if (els.length !== nodeIds.length) throw new Error(`Interactive element count changed (${els.length} vs ${nodeIds.length})`)
+  const out = {}
+  for (const state of states) {
+    for (let i = 0; i < els.length; i++) {
+      const [path, visible] = els[i]
+      if (!visible || (only && !only.has(state + '|' + path))) continue
+      await send('CSS.forcePseudoState', { nodeId: nodeIds[i], forcedPseudoClasses: [state] }, sessionId)
+      out[state + '|' + path] = await evaluate(READ_STATE(i))
+      await send('CSS.forcePseudoState', { nodeId: nodeIds[i], forcedPseudoClasses: [] }, sessionId)
+    }
+  }
+  return out
+}
+
+// Compares two stateSnapshots, leaving out any difference the page already shows at rest (`rest`, from compare()).
+function compareStates(a, b, rest) {
+  const atRest = new Set(rest.map((d) => `${d.key}|${d.prop}|${d.a}|${d.b}`))
+  const diffs = []
+  for (const id of Object.keys(a)) {
+    const state = id.split('|')[0]
+    if (!b[id]) { diffs.push({ state, id, key: id.split('|')[1], el: '(interactive element)', prop: '(element)', a: 'present', b: 'missing' }); continue }
+    for (const d of compare(a[id], b[id])) if (!atRest.has(`${d.key}|${d.prop}|${d.a}|${d.b}`)) diffs.push({ state, id, ...d })
+  }
+  return diffs
 }
 
 // A detail page written as `__first__` takes the first matching link on its index page in the baseline build.
@@ -268,9 +328,33 @@ try {
         b.conflicts[d.key + '|' + d.prop] ??
         Object.entries(b.conflicts).find(([k]) => k.startsWith(d.key + '|') && d.prop.startsWith(k.split('|')[1] + '-'))?.[1]
       const roots = diffs.map((d) => ({ d, c: conflictFor(d) })).filter((x) => x.c)
-      total += diffs.length
-      report.push({ path, width, elements: Object.keys(a).length, diffs })
-      console.log(`${diffs.length ? 'DIFF' : 'same'}  ${path} @${width}  (${Object.keys(a).length} elements, ${diffs.length} differences)`)
+      // --states runs on the page as the last snapshot of each build left it, so each build is loaded once more.
+      let stateDiffs = []
+      if (states.length) {
+        await snapshot(A, path, width)
+        const sa = await stateSnapshot()
+        await snapshot(B, path, width)
+        stateDiffs = compareStates(sa, await stateSnapshot(), compare(a, b.styles))
+        for (let run = 0; run < 2 && stateDiffs.length; run++) {
+          const only = new Set(stateDiffs.map((d) => d.id))
+          await snapshot(A, path, width)
+          const ra = await stateSnapshot(only)
+          await snapshot(B, path, width)
+          const again = new Set(compareStates(ra, await stateSnapshot(only), compare(a, b.styles)).map((d) => d.id + '|' + d.key + '|' + d.prop))
+          stateDiffs = stateDiffs.filter((d) => again.has(d.id + '|' + d.key + '|' + d.prop))
+        }
+      }
+      total += diffs.length + stateDiffs.length
+      report.push({ path, width, elements: Object.keys(a).length, diffs, stateDiffs })
+      console.log(`${diffs.length + stateDiffs.length ? 'DIFF' : 'same'}  ${path} @${width}  (${Object.keys(a).length} elements, ${diffs.length} differences${states.length ? `, ${stateDiffs.length} in states` : ''})`)
+      const stateGroups = new Map()
+      for (const d of stateDiffs) {
+        const g = `:${d.state}  ${d.el}  ${d.prop}: ${d.a} → ${d.b}`
+        if (stateGroups.has(g)) stateGroups.get(g).n++
+        else stateGroups.set(g, { n: 1, key: d.key })
+      }
+      for (const [g, { n, key }] of [...stateGroups].slice(0, 60)) console.log(`  STATE ${n > 1 ? `${n}× ` : ''}${g}\n        ${key}`)
+      if (stateGroups.size > 60) console.log(`      … ${stateGroups.size - 60} more state groups`)
       for (const { d, c } of roots) console.log(`  ROOT  ${d.el}  ${d.prop}: ${d.a} → ${d.b}\n          utility ${c.utility}  beats  legacy ${c.legacy}\n          ${d.key}`)
       report.at(-1).roots = roots.map(({ d, c }) => ({ ...d, ...c }))
       // Box moves are mostly knock-on effects, so the style differences are listed first, grouped by element class,

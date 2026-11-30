@@ -445,3 +445,32 @@ Sessions 1 and 2 answer both things Beth raised and can go to her as one preview
   Log pass or fail here. Sonnet, not Haiku, because each difference is a judgement about which rule should win.
   Still open from earlier sessions and not part of this one: `var(--curve)` should point at `--ease-curve` when those
   pages are next touched (session 5), and the real-iPhone checks from session 2.
+- **Session 8 done (Claude Sonnet 5.5), Step B check (hover, focus and in-between widths): pass, nothing to fix.**
+  - **`--states` added to `scripts/compare-computed.mjs`.** For every visible link, button and `[role=button]`, it
+    forces `:hover`, then `:focus-visible`, with CDP `CSS.forcePseudoState`, runs any CSS transition the state started
+    to its end (so hover effects are read where they settle, not mid-move; animations such as the logo and nav stay
+    paused at their start, as at rest), and reads that element and everything inside it in both builds. Differences
+    the page already shows at rest are left out, and elements that differ are read again on two fresh loads, so only
+    repeatable ones count. Checked that forcing works: on `/` at 1440, 129 of the 152 interactive elements read
+    differently when hovered or focused than at rest.
+  - **Result.** The same 21 pages against the `2487834` build (the last before layering) at
+    `--widths 450,640,768,1024,1200,1280,1536 --states hover,focus-visible`: 147 page widths, **0 differences in hover
+    or focus**. At rest, the only differences are the two session 7 kept on purpose (the Related links' 0.15s
+    `transition` on the broadband program page, and the initiatives caption arrow), at every width. One more page width,
+    `/regional-housing-forecast` at 640, showed the Community Scale embed loaded in one build and not the other; it
+    matched on two reruns, so it was load timing.
+  - So no `hover:` utility now beats a legacy `:hover` rule it used to lose to, and no template or CSS file changed this
+    session.
+  - **Not covered:** hover menus opened by JavaScript (forced states fire no events), elements hidden at the time
+    (the phone menu's links while it is closed), and rules on siblings (`a:hover + x`). Not committed.
+- **`var(--curve)` fixed (Claude Sonnet 5.5, after session 8): pass.** The six uses in `transitions.css`,
+  `reporting/index.vue` and `regional-news/index.vue` now read `var(--ease-curve)`; none of `var(--curve)` is left.
+  Correction to the session 5 note: an undefined custom property does not fall back to `ease`. It makes the whole
+  `transition` declaration invalid, so the duration was 0s, and the list fade and 15px slide on the news and reporting
+  filters never ran. They do now, which is a visible change. Checked in `nuxt dev`: typing in the news search, a
+  leaving card has running opacity and transform transitions (0.25s) and is removed after it; clearing the search
+  brings cards in from opacity 0 and 15px down. Same on `/reporting`. No console errors. Leaving cards stay in the flow
+  for those 0.25s before the list closes up, as the original `TransitionGroup` was written (no `list-move` rule).
+- **Real-iPhone checks from session 2: already done.** The "Real iPhone check … all pass" entry above covers the phone
+  menu and the glass toolbar; the session 7 note listing them as open was out of date. Nothing is open from earlier
+  sessions now.

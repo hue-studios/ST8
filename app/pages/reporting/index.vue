@@ -112,11 +112,11 @@ useShareMeta({
     }
   }
   .list {
-    transition: all 0.3s var(--curve);
+    transition: all 0.3s var(--ease-curve);
   }
   .list-enter-active,
   .list-leave-active {
-    transition: all 0.25s var(--curve);
+    transition: all 0.25s var(--ease-curve);
   }
   .list-leave-to,
   .list-enter-from {
