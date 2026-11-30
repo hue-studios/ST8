@@ -114,6 +114,51 @@ const root = useTemplateRef<HTMLElement>('root')
 const dropOpen = ref(false)
 onClickOutside(root, () => (dropOpen.value = false))
 watch(query, () => (dropOpen.value = true))
+
+// Keyboard (combobox). One list of options at a time: the results when there are some, else the example prompts
+// (panel, before a search), else the core-service tiles (panel, nothing matched). Up and Down move the highlight,
+// Enter opens it; with nothing highlighted Enter submits the search as before.
+const hasResults = computed(() => showResults.value && !failed.value && results.value.length > 0)
+// Six prompts at a time: the staff-written ones first, then the core-service lines. Tiles are the core ones only.
+const shownPrompts = computed(() => (showPrompts.value && !showResults.value && !pending.value ? prompts.value.slice(0, 6) : []))
+const shownTiles = computed(() => (showPrompts.value && showResults.value && !failed.value && !results.value.length
+  ? prompts.value.filter(p => p.kind !== 'saved')
+  : []))
+const optionCount = computed(() => {
+  if (hasResults.value) return results.value.length
+  return shownPrompts.value.length || shownTiles.value.length
+})
+const active = ref(-1)
+watch([query, results], () => (active.value = -1))
+const optionId = (i: number) => `${props.id}-opt-${i}`
+const activeDescendant = computed(() => (active.value >= 0 && active.value < optionCount.value ? optionId(active.value) : undefined))
+const listOpen = computed(() => optionCount.value > 0 && (!props.inline || dropOpen.value))
+
+function openResult(r: Pick<SearchResult, 'url' | 'external'>) {
+  emit('choose', r)
+  if (r.external) navigateTo(r.url, { external: true, open: { target: '_blank', windowFeatures: { noopener: true } } })
+  else navigateTo(r.url)
+}
+
+function onKeydown(e: KeyboardEvent) {
+  if (!props.live || e.isComposing) return
+  const n = optionCount.value
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    if (!n) return
+    e.preventDefault()
+    if (props.inline) dropOpen.value = true
+    active.value = e.key === 'ArrowDown' ? (active.value + 1) % n : (active.value <= 0 ? n - 1 : active.value - 1)
+    nextTick(() => document.getElementById(optionId(active.value))?.scrollIntoView({ block: 'nearest' }))
+    return
+  }
+  if (e.key === 'Enter' && active.value >= 0 && active.value < n) {
+    e.preventDefault()
+    if (hasResults.value) openResult(results.value[active.value]!)
+    else if (shownPrompts.value.length) choosePrompt(shownPrompts.value[active.value]!)
+    else openResult({ url: shownTiles.value[active.value]?.url ?? '/economic-development-services', external: false })
+  }
+}
+
 </script>
 
 <template>
@@ -131,9 +176,14 @@ watch(query, () => (dropOpen.value = true))
           autocomplete="off"
           maxlength="200"
           placeholder="Tell us what you need…"
+          :role="live ? 'combobox' : undefined"
           :aria-controls="live ? `${id}-results` : undefined"
+          :aria-expanded="live ? String(listOpen) : undefined"
+          :aria-autocomplete="live ? 'list' : undefined"
+          :aria-activedescendant="live ? activeDescendant : undefined"
           :class="['pl-9 text-base', inline || !live ? 'h-12' : 'h-11']"
           @focus="dropOpen = true"
+          @keydown="onKeydown"
         />
       </div>
       <St8Button type="submit" class="shrink-0" :class="inline || !live ? 'h-12' : 'h-11'" aria-label="See all results">
@@ -155,7 +205,7 @@ watch(query, () => (dropOpen.value = true))
           Search is not available right now. Please try again in a moment.
         </p>
         <template v-else-if="results.length">
-          <SearchResultList :results="results" @choose="emit('choose', $event)" />
+          <SearchResultList :results="results" :id-base="`${id}-opt`" :active-index="active" @choose="emit('choose', $event)" />
           <NuxtLink
             :to="{ path: '/search', query: { q: searched } }"
             class="mt-1 flex items-center gap-2 rounded-md px-3 py-2.5 text-sm text-navy hover:bg-navy/5"
@@ -179,7 +229,7 @@ watch(query, () => (dropOpen.value = true))
           Search is not available right now. Please try again in a moment.
         </p>
         <template v-else-if="results.length">
-          <SearchResultList :results="results" @choose="emit('choose', $event)" />
+          <SearchResultList :results="results" :id-base="`${id}-opt`" :active-index="active" @choose="emit('choose', $event)" />
           <NuxtLink
             :to="{ path: '/search', query: { q: searched } }"
             class="mt-1 flex items-center gap-2 rounded-md px-3 py-2.5 text-sm text-navy hover:bg-navy/5"
@@ -194,27 +244,39 @@ watch(query, () => (dropOpen.value = true))
             Try fewer words, or
             <NuxtLink to="/economic-development-services" class="underline">browse our services</NuxtLink>.
           </p>
+          <SearchTiles
+            v-if="shownTiles.length"
+            :tiles="shownTiles"
+            :id-base="`${id}-opt`"
+            :active-index="active"
+            class="text-left"
+            @choose="emit('choose', $event)"
+          />
         </div>
       </template>
       <div v-else-if="!pending" class="px-3 py-2">
         <p class="text-sm text-navy/70">
           Ask in your own words, or search for a program, a county or a person’s name.
         </p>
-        <template v-if="showPrompts && prompts.length">
+        <template v-if="shownPrompts.length">
           <p :id="`${id}-prompts-label`" class="mt-4 mb-1 text-xs tracking-widest text-navy/60 uppercase">
             Try one of these
           </p>
-          <ul :aria-labelledby="`${id}-prompts-label`" class="-mx-3">
-            <li v-for="prompt in prompts" :key="prompt.title">
+          <ul :aria-labelledby="`${id}-prompts-label`" role="listbox" class="-mx-3">
+            <li v-for="(prompt, i) in shownPrompts" :key="`${prompt.kind}:${prompt.need}`" role="presentation">
               <button
+                :id="optionId(i)"
                 type="button"
+                role="option"
+                :aria-selected="active === i"
                 class="flex w-full items-start gap-3 rounded-md px-3 py-2.5 text-left text-sm text-navy hover:bg-navy/5 focus-visible:bg-navy/5 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand"
+                :class="active === i ? 'bg-navy/5 ring-2 ring-brand' : ''"
                 @click="choosePrompt(prompt)"
               >
                 <Icon name="lucide:message-circle" class="mt-0.5 size-4 shrink-0 text-navy/50" />
                 <span class="min-w-0 flex-1">
                   “{{ prompt.need }}”
-                  <span class="block text-xs text-navy/50">{{ prompt.title }}</span>
+                  <span v-if="prompt.kind !== 'saved'" class="block text-xs text-navy/50">{{ prompt.title }}</span>
                 </span>
               </button>
             </li>

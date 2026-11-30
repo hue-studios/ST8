@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { SearchResponse } from '#shared/utils/search'
+import type { SearchKind, SearchPrompt, SearchResponse } from '#shared/utils/search'
 import { SEARCH_MIN_LENGTH } from '#shared/utils/search'
 
 /**
@@ -15,6 +15,32 @@ const { data, pending, error } = await useFetch<SearchResponse>('/api/search', {
 })
 const results = computed(() => data.value?.results ?? [])
 const ready = computed(() => query.value.trim().length >= SEARCH_MIN_LENGTH)
+
+// The core services, shown as tiles when nothing matched.
+const { data: prompts } = await useFetch<SearchPrompt[]>('/api/search/prompts', { default: () => [] })
+const tiles = computed(() => (prompts.value ?? []).filter(p => p.kind !== 'saved'))
+
+// Type filters: chips over the results already returned, so a filter costs no request. Each chip shows its count and
+// only appears when it has results, so a chip never leads to an empty list. Partners and podcasts sit under Resources.
+const TYPE_GROUPS: { key: string; label: string; kinds: SearchKind[] }[] = [
+  { key: 'services', label: 'Services', kinds: ['service', 'core_service'] },
+  { key: 'programs', label: 'Programs', kinds: ['program', 'initiative'] },
+  { key: 'news', label: 'News', kinds: ['news'] },
+  { key: 'events', label: 'Events', kinds: ['event'] },
+  { key: 'people', label: 'People', kinds: ['person'] },
+  { key: 'resources', label: 'Resources', kinds: ['resource', 'podcast', 'partner'] },
+]
+const type = ref('all')
+// A new search starts with everything, so a filter never hides the first results of a fresh query.
+watch(query, () => (type.value = 'all'))
+const chips = computed(() => [
+  { key: 'all', label: 'All', count: results.value.length },
+  ...TYPE_GROUPS.map(g => ({ key: g.key, label: g.label, count: results.value.filter(r => g.kinds.includes(r.kind)).length })),
+].filter(c => c.key === 'all' || c.count > 0))
+const visible = computed(() => {
+  const group = TYPE_GROUPS.find(g => g.key === type.value)
+  return group ? results.value.filter(r => group.kinds.includes(r.kind)) : results.value
+})
 
 // A getter: searching again from this page reuses the component, so a title read once would keep the first query.
 useHead({ title: () => (query.value ? `Search: ${query.value} - Southern Tier 8` : 'Search - Southern Tier 8') })
@@ -48,13 +74,27 @@ useSeoMeta({
         </p>
         <template v-if="results.length">
           <SearchAnswer :query="query" />
-          <SearchResultList :results="results" />
+          <div role="group" aria-label="Filter results by type" class="mb-4 flex flex-wrap gap-2">
+            <button
+              v-for="chip in chips"
+              :key="chip.key"
+              type="button"
+              :aria-pressed="type === chip.key"
+              class="rounded-full border px-3 py-1 text-sm text-navy transition-colors focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-hidden"
+              :class="type === chip.key ? 'border-navy bg-navy text-white' : 'border-navy/20 hover:bg-navy/5'"
+              @click="type = chip.key"
+            >
+              {{ chip.label }} <span class="tabular-nums opacity-70">{{ chip.count }}</span>
+            </button>
+          </div>
+          <SearchResultList :results="visible" />
         </template>
         <div v-else class="rounded-lg border p-8 text-center">
           <p>Nothing matched “{{ query }}”.</p>
           <p class="mt-2 text-sm text-navy/70">
             Try fewer words, or <NuxtLink to="/economic-development-services" class="underline">browse our services</NuxtLink>.
           </p>
+          <SearchTiles v-if="tiles.length" :tiles="tiles" class="text-left" />
         </div>
       </template>
     </div>

@@ -34,10 +34,15 @@ export interface SearchResponse {
   results: SearchResult[]
 }
 
-/** An example prompt for the empty search panel: a core service's "need" line. */
+/**
+ * An example prompt for the empty search panel: a "need" line, with a link. `core` is a core service (its line and its
+ * section, also used for the no-match tiles); `saved` is a prompt staff wrote in Directus.
+ */
 export interface SearchPrompt {
   title: string
   need: string
+  url?: string
+  kind?: 'core' | 'saved'
 }
 
 export const SEARCH_KIND_LABEL: Record<SearchKind, string> = {
