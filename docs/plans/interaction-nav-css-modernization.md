@@ -256,3 +256,12 @@ Sessions 1 and 2 answer both things Beth raised and can go to her as one preview
 - **Next session (Haiku 5.5):** once `2e6851d` is live on southerntier8.org, check on a real iPhone and a landscape
   iPad that the glass toolbar clears the home bar, the puck slides on navigation, a toast appears above the pill,
   and a tap opens and a second tap closes a desktop-menu heading, then log pass or fail here.
+- **Phone menu check (Haiku 5.5, browser only, not a real iPhone): pass.** At 375x812 in the built-in browser on
+  localhost:3001, the Menu pill button opens the sheet with the grouped links, Search first. The sheet's close button
+  stays at the top right (325, 6) after scrolling the nav, but at this size the nav only scrolls 15px, so that is a
+  weak test. The close button closes the sheet and unmounts it. The logo wave runs on all 12 blue paths, with delays
+  of 0 to 0.33s. No sideways scroll.
+  **Not done:** the real iPhone check. Still to check on a device: the close button stays put while a long link list
+  scrolls, and the wave starts quickly on open.
+- **Next session (Claude Haiku 5.5):** on a real iPhone, open the phone menu on a short and a tall screen. Confirm the
+  close button stays put while the links scroll and the logo wave starts quickly on open, then log pass or fail here.
