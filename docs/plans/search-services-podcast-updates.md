@@ -683,6 +683,8 @@ The one older Preview deployment is 5 days old and not the current code.
   (z-index 20) no longer paints over it. Re-checked on the local dev server at 375px: with the link scrolled
   directly under the bar, the bar's logo and search icon are clean and `elementFromPoint` returns the bar.
   Not re-checked on southerntier8.org until this is deployed.
+- **Next session (Haiku 5.5):** once `fc31016` is live on southerntier8.org, repeat the 375px phone-bar check
+  after scrolling past the hero, with a screenshot of the Learn More overlap area, and mark Session 7 as passing or failing.
 - **Session 7, desktop (1024px pane): PASSES.** After scrolling to 1095px, the compact bar sits at the top and
   is the element at the centre of the bar.
 - **Still open, waiting on Peter:** Session 9 (summit recording link, still parked); the duplicate `people`
