@@ -1,0 +1,242 @@
+# Modernization: finding things, desktop navigation, buttons, and retiring Sass
+
+Status: proposed, nothing built. Written 2026-11-30 from Beth's reaction to the home page's
+"How We Help" section ("Love this!", "Shouldn't this be on the top?", "Are you working on new
+buttons?"), her note that the desktop dropdowns are hard to use, and Peter's question about
+leaving SCSS. Follows `search-services-podcast-updates.md`, which built the search this plan
+extends.
+
+## Decisions in short
+
+| Question | Recommendation |
+|---|---|
+| Where does "How We Help" go? | Directly under the home hero, joined to a visible search field. It is the best entry point on the site and it sits fourth today. |
+| Can search and suggested searches be easier? | Yes. The engine from Greater Opportunities is already here; what is missing is visibility (no search field on any page, only an icon) and guidance after the first five prompts. |
+| Desktop dropdowns | Replace the hover-and-reveal bar with a menu that opens instantly on hover (and on click, tap and keyboard), its panel straight below its heading. Today's version cannot be used by keyboard at all. |
+| New buttons | Beth meant the desktop navigation buttons, so Part 2 is the answer. The wider button and link pass (Part 3) is our own cleanup and is optional. |
+| Leave SCSS completely? | Yes, in two steps: a mechanical Sass-to-CSS conversion with identical output first, then cascade-layer cleanup page by page. Not a rewrite into Tailwind utilities. |
+
+## What exists today
+
+**Search.** Ported from Greater Opportunities in sessions 10 to 12: a cached in-memory index
+(`server/utils/searchIndex.ts`) over ten content types, weighted so `need` and `search_phrases`
+beat titles; a panel (`app/components/layout/SearchDialog.vue`) on the header button, Cmd/Ctrl+K
+and `/`; the five core services' need lines as example prompts; `/search` as the linkable list;
+Ask ST8 (`SearchAnswer.vue`) above the results when the key and switch are on.
+
+What Greater Opportunities has that ST8 does not:
+
+- A search field on the home page itself, under the hero, with the need lines as chips beside
+  it. On ST8 search is only an icon (phones) or a small "Search" label (desktop, hidden between
+  1200 and 1279px). Nothing invites a first-time visitor to type.
+- Results that drop inline under that field while typing.
+
+Gaps in both:
+
+- No arrow-key movement through results or prompts; Tab only.
+- Example prompts are fixed at five and disappear once typing starts. A no-match shows one
+  generic line.
+- `/search` has no filter by type, though every result already carries its `kind`.
+- Nobody sees what visitors searched for and did not find.
+
+**Home page order** (`app/pages/index.vue`): hero with the Active / Regional / Now panels,
+housing banner, mission statement, then How We Help (`HomeCoreServices`), then featured
+resource, news, funding, partners, programs, data.
+
+**Desktop navigation** (`PageHeader.vue`, `_pageNav.scss`): four `<div>`s with `mouseover` /
+`mouseleave`. The heading is an `<h3>`, the links sit to the right of it along a drawn line, hidden
+with `visibility: hidden` and faded in on a 0.2 to 0.35s stagger. Problems, in order of harm:
+
+1. Keyboard: the headings are not focusable and the links are `visibility: hidden` until hover,
+   so Initiatives, Programs, Services, Partnerships, Profile, Housing, News, Resources and Events
+   cannot be reached from the keyboard on desktop. This is an accessibility failure, not a taste
+   question.
+2. Touch: a landscape iPad is over 1024px and gets this bar. It opens only through the browser's
+   emulated hover on tap, and there is no way to close it.
+3. Pointer: the links appear beside the heading, not under it, and after a delay. Moving from the
+   heading toward them leaves the container and closes the menu. This is what Beth is describing.
+4. Three headings (Active, Regional, Now) are not links; Organization is. Same look, different
+   behaviour.
+5. The phone menu (`MobileNav.vue`) is a flat list of ten with no grouping, no Housing and no
+   Search, so the two navigations disagree.
+
+**Buttons.** Three idioms: `UniversalPulseIcon` (8 files), the green circle arrow
+`UniversalLinkIcon` after uppercase text (17 files, including "View All Services" in the
+screenshot), and `St8Button` (4 files). The first two are links with small hit areas and no
+visible focus style.
+
+**Styles.** 8,370 lines of Sass in 41 partials, used by 39 components, loaded after Tailwind 4.
+`main.css` imports Tailwind's utilities unlayered and before the Sass so the Sass wins ties as it
+did on the Nuxt 2 site. Brand colours exist twice (`$navy` / `--color-navy`, `$green` /
+`--color-brand`). What the Sass uses that plain CSS lacked a few years ago:
+
+| Feature | Count | Plain CSS today |
+|---|---|---|
+| Nesting | everywhere | Native, and Tailwind 4's build already flattens it for older browsers |
+| `$breakpoint-*` in media queries | about 640 | `@media (width >= theme(--breakpoint-lg))` in any stylesheet Tailwind processes |
+| `rgba($navy, 0.5)` | 160 | `rgb(from var(--color-navy) r g b / 0.5)` or `color-mix()` |
+| Colour, font and easing variables | about 600 | Custom properties, most already in `@theme` |
+| `$breakpoint - 1px` | 5 | `width < theme(--breakpoint-lg)` |
+| `#{}` interpolation, `@for`, `&-suffix` | 7 in total | Written out by hand |
+| Mixins, functions, `@extend` | 0 real uses | n/a |
+
+So the site uses Sass as variables plus nesting. Nothing holds it there.
+
+## Part 1: Home page, "How We Help" at the top with search
+
+Confirmed 2026-11-30: "on the top" means the top of the home page.
+
+1. Move `<HomeCoreServices>` to directly after the hero, above the housing banner and mission.
+   Point the hero's scroll arrow at it instead of `#home__mission`.
+2. Put a search field at the head of the section, under the "How We Help" title: the same input
+   and placeholder as the panel ("Tell us what you need…"). Extract the field, debounce and
+   results from `SearchDialog.vue` into one `SearchBar` component with an `inline` prop, as
+   Greater Opportunities has, and use it in the dialog, on `/search` and here. One behaviour,
+   three places. Do not autofocus it on the home page (it would scroll the hero away).
+3. Keep the five tiles as they are, under the field. They already read as "start with the one
+   that sounds like you"; with the field above them the section becomes "type it, or pick one".
+4. On phones the tiles stack to five rows, which pushes everything else down. Make them a
+   two-column grid of title-only chips under 640px, with the need line shown from 640px up.
+
+Done when: the section is the first thing after the hero at 375, 768, 1024 and 1440px; typing in
+the home field shows the same results as the panel; Enter goes to `/search?q=`.
+
+## Part 2: Desktop navigation
+
+Replace the hover bar with shadcn-vue's Navigation Menu (Reka UI, already a dependency), wrapped
+as `St8NavMenu` per the house rule that pages never import `ui/` directly.
+
+- Decided 2026-11-30: try instant hover first. Hovering a heading opens its panel at once (open
+  delay 0, no stagger), and the panel touches the heading so there is no gap to cross. Moving
+  between headings swaps panels without a close in between. A short close delay (about 150ms)
+  forgives a pointer that slips off the edge.
+- Each heading is still a real `<button>`, because hover alone leaves keyboard and touch out:
+  click, tap, Enter or Space opens it; Esc and click-outside close it; arrow keys move between
+  headings and into the panel. If instant hover feels jumpy on the preview, the fallback is
+  click-only, which is one prop on the same component.
+- These headings are the "new buttons" Beth asked about. Give them a visible button shape on
+  hover, focus and open (a soft pill behind the label and a small chevron that turns), so they
+  read as things to press and not as plain text.
+- The panel drops directly under its heading, left-aligned to it, as a small white card. Each
+  link is a row with the page name and one line saying what is there ("Programs: funded work
+  under way in the eight counties"). The lines are short fixed copy in the component, not CMS.
+- Organization becomes the same as the others: a button, with "About the organization" as the
+  first row in its panel. Podcast stays conditional on `useHasPodcast()`.
+- The current page's group shows as active (green heading), which the bar cannot do today for
+  Active, Regional and Now.
+- Keep the look: 12px uppercase, 0.3em tracking, navy on the frosted bar, green on active. The
+  drawn green line can stay as a short underline on the open heading. The compact (scrolled)
+  bar uses the same component.
+- Move the link list into one shared constant (`shared/utils/navigation.ts`) used by the
+  desktop menu, the phone menu and the home hero's panels, which each hard-code their own today.
+- Phone menu: group the same links under Active, Regional, Now and Organization, add Housing,
+  and put a Search row at the top.
+
+Delete `_pageNav.scss` and the dropdown stagger rules in `_pageHeader.scss` once the new menu is
+in. That is about 250 lines of Sass gone before Part 5 starts.
+
+Done when: every page is reachable from the desktop bar by keyboard alone; a tap opens and a
+second tap closes a menu on a landscape iPad; moving the pointer from heading to any link never
+closes the panel; a screen reader announces each heading as a button with expanded state.
+
+## Part 3: Buttons and links
+
+Beth's "new buttons" question was about the desktop navigation (Part 2), not these. This part
+is our own cleanup: optional, and after the menu.
+
+- `St8Button` stays the one button. Add two variants: `outline` in navy for secondary actions and
+  a `cta` size for section-ending actions (44px tall, the touch minimum).
+- Add `St8LinkArrow`: the text and the green circle arrow as one link, with the whole thing as
+  the hit area, a visible focus ring, and the arrow nudging right on hover. Replace the 17
+  `UniversalLinkIcon` and 8 `UniversalPulseIcon` call sites with it. The pulse animation goes;
+  it signals "live" on a site where nothing is.
+- The five tiles get the same treatment as cards: a small arrow at the bottom right and the
+  same focus ring, so they read as clickable (today only the lift on hover says so).
+
+Done when: no template uses `UniversalPulseIcon` or `UniversalLinkIcon`, and every link and
+button shows a focus ring when tabbed to.
+
+## Part 4: Search and suggestions
+
+In order of value for effort:
+
+1. **Arrow keys in the panel.** Up and Down move through prompts or results, Enter opens the
+   highlighted one, Enter with nothing highlighted goes to `/search`. Standard combobox roles
+   (`aria-activedescendant`), so screen readers announce the count and the current row.
+2. **More and better prompts.** A `search_prompts` list in Directus (question, optional link)
+   beside the five need lines, so staff can add seasonal ones ("When is the next ARC deadline?").
+   Show six at a time. Keep the need lines as the default when the list is empty.
+3. **Useful no-match.** When nothing matches, show the five core services as tiles and the
+   nearest prompts instead of one line of text.
+4. **Type filters on `/search`.** Chips above the results (All, Services, Programs, News, Events,
+   People, Resources) with counts, filtered in the browser from the results already returned.
+5. **Suggestions while typing.** Under two characters of a word, match the query against titles
+   and `search_phrases` in the index and offer up to three completions above the results. No new
+   service; it is a prefix match over the index already in memory.
+6. **A log of misses.** Record queries that returned nothing (query text and date only, no IP)
+   to a Directus collection, so staff can add `search_phrases` where visitors' words differ from
+   ST8's. This is what keeps the search improving after launch. Mention it in the editing guide.
+7. **Related links on content pages.** At the foot of a program, service or initiative page,
+   "Related" from the index: the three highest-scoring other rows for that page's own title and
+   phrases. Uses what exists; makes the content connect without staff curating it.
+
+Items 1 to 4 are one session. Items 5 to 7 are a second, and each is optional.
+
+## Part 5: Retiring Sass
+
+Recommendation: yes, move everything to `.css`, and do it as a conversion, not a redesign.
+Rewriting 8,000 lines into utilities would be weeks of visual regressions for no visitor benefit.
+
+**Step A, mechanical conversion (one session, verifiable).**
+
+1. Record the baseline: `pnpm build`, keep the emitted CSS.
+2. Move the remaining Sass variables into `main.css` (`--color-grey`, `--ease-curve`,
+   `--ease-bounce`, `--font-thin`, `--font-bold`, and so on) and delete the duplicates of navy
+   and brand.
+3. Convert each partial with a script, not by hand: `$var` to `var(--…)`, `rgba($x, a)` to
+   `rgb(from var(--x) r g b / a)`, breakpoint media queries to
+   `@media (width >= theme(--breakpoint-lg))`, `@use` to `@import`. Fix the dozen leftovers
+   (`#{}`, the one `@for`, the one `&-suffix`, the five `- 1px`) by hand.
+4. Rename to `.css`, move to `app/assets/css/`, change the 39 `<style lang="scss">` blocks to
+   plain `<style>`, drop `sass` from `package.json` and the `preprocessorOptions` from
+   `nuxt.config.ts`.
+5. Build again and compare the emitted CSS with the baseline after normalising colour syntax.
+   Then screenshot each page type at 375 and 1440px against production.
+
+Delete rather than convert: `tailwind.scss` (Tailwind 3 imports, unused), `layout/_layout.scss`
+(empty), the `#loading` spinner in `main.scss` if nothing renders it, and `uikit/animation.scss`
+down to the five animations the templates use.
+
+**Step B, layering (gradual, as pages are touched).** Put the converted legacy CSS in
+`@layer legacy` below utilities and restore the standard `@import 'tailwindcss'`. This is the
+real prize: utilities reliably win, the ordering workaround in `main.css` goes away, and a dark
+pass becomes possible. It also changes which rule wins wherever a template carries both a
+utility and a legacy rule for the same property, so it goes one page file at a time with
+screenshots, never all at once.
+
+**Step C, attrition.** New and rebuilt components (Parts 1 to 3) are written in utilities with
+the St8 wrappers. Legacy files shrink as their pages are next worked on. No deadline.
+
+Browser floor after Step A: `rgb(from …)` needs Safari 16.4, Chrome 119, Firefox 128. If GA4
+shows meaningful traffic below that, use `color-mix(in srgb, var(--x) 50%, transparent)` instead
+(Safari 16.2, Chrome 111, Firefox 113). Check before the conversion script is written.
+
+## Order and sessions
+
+| # | Session | Depends on | Size |
+|---|---|---|---|
+| 1 | Home: How We Help to the top, shared `SearchBar`, home search field | none | small |
+| 2 | Desktop menu, shared nav list, grouped phone menu | none | medium |
+| 3 | Buttons and link arrows | 1 | small, optional |
+| 4 | Search: arrow keys, prompts list, no-match, filters | 1 | medium |
+| 5 | Sass to CSS, Step A | 2 and 3 landed, so less to convert | medium |
+| 6 | Search: suggestions, miss log, related links | 4 | medium, optional |
+| 7 | Layering, Step B | 5 | ongoing |
+
+Sessions 1 and 2 answer both things Beth raised and can go to her as one preview.
+
+## Confirmed 2026-11-30
+
+1. "On the top" is the top of the home page.
+2. "New buttons" are the desktop navigation buttons.
+3. Menus: try instant hover first, with click, tap and keyboard also working.
