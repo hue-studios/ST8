@@ -87,6 +87,14 @@ function openSearch() {
   padding: 24px 0;
 }
 .mobile-nav-sheet nav#nav-bar {
+  // The logo SVG has no width of its own and filled the panel edge to edge; inset it like the links below it.
+  .logo-name svg {
+    display: block;
+    width: 80%;
+    max-width: 320px;
+    height: auto;
+    margin: 0 auto;
+  }
   .mobile-nav-search {
     display: inline-flex;
     align-items: center;
