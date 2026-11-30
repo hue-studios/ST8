@@ -64,7 +64,7 @@ useScrollLine({ paths: ['straight-line', 'initiative-line'] })
       </div>
     </div>
     <div id="initiative__story" class="flex flex-col justify-start items-center relative initiative__story">
-      <UniversalPulseIcon icon-i-d="start-btn" class-name="button" />
+      <St8TimelineDot id="start-btn" />
       <svg id="straightLineSVG" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 695.51">
         <path
           id="straight-line"
@@ -96,7 +96,7 @@ useScrollLine({ paths: ['straight-line', 'initiative-line'] })
         class="relative p-6 text-justify initiative__description"
         v-html="initiative.opportunity"
       />
-      <UniversalPulseIcon icon-i-d="finish-btn" class-name="button" />
+      <St8TimelineDot id="finish-btn" />
     </div>
     <div class="flex flex-col justify-center items-center relative initiative__related">
       <div

@@ -47,7 +47,7 @@ function onClick(event: MouseEvent) {
       <h5 v-if="item.type" class="w-full uppercase text-xs green bold tracking-widest resource-card-data__link">
         <span v-if="isFile">View Document</span>
         <span v-else-if="isLink">Go to Resource</span>
-        <UniversalLinkIcon />
+        <St8LinkArrow />
       </h5>
     </div>
   </a>

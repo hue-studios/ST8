@@ -74,7 +74,7 @@ useScrollLine({ paths: ['straight-line'] })
       id="programs__program-cards"
       class="relative w-full flex items-center justify-center flex-col pb-60 mb-20 pt-20"
     >
-      <UniversalPulseIcon icon-i-d="start-btn" class-name="button" />
+      <St8TimelineDot id="start-btn" />
       <svg id="straightLineSVG" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 695.51">
         <path
           id="straight-line"
@@ -89,7 +89,7 @@ useScrollLine({ paths: ['straight-line'] })
       <div class="w-full flex flex-col items-center justify-center px-3 sm:px-8">
         <ProgramsProgramCard v-for="program in programs" :key="program.id" :program="program" class="blur-bg" />
         <div>
-          <UniversalPulseIcon icon-i-d="finish-btn" class-name="button" />
+          <St8TimelineDot id="finish-btn" />
         </div>
       </div>
     </div>

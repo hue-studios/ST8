@@ -32,7 +32,7 @@ function onFileClick(event: MouseEvent) {
       {{ item.title }}
     </h2>
 
-    <a
+    <St8LinkArrow
       v-if="isFile"
       :href="fileHref"
       class="w-full uppercase text-xs green bold tracking-widest px-4 md:px-6 resource-card__link"
@@ -40,19 +40,15 @@ function onFileClick(event: MouseEvent) {
       :style="gated ? { cursor: 'pointer' } : undefined"
       @click="onFileClick"
     >
-      View File
-      <UniversalLinkIcon class="ml-2" />
-    </a>
-    <a
+      View File</St8LinkArrow>
+    <St8LinkArrow
       v-if="item.type === 'External Link'"
       :href="item.link || undefined"
       target="_blank"
       rel="noreferrer"
       class="w-full uppercase text-xs green bold tracking-widest px-4 md:px-6 resource-card__link"
     >
-      Go to Resource
-      <UniversalLinkIcon class="ml-2" />
-    </a>
+      Go to Resource</St8LinkArrow>
   </div>
 </template>
 

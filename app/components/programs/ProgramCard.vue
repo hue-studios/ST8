@@ -44,12 +44,10 @@ const image = computed(() => {
         {{ truncate(program.what_is_it, 120) }}
       </p>
     </div>
-    <NuxtLink
+    <St8LinkArrow
       :to="'/economic-development-programs/' + program.url"
       class="flex items-center justify-center progam-card__link"
-    >
-      <UniversalLinkIcon />
-    </NuxtLink>
+    />
   </div>
 </template>
 

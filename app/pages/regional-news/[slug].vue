@@ -80,7 +80,7 @@ useSchemaOrg([
     </div>
     <div class="px-4 md:px-12 py-12 article__content" v-html="article.article" />
     <div v-if="article.link" class="w-full px-4 md:px-12 pb-6 text-center article__links">
-      <a :href="article.link" target="_blank" rel="noreferrer">
+      <St8LinkArrow :href="article.link" target="_blank" rel="noreferrer">
         <span v-if="article.type === 'External Article'" class="bold">
           <span class="mr-1 uppercase green tracking-wider">Link:</span>Go To Article
         </span>
@@ -89,9 +89,7 @@ useSchemaOrg([
         <span v-else>
           <span class="mr-1 uppercase green bold tracking-wider">Link:</span>{{ article.link }}
         </span>
-        {{ ' ' }}
-        <UniversalLinkIcon />
-      </a>
+        {{ ' ' }}</St8LinkArrow>
     </div>
 
     <div

@@ -744,7 +744,6 @@
 
     border-radius: 50%;
     transition: all 0.3s $curve;
-    outline: none;
     top: calc(100% - 8px);
     @media (min-width: $breakpoint-small) {
       width: 35px;

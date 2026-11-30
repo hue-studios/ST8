@@ -35,24 +35,20 @@ const date = computed(() => {
       </p>
     </div>
 
-    <NuxtLink
+    <St8LinkArrow
       v-if="item.type === 'ST8 Article'"
       :to="'/regional-news/' + item.url"
       class="flex items-center justify-center news-card__link"
       :aria-label="item.title"
-    >
-      <UniversalLinkIcon />
-    </NuxtLink>
-    <a
+    />
+    <St8LinkArrow
       v-if="item.type === 'External Article'"
       :href="item.link || undefined"
       target="_blank"
       rel="noreferrer"
       class="flex items-center justify-center news-card__link"
       :aria-label="item.title"
-    >
-      <UniversalLinkIcon />
-    </a>
+    />
   </div>
 </template>
 

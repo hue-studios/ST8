@@ -167,13 +167,12 @@ const published = (news: { date_published?: string | null, date_updated?: string
           <h3 class="w-full uppercase text-xs green text-left bold">How we help</h3>
           <div v-html="service.how_we_help" />
           <!-- The live page's relative link resolved to /economic-development-services/how-to-apply, which does not exist. -->
-          <NuxtLink
+          <St8LinkArrow
             v-if="service.title.includes('Funding')"
             to="/how-to-apply"
             class="green bold tracking-widest uppercase button-link"
           >
-            How to Apply <UniversalLinkIcon class="ml-2" />
-          </NuxtLink>
+            How to Apply</St8LinkArrow>
         </div>
         <div v-if="service.who_it_is_for" class="w-full md:w-1/2 services-section__content">
           <h3 class="w-full uppercase text-xs green text-left bold">Who is this for?</h3>
@@ -219,7 +218,7 @@ const published = (news: { date_published?: string | null, date_updated?: string
                 </div>
               </div>
               <div class="flex items-center justify-center services-section__program-link">
-                <UniversalLinkIcon />
+                <St8LinkArrow />
               </div>
             </NuxtLink>
             <NuxtLink
@@ -243,7 +242,7 @@ const published = (news: { date_published?: string | null, date_updated?: string
                 </div>
               </div>
               <div class="flex items-center justify-center services-section__program-link">
-                <UniversalLinkIcon />
+                <St8LinkArrow />
               </div>
             </NuxtLink>
           </div>
@@ -262,7 +261,7 @@ const published = (news: { date_published?: string | null, date_updated?: string
               <p v-if="resource.resources_id!.description" class="navy services-section__resource-card-description">
                 {{ resource.resources_id!.description }}
               </p>
-              <a
+              <St8LinkArrow
                 v-if="resource.resources_id!.type === 'Internal File / PDF' && resource.resources_id!.file"
                 :href="resource.resources_id!.require_info ? undefined : asset(resource.resources_id!.file.id)"
                 class="w-full uppercase text-xs green bold tracking-widest text-right services-section__resource-card-link"
@@ -270,19 +269,15 @@ const published = (news: { date_published?: string | null, date_updated?: string
                 :style="resource.resources_id!.require_info ? { cursor: 'pointer' } : undefined"
                 @click="askForFile($event, resource.resources_id!)"
               >
-                View File
-                <UniversalLinkIcon class="ml-2" />
-              </a>
-              <a
+                View File</St8LinkArrow>
+              <St8LinkArrow
                 v-if="resource.resources_id!.type === 'External Link'"
                 :href="resource.resources_id!.link || undefined"
                 target="_blank"
                 rel="noreferrer"
                 class="w-full uppercase text-xs green bold tracking-widest text-right services-section__resource-card-link"
               >
-                Go to Resource
-                <UniversalLinkIcon class="ml-2" />
-              </a>
+                Go to Resource</St8LinkArrow>
             </div>
           </div>
         </div>

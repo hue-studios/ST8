@@ -45,24 +45,20 @@ const tags = computed(() => props.item.tags || [])
       {{ date }}
     </h5>
 
-    <NuxtLink
+    <St8LinkArrow
       v-if="item.type === 'ST8 Article'"
       :to="'/regional-news/' + item.url"
       class="w-full uppercase text-xs green bold tracking-widest pb-8 px-4"
     >
-      Read Article
-      <UniversalLinkIcon class="ml-2" />
-    </NuxtLink>
-    <a
+      Read Article</St8LinkArrow>
+    <St8LinkArrow
       v-if="item.type === 'External Article'"
       :href="item.link || undefined"
       target="_blank"
       rel="noreferrer"
       class="w-full uppercase text-xs green bold tracking-widest pb-8 px-4"
     >
-      Visit Article Link
-      <UniversalLinkIcon class="ml-2" />
-    </a>
+      Visit Article Link</St8LinkArrow>
   </div>
 </template>
 

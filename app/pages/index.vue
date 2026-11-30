@@ -209,7 +209,7 @@ onBeforeUnmount(() => {
       <a id="home-intro__logo" @click.prevent="changePanelTwo()">
         <LayoutLogoName />
         <h5 class="uppercase absolute">Regional Board</h5>
-        <UniversalPulseIcon icon-i-d="" class-name="block button" />
+        <St8LinkArrow class="button" />
       </a>
 
       <div id="home-intro__navigation" class="w-full flex justify-around items-center absolute home-intro__navigation">
@@ -255,10 +255,8 @@ onBeforeUnmount(() => {
             region’s growth and success.
           </p>
           <div class="w-full flex items-center justify-center flex-row">
-            <NuxtLink v-for="link in ACTIVE_LINKS" :key="link.to" :to="link.to" :class="LINK_CLASS">
-              {{ link.label }}
-              <UniversalPulseIcon icon-i-d="" class-name="inline-block button" />
-            </NuxtLink>
+            <St8LinkArrow v-for="link in ACTIVE_LINKS" :key="link.to" :to="link.to" :class="LINK_CLASS">
+              {{ link.label }}</St8LinkArrow>
           </div>
         </div>
         <div v-else-if="panel === 'regional'" id="regional-caption" key="2" class="home-intro__navigation-description show">
@@ -271,10 +269,8 @@ onBeforeUnmount(() => {
             <strong>powerful economy</strong>, and create the best opportunities for <strong>growth</strong>.
           </p>
           <div class="w-full flex items-center justify-center flex-row">
-            <NuxtLink v-for="link in REGIONAL_LINKS" :key="link.to" :to="link.to" :class="LINK_CLASS">
-              {{ link.label }}
-              <UniversalPulseIcon icon-i-d="" class-name="inline-block button" />
-            </NuxtLink>
+            <St8LinkArrow v-for="link in REGIONAL_LINKS" :key="link.to" :to="link.to" :class="LINK_CLASS">
+              {{ link.label }}</St8LinkArrow>
           </div>
         </div>
         <div v-else-if="panel === 'now'" id="now-caption" key="3" class="home-intro__navigation-description show">
@@ -286,10 +282,8 @@ onBeforeUnmount(() => {
             opportunity that is available to them in order to continually strengthen the economic growth of our region.
           </p>
           <div class="w-full flex items-center justify-center flex-row">
-            <NuxtLink v-for="link in NOW_LINKS" :key="link.to" :to="link.to" :class="LINK_CLASS">
-              {{ link.label }}
-              <UniversalPulseIcon icon-i-d="" class-name="block button" />
-            </NuxtLink>
+            <St8LinkArrow v-for="link in NOW_LINKS" :key="link.to" :to="link.to" :class="LINK_CLASS">
+              {{ link.label }}</St8LinkArrow>
           </div>
         </div>
       </Transition>
@@ -310,10 +304,8 @@ onBeforeUnmount(() => {
         <!-- Plain text from the CMS: keep staff's line breaks, trimmed so a trailing one leaves no gap. -->
         <p class="white whitespace-pre-line xl:ml-2" v-text="(organization.mission_statement || '').trim()" />
       </div>
-      <NuxtLink to="/regional-organization" class="uppercase green pt-2 link-font">
-        Learn More<span class="hidden md:inline-block ml-2"> About Southern Tier 8</span>
-        <UniversalLinkIcon class="ml-1" />
-      </NuxtLink>
+      <St8LinkArrow to="/regional-organization" class="uppercase green pt-2 link-font">
+        Learn More<span class="hidden md:inline-block ml-2"> About Southern Tier 8</span></St8LinkArrow>
       <div id="cropped-overlay" class="absolute" />
     </div>
     <div
@@ -342,9 +334,8 @@ onBeforeUnmount(() => {
           <NowNewsCardVertical :item="item" />
         </template>
       </CardSwiper>
-      <NuxtLink to="/regional-news" class="green w-full text-center pt-8 tracking-widest uppercase link-font">
-        View All {{ data!.newsCount }} Articles <UniversalLinkIcon class="ml-2" />
-      </NuxtLink>
+      <St8LinkArrow to="/regional-news" class="green w-full text-center pt-8 tracking-widest uppercase link-font">
+        View All {{ data!.newsCount }} Articles</St8LinkArrow>
     </div>
     <div id="home__funding" class="w-full flex relative justify-center items-center flex-col flex-wrap relative home__section">
       <h2 class="uppercase thin-font w-full relative mb-2 pl-2 green home__title">Looking for funding?</h2>
@@ -354,9 +345,8 @@ onBeforeUnmount(() => {
           match support requirements and budgets.
         </p>
       </div>
-      <NuxtLink to="/how-to-apply" class="mt-4 sm:mt-8 uppercase py-4 px-12">
-        ARC Opportunities<UniversalLinkIcon class="ml-2" />
-      </NuxtLink>
+      <St8LinkArrow to="/how-to-apply" class="mt-4 sm:mt-8 uppercase py-4 px-12">
+        ARC Opportunities</St8LinkArrow>
     </div>
 
     <div
@@ -381,10 +371,8 @@ onBeforeUnmount(() => {
         </h3>
       </template>
 
-      <NuxtLink to="/regional-partnerships" class="green w-full text-center pt-8 link-font">
-        LEARN MORE<span class="hidden sm:inline-block ml-2"> ABOUT PARTNERSHIPS</span><span class="hidden md:inline-block ml-2"> AND HOW YOU CAN BE INVOLVED</span>
-        <UniversalLinkIcon class="ml-2" />
-      </NuxtLink>
+      <St8LinkArrow to="/regional-partnerships" class="green w-full text-center pt-8 link-font">
+        LEARN MORE<span class="hidden sm:inline-block ml-2"> ABOUT PARTNERSHIPS</span><span class="hidden md:inline-block ml-2"> AND HOW YOU CAN BE INVOLVED</span></St8LinkArrow>
     </div>
 
     <div id="home__programs" class="w-full flex relative justify-center items-center flex-row flex-wrap relative home__section">
@@ -402,9 +390,8 @@ onBeforeUnmount(() => {
           <ProgramsProgramCard :program="item" />
         </template>
       </CardSwiper>
-      <NuxtLink to="/economic-development-programs" class="green w-full text-center pt-8 tracking-widest uppercase link-font">
-        View All {{ data!.programsCount }} Programs <UniversalLinkIcon class="ml-2" />
-      </NuxtLink>
+      <St8LinkArrow to="/economic-development-programs" class="green w-full text-center pt-8 tracking-widest uppercase link-font">
+        View All {{ data!.programsCount }} Programs</St8LinkArrow>
     </div>
     <div id="home__data" class="w-full flex relative justify-center items-center flex-col relative shadow-lg home__section">
       <h2 class="uppercase green relative thin-font grey mb-2 pl-2 pr-2 w-full text-center home__title">
@@ -414,9 +401,8 @@ onBeforeUnmount(() => {
         <p>The Southern Tier region features 10 major industry sectors.</p>
       </div>
       <IndustryChart />
-      <NuxtLink to="/regional-profile" class="green w-full text-center pt-16 tracking-widest uppercase link-font">
-        View Regional Profile <UniversalLinkIcon class="ml-2" />
-      </NuxtLink>
+      <St8LinkArrow to="/regional-profile" class="green w-full text-center pt-16 tracking-widest uppercase link-font">
+        View Regional Profile</St8LinkArrow>
     </div>
   </div>
 </template>

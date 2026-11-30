@@ -31,7 +31,7 @@ defineProps<{
       <p v-if="banner.text" class="white">{{ banner.text }}</p>
       <span class="uppercase green link-font home__housing-banner-cta">
         Learn more
-        <UniversalLinkIcon class="ml-1" />
+        <St8LinkArrow class="ml-1" />
       </span>
     </div>
   </NuxtLink>

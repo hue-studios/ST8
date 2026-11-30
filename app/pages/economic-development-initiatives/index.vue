@@ -44,7 +44,7 @@ useScrollLine({ paths: ['straight-line', 'initiatives-line'] })
         Initiatives
         <span class="tracking-wider">
           Learn what initiatives are and how they are created
-          <UniversalPulseIcon class-name="inline-block" />
+          <St8LinkArrow class="ml-2" />
         </span>
       </h2>
       <div
@@ -62,18 +62,16 @@ useScrollLine({ paths: ['straight-line', 'initiatives-line'] })
         </h1>
         <div class="w-full md:absolute flex flex-col justify-center px-2 initiatives__intro-card-back">
           <p class="navy text-xs mt-2 mb-2 md:mt-0">{{ truncate(initiative.goal, 140) }}</p>
-          <NuxtLink
+          <St8LinkArrow
             :to="'/economic-development-initiatives/' + initiative.url"
             class="uppercase tracking-wider navy bold text-xs w-full text-right md:text-center lg:mt-2 block initiatives__intro-card-link"
           >
-            Learn More<span class="hidden"> about {{ initiative.title }}.</span>
-            <UniversalLinkIcon class="ml-0" />
-          </NuxtLink>
+            Learn More<span class="hidden"> about {{ initiative.title }}.</span></St8LinkArrow>
         </div>
       </div>
     </div>
     <div id="initiatives__story" class="flex flex-col justify-start items-center relative initiatives__story">
-      <UniversalPulseIcon icon-i-d="start-btn" class-name="button" />
+      <St8TimelineDot id="start-btn" />
       <svg id="straightLineSVG" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 695.51">
         <path
           id="straight-line"
@@ -116,12 +114,11 @@ useScrollLine({ paths: ['straight-line', 'initiatives-line'] })
           and continuously adapt our initiatives to meet the demands of the ever-changing economic forecast and growth
           of our region.
         </p>
-        <NuxtLink
+        <St8LinkArrow
           to="/economic-development-programs"
           class="w-full absolute uppercase tracking-wider green text-center lg:text-left lg:px-0"
         >
-          Learn about our programs <UniversalLinkIcon class="ml-2" />
-        </NuxtLink>
+          Learn about our programs</St8LinkArrow>
       </div>
       <h3 id="how-title" class="uppercase green relative initiatives__title">Where do these initiatives come from?</h3>
       <div id="how-description" class="relative p-6 initiatives__description">
@@ -133,20 +130,19 @@ useScrollLine({ paths: ['straight-line', 'initiatives-line'] })
           challenges and opportunities.
         </p>
       </div>
-      <UniversalPulseIcon icon-i-d="finish-btn" class-name="button" />
+      <St8TimelineDot id="finish-btn" />
     </div>
 
     <div id="initiatives__conclusion" class="w-full flex items-center justify-center flex-col py-20">
       <h3 class="green thin-font uppercase relative tracking-widest pb-8">SELECT AN INITIATIVE TO LEARN MORE:</h3>
 
-      <NuxtLink
+      <St8LinkArrow
         v-for="initiative in initiatives"
         :key="initiative.id"
         :to="'/economic-development-initiatives/' + initiative.url"
         class="uppercase tracking-widest py-4 bold mb-6"
       >
-        {{ initiative.title }} <UniversalLinkIcon />
-      </NuxtLink>
+        {{ initiative.title }}</St8LinkArrow>
     </div>
   </div>
 </template>

@@ -125,7 +125,7 @@ useScrollLine({ paths: ['straight-line', 'program-line'] })
       </div>
     </div>
     <div id="program__story" class="flex flex-col justify-start items-center relative program__story">
-      <UniversalPulseIcon icon-i-d="start-btn" class-name="button" />
+      <St8TimelineDot id="start-btn" />
       <svg id="straightLineSVG" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 695.51">
         <path
           id="straight-line"
@@ -162,27 +162,23 @@ useScrollLine({ paths: ['straight-line', 'program-line'] })
       <div id="accomplishes-description" class="relative p-6 program__description">
         <div :class="{ tooLong: tooLongContent }" v-html="program.what_it_accomplishes" />
         <div v-if="program.accomplishes_links && program.accomplishes_links.length" class="mt-2">
-          <NuxtLink
+          <St8LinkArrow
             v-if="!program.accomplishes_links[0]!.external"
             :to="program.accomplishes_links[0]!.link"
             class="w-full absolute uppercase tracking-wider green bold text-center lg:text-left lg:px-0"
           >
-            {{ program.accomplishes_links[0]!.title }}
-            <UniversalLinkIcon class="ml-2" />
-          </NuxtLink>
-          <a
+            {{ program.accomplishes_links[0]!.title }}</St8LinkArrow>
+          <St8LinkArrow
             v-else
             :href="program.accomplishes_links[0]!.link"
             target="_blank"
             rel="noreferrer"
             class="w-full absolute uppercase tracking-wider green bold text-center lg:text-left lg:px-0"
           >
-            {{ program.accomplishes_links[0]!.title }}
-            <UniversalLinkIcon class="ml-2" />
-          </a>
+            {{ program.accomplishes_links[0]!.title }}</St8LinkArrow>
         </div>
       </div>
-      <UniversalPulseIcon icon-i-d="finish-btn" class-name="button" />
+      <St8TimelineDot id="finish-btn" />
     </div>
     <div class="flex flex-col justify-center items-center relative program__related">
       <h3 class="uppercase green relative program__title">Partners</h3>

@@ -172,4 +172,13 @@
   [role='button']:not(:disabled) {
     cursor: pointer;
   }
+  /* Every link and button shows a focus ring when tabbed to. Navy reads on white and on the green and teal panels; the
+     utilities on shadcn buttons (`outline-none` plus a ring) still win, so those keep their own ring. */
+  a:focus-visible,
+  button:focus-visible,
+  [role='button']:focus-visible {
+    outline: 2px solid var(--color-navy);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
 }

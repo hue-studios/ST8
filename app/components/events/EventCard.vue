@@ -25,13 +25,11 @@ const asset = useAsset()
         </h4>
         <p class="w-full hidden md:inline-block">{{ truncate(event.description, 80) }}</p>
       </div>
-      <NuxtLink
+      <St8LinkArrow
         :to="'/regional-events/' + event.url"
         class="flex items-center justify-center events__event-link"
         :aria-label="event.title"
-      >
-        <UniversalLinkIcon />
-      </NuxtLink>
+      />
     </div>
   </div>
 </template>
