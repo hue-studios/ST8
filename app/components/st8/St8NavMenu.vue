@@ -67,7 +67,7 @@ const open = ref('')
                   @click="open = ''"
                 >
                   <span class="block text-[12px] uppercase tracking-[0.25em] text-navy">{{ link.label }}</span>
-                  <span class="mt-1 block text-sm leading-snug font-light text-navy/70">{{ link.description }}</span>
+                  <span class="mt-0 block text-sm leading-tight font-light text-navy/70">{{ link.description }}</span>
                 </NuxtLink>
               </NavigationMenuLink>
             </li>

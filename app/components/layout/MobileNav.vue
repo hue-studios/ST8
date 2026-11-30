@@ -44,7 +44,7 @@ function openSearch() {
     v-model:open="open"
     title="Menu"
     side="left"
-    class="mobile-nav-sheet z-[70] inset-0 h-screen w-full max-w-none border-0 bg-navy p-0 sm:max-w-none"
+    class="mobile-nav-sheet z-[70] inset-0 h-screen w-full max-w-none overflow-hidden border-0 bg-navy p-0 sm:max-w-none"
   >
     <nav id="nav-bar" aria-label="Main" :class="{ 'in-left': shown }" @click="open = false">
       <LayoutLogoName />
@@ -80,8 +80,10 @@ function openSearch() {
 .mobile-nav-sheet nav#nav-bar.in-left {
   position: relative;
   transform: none;
+  // The nav is the only thing that scrolls, so the sheet's close button (a child of the sheet) stays put.
   height: 100%;
-  min-height: 100vh;
+  min-height: 0;
+  overscroll-behavior: contain;
   // Grouped, the list can be taller than a short phone; `safe` keeps its top reachable instead of cut off.
   justify-content: safe center;
   padding: 24px 0;
