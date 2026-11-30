@@ -10,7 +10,20 @@
   width: 33.3333%;
   text-align: center;
   cursor: pointer;
+  // Only what moves it (to the top when open) and the fade; not the focus outline.
   transition: 0.35s $curve;
+  transition-property: bottom, right, opacity;
+  // A <button> now: drop the browser's own button look so it matches the toolbar as before.
+  appearance: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  &:focus-visible {
+    outline: 2px solid $green;
+    outline-offset: -4px;
+  }
 
   // @media (min-width: $breakpoint-small) {
   //   width: 25%;
@@ -25,6 +38,7 @@
   }
 
   #nav-icon {
+    display: block;
     width: 55px;
     height: 35px;
     position: relative;
@@ -126,6 +140,8 @@
 }
 // While the menu is open the burger's X (above) would sit beside the menu's own close button, but the open menu makes
 // the rest of the page inert, so it could not be tapped. The menu's own button closes it; the burger steps aside.
+// Transparent rather than visibility: hidden, which would stop the menu handing focus back to it on close.
 #nav-btn.open {
-  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
 }

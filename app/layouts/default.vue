@@ -16,9 +16,19 @@ const menuOpen = ref(false)
     </div>
 
     <LayoutMobileNav v-model:open="menuOpen" />
-    <div id="nav-btn" :class="{ open: menuOpen }" @click.prevent="menuOpen = !menuOpen">
-      <div id="nav-icon"><span /> <span /> <span /></div>
-    </div>
+    <!-- The phone menu's button (fixed, bottom right, under 1024px). A real button so it can be reached with Tab, opened
+         with Enter or Space, and announced as "Menu, button, collapsed/expanded"; closing the menu returns focus here. -->
+    <button
+      id="nav-btn"
+      type="button"
+      aria-label="Menu"
+      aria-haspopup="dialog"
+      :aria-expanded="menuOpen"
+      :class="{ open: menuOpen }"
+      @click="menuOpen = !menuOpen"
+    >
+      <span id="nav-icon" aria-hidden="true"><span /> <span /> <span /></span>
+    </button>
     <div id="mobile-toolbar">
       <NuxtLink to="/regional-news/">News</NuxtLink>
       <NuxtLink to="/economic-development-initiatives/">Initiatives</NuxtLink>
