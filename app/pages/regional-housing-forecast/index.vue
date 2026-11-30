@@ -66,7 +66,7 @@ useHead({
         <NuxtLink
           v-if="program"
           :to="`/economic-development-programs/${program.url}`"
-          class="uppercase tracking-widest text-xs green mt-6 housing-forecast__program-link"
+          class="uppercase tracking-widest text-[0.75rem] green mt-6 housing-forecast__program-link"
         >
           Part of {{ program.title }}
         </NuxtLink>
@@ -113,6 +113,6 @@ useHead({
 </template>
 
 <style>
-@import '~/assets/css/pageStyles.css';
-@import '~/assets/css/pages/housingForecast.css';
+@import '~/assets/css/pageStyles.css' layer(legacy);
+@import '~/assets/css/pages/housingForecast.css' layer(legacy);
 </style>

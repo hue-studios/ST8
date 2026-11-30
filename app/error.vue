@@ -16,10 +16,13 @@ const props = defineProps<{ error: NuxtError }>()
 </template>
 
 <style>
-@import '~/assets/css/layout/mobileNav.css';
-#error {
-  .link-icon {
-    transform: scale(0.8);
+@import '~/assets/css/layout/mobileNav.css' layer(legacy);
+
+@layer legacy {
+  #error {
+    .link-icon {
+      transform: scale(0.8);
+    }
   }
 }
 </style>

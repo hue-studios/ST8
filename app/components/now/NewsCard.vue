@@ -22,8 +22,8 @@ const date = computed(() => {
     :id="'news-card-' + item.id"
     class="w-full flex items-center justify-start flex-row mb-6 shadow-lg relative news-card"
   >
-    <div class="w-full news-card__image" :style="{ backgroundImage: `url(${cover})` }" />
-    <div class="w-full flex flex-col items-start justify-center news-card__content">
+    <div class="news-card__image" :style="{ backgroundImage: `url(${cover})` }" />
+    <div class="flex flex-col items-start justify-center news-card__content">
       <h2 class="uppercase tracking-wider w-full mb-2 news-card__title">
         {{ short(item.title, 65) }}
       </h2>
@@ -53,5 +53,5 @@ const date = computed(() => {
 </template>
 
 <style>
-@import '~/assets/css/components/newsCard.css';
+@import '~/assets/css/components/newsCard.css' layer(legacy);
 </style>

@@ -111,6 +111,6 @@ useHead(() => ({
 </template>
 
 <style>
-@import '~/assets/css/pageStyles.css';
-@import '~/assets/css/pages/housingForecast.css';
+@import '~/assets/css/pageStyles.css' layer(legacy);
+@import '~/assets/css/pages/housingForecast.css' layer(legacy);
 </style>

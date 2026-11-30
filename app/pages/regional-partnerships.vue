@@ -22,9 +22,9 @@ const workforcePartners = computed(() => withCategory('Workforce'))
 const developerPartners = computed(() => withCategory('Economic Developer'))
 
 const county = computed(() => [
-  { items: plannerPartners.value, title: 'County Planners', cover: true },
-  { items: workforcePartners.value, title: 'Workforce Partners', cover: false },
-  { items: developerPartners.value, title: 'Economic Development Agencies', cover: true },
+  { items: plannerPartners.value, title: 'County Planners' },
+  { items: workforcePartners.value, title: 'Workforce Partners' },
+  { items: developerPartners.value, title: 'Economic Development Agencies' },
 ])
 const count = (n: number) => String(n).padStart(2, '0')
 
@@ -45,7 +45,7 @@ useShareMeta({
         <span class="bold font-black">Def:</span> the state or condition of being a partner; participation;
         association; joint interest.
       </p>
-      <h5 class="absolute green uppercase tracking-widest w-5/6 text-center">
+      <h5 class="absolute green uppercase tracking-widest text-center">
         Our joint interest is the Southern Tier 8 region.
       </h5>
     </div>
@@ -78,7 +78,7 @@ useShareMeta({
                 target="_blank"
                 rel="noopener"
                 :aria-label="item.title"
-                class="shadow-lg border-gray-100 rounded-full bg-cover bg-no-repeat mx-4"
+                class="shadow-lg rounded-full bg-no-repeat mx-4"
                 :style="{ backgroundImage: `url(${asset(item.logo!.id)})` }"
               />
             </template>
@@ -103,8 +103,7 @@ useShareMeta({
                 target="_blank"
                 rel="noopener"
                 :aria-label="item.title"
-                class="shadow-lg border-gray-100 rounded-full bg-no-repeat mx-4"
-                :class="{ 'bg-cover': group.cover }"
+                class="shadow-lg rounded-full bg-no-repeat mx-4"
                 :style="{ backgroundImage: `url(${asset(item.logo!.id)})` }"
               />
             </template>
@@ -120,5 +119,5 @@ useShareMeta({
 </template>
 
 <style>
-@import '~/assets/css/pages/partnerships.css';
+@import '~/assets/css/pages/partnerships.css' layer(legacy);
 </style>

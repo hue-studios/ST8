@@ -43,8 +43,8 @@ export default defineNuxtConfig({
   // components from their barrel. Pages and feature components use the St8 wrappers, never ui/ directly.
   components: [{ path: '~/components', extensions: ['vue'], ignore: ['ui/**'] }],
 
-  // Tailwind first, then the site's own CSS, so it wins ties exactly as the Sass did on the Nuxt 2 site.
-  css: ['~/assets/css/main.css', '~/assets/css/site.css', 'vue-sonner/style.css'],
+  // main.css declares the cascade layers (and imports the vendor CSS into `vendor`); site.css puts itself in `legacy`.
+  css: ['~/assets/css/main.css', '~/assets/css/site.css'],
 
   vite: {
     plugins: [tailwindcss()],
@@ -95,6 +95,11 @@ export default defineNuxtConfig({
         // guards the host (staging); on the public site it changes nothing.
         { rel: 'manifest', href: '/manifest.json', crossorigin: 'use-credentials' as const },
       ],
+      // The cascade layer order, ahead of every stylesheet. A layer ranks by where its name first appears in the page,
+      // and Nuxt inlines some components' `@layer legacy { }` styles before the link to main.css, which would make
+      // `legacy` the lowest layer, below preflight. Keep this list the same as the @layer line at the top of main.css, plus
+      // `properties` first: Tailwind's fallbacks for browsers without @property, which must stay below everything.
+      style: [{ innerHTML: '@layer properties, theme, base, vendor, legacy, components, utilities;', tagPriority: 'critical' }],
     },
     // Pages cross-fade, as on the Nuxt 2 site (`.page-*` in assets/css/transitions.css).
     pageTransition: { name: 'page', mode: 'out-in' },

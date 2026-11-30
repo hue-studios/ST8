@@ -145,25 +145,27 @@
 </template>
 
 <style>
-.logo {
-  .cls-1 {
-    fill: var(--color-dark-blue);
-    animation: animateBlueFill 5s var(--ease-curve) infinite;
+@layer legacy {
+  .logo {
+    .cls-1 {
+      fill: var(--color-dark-blue);
+      animation: animateBlueFill 5s var(--ease-curve) infinite;
+    }
+    .cls-2 {
+      fill: var(--color-brand);
+    }
+    .cls-3 {
+      fill: var(--color-dark-blue);
+    }
   }
-  .cls-2 {
-    fill: var(--color-brand);
-  }
-  .cls-3 {
-    fill: var(--color-dark-blue);
-  }
-}
-@keyframes animateBlueFill {
-  0%,
-  100% {
-    fill: var(--color-dark-blue);
-  }
-  50% {
-    fill: var(--color-grey);
+  @keyframes animateBlueFill {
+    0%,
+    100% {
+      fill: var(--color-dark-blue);
+    }
+    50% {
+      fill: var(--color-grey);
+    }
   }
 }
 </style>

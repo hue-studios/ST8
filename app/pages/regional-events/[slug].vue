@@ -70,7 +70,7 @@ useSchemaOrg([
             <NuxtImg v-if="item.image" :src="item.image.id" :modifiers="{ key: 'medium' }" :alt="item.title" />
           </div>
           <div class="w-1/2 flex items-center justify-center flex-col">
-            <h1 class="w-full uppercase green pl-4 text-left event__page-title" :class="{ 'text-xs': tooLong }">
+            <h1 class="w-full uppercase green pl-4 text-left event__page-title" :class="{ 'too-long': tooLong }">
               <span class="navy">Event: </span>
               {{ item.title }}
             </h1>
@@ -126,8 +126,11 @@ useSchemaOrg([
 </template>
 
 <style>
-@import '~/assets/css/pages/event.css';
-#event .event__links .link-icon {
-  margin-left: 4px;
+@import '~/assets/css/pages/event.css' layer(legacy);
+
+@layer legacy {
+  #event .event__links .link-icon {
+    margin-left: 4px;
+  }
 }
 </style>

@@ -16,7 +16,7 @@ const date = computed(() => {
     class="w-full flex items-center justify-start flex-row mb-6 shadow-lg relative report-card"
   >
     <div class="w-full flex flex-col items-start justify-center report-card__content">
-      <h2 class="uppercase tracking-wider w-full mb-1 report-card__title">
+      <h2 class="uppercase w-full mb-1 report-card__title">
         {{ item.title }}
       </h2>
       <h5 v-if="date" class="w-full uppercase navy tracking-widest report-card__date">
@@ -38,46 +38,48 @@ const date = computed(() => {
 </template>
 
 <style>
-.report-card {
-  border: thin solid color-mix(in srgb, var(--color-grey) 20%, transparent);
-  background: color-mix(in srgb, var(--color-grey) 5%, transparent);
-  backdrop-filter: blur(2px);
-  max-width: 680px;
-  .report-card__content {
-    padding: 1rem;
-    .report-card__title {
-      font-size: 12px;
-      line-height: 15px;
-      display: flex;
-      align-items: center;
-      justify-content: flex-start;
-      font-weight: 400;
-      color: var(--color-navy);
+@layer legacy {
+  .report-card {
+    border: thin solid color-mix(in srgb, var(--color-grey) 20%, transparent);
+    background: color-mix(in srgb, var(--color-grey) 5%, transparent);
+    backdrop-filter: blur(2px);
+    max-width: 680px;
+    .report-card__content {
+      padding: 1rem;
+      .report-card__title {
+        font-size: 12px;
+        line-height: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        font-weight: 400;
+        color: var(--color-navy);
+        letter-spacing: 0.2em;
+        @media (min-width: 640px) {
+          font-size: 18px;
+          line-height: 20px;
+        }
+      }
+      .report-card__date {
+        font-size: 8px;
+      }
+    }
+    .report-card__link {
+      font-size: 10px;
       letter-spacing: 0.2em;
-      @media (min-width: 640px) {
-        font-size: 18px;
-        line-height: 20px;
+      padding: 1rem;
+      .parent {
+        width: 75px;
+        @media (min-width: 640px) {
+          width: 150px;
+        }
       }
-    }
-    .report-card__date {
-      font-size: 8px;
-    }
-  }
-  .report-card__link {
-    font-size: 10px;
-    letter-spacing: 0.2em;
-    padding: 1rem;
-    .parent {
-      width: 75px;
-      @media (min-width: 640px) {
-        width: 150px;
-      }
-    }
-    svg {
-      height: 20px;
-      width: auto;
-      path {
-        fill: var(--color-brand);
+      svg {
+        height: 20px;
+        width: auto;
+        path {
+          fill: var(--color-brand);
+        }
       }
     }
   }

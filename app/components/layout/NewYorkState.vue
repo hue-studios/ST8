@@ -382,22 +382,24 @@
 </template>
 
 <style>
-.new-york-state {
-  .nys-bg {
-    /* fill: #001a38; */
-    fill: none;
-    stroke: var(--color-navy);
-  }
-  .st8-bg {
-    fill: var(--color-navy);
-  }
-  .st8-outlines {
-    fill: none;
-    stroke: var(--color-brand);
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    stroke-width: 2px;
-    opacity: 1;
+@layer legacy {
+  .new-york-state {
+    .nys-bg {
+      /* fill: #001a38; */
+      fill: none;
+      stroke: var(--color-navy);
+    }
+    .st8-bg {
+      fill: var(--color-navy);
+    }
+    .st8-outlines {
+      fill: none;
+      stroke: var(--color-brand);
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 2px;
+      opacity: 1;
+    }
   }
 }
 </style>

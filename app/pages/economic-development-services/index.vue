@@ -104,7 +104,7 @@ const published = (news: { date_published?: string | null, date_updated?: string
           class="flex flex-col p-4 shadow-lg services-intro__core"
           @click.prevent="scrollToSection('#' + group.core!.url)"
         >
-          <span class="uppercase green bold tracking-widest services-intro__core-title">{{ group.core!.title }}</span>
+          <span class="uppercase green bold services-intro__core-title">{{ group.core!.title }}</span>
           <span v-if="group.core!.need" class="navy mt-2 services-intro__core-need">“{{ group.core!.need }}”</span>
         </a>
       </nav>
@@ -160,11 +160,11 @@ const published = (news: { date_published?: string | null, date_updated?: string
         <h3 class="uppercase green thin-font md:sticky services-section__title">{{ service.title }}</h3>
 
         <div v-if="service.purpose" class="w-full md:w-1/2 services-section__content">
-          <h3 class="w-full uppercase text-xs green text-left bold">Purpose</h3>
+          <h3 class="w-full uppercase green text-left bold">Purpose</h3>
           <div v-html="service.purpose" />
         </div>
         <div v-if="service.how_we_help" class="w-full md:w-1/2 services-section__content">
-          <h3 class="w-full uppercase text-xs green text-left bold">How we help</h3>
+          <h3 class="w-full uppercase green text-left bold">How we help</h3>
           <div v-html="service.how_we_help" />
           <!-- The live page's relative link resolved to /economic-development-services/how-to-apply, which does not exist. -->
           <St8LinkArrow
@@ -175,14 +175,14 @@ const published = (news: { date_published?: string | null, date_updated?: string
             How to Apply</St8LinkArrow>
         </div>
         <div v-if="service.who_it_is_for" class="w-full md:w-1/2 services-section__content">
-          <h3 class="w-full uppercase text-xs green text-left bold">Who is this for?</h3>
+          <h3 class="w-full uppercase green text-left bold">Who is this for?</h3>
           <div v-html="service.who_it_is_for" />
         </div>
         <div
           v-if="service.example_programs.length > 0 || service.news.length > 0"
           class="w-full md:w-1/2 services-section__content"
         >
-          <h3 class="w-full uppercase text-xs green text-left bold">Recent Investment</h3>
+          <h3 class="w-full uppercase green text-left bold">Recent Investment</h3>
           <div class="w-full flex flex-col items-center justify-start mt-4">
             <NuxtLink
               v-for="program in service.example_programs"
@@ -197,7 +197,7 @@ const published = (news: { date_published?: string | null, date_updated?: string
               />
               <div class="flex flex-col services-section__program-content">
                 <h4 class="uppercase mb-2">{{ program.programs_id.title }}</h4>
-                <div class="w-full flex flex-row items-start justify-start text-xs services-section__program-tags">
+                <div class="w-full flex flex-row items-start justify-start leading-4 services-section__program-tags">
                   <h5 v-if="program.programs_id.initiatives.length > 0" class="uppercase navy bold">
                     {{ program.programs_id.initiatives.length }}
                     <span class="green">Initiative<span v-if="program.programs_id.initiatives.length > 1">s</span> </span>
@@ -217,7 +217,7 @@ const published = (news: { date_published?: string | null, date_updated?: string
                   </h5>
                 </div>
               </div>
-              <div class="flex items-center justify-center services-section__program-link">
+              <div class="items-center justify-center services-section__program-link">
                 <St8LinkArrow />
               </div>
             </NuxtLink>
@@ -234,28 +234,28 @@ const published = (news: { date_published?: string | null, date_updated?: string
               />
               <div class="flex flex-col services-section__program-content">
                 <h4 class="uppercase mb-2">{{ article.news_id!.title }}</h4>
-                <div class="w-full flex flex-row items-start justify-start text-xs services-section__program-tags">
+                <div class="w-full flex flex-row items-start justify-start leading-4 services-section__program-tags">
                   <h5 class="uppercase navy bold">
                     <span class="green">Published </span>
                     {{ published(article.news_id!) }}
                   </h5>
                 </div>
               </div>
-              <div class="flex items-center justify-center services-section__program-link">
+              <div class="items-center justify-center services-section__program-link">
                 <St8LinkArrow />
               </div>
             </NuxtLink>
           </div>
         </div>
         <div v-if="service.resources.length > 0" class="w-full md:w-1/2 services-section__content">
-          <h3 class="w-full uppercase text-xs green text-left bold">Resources</h3>
+          <h3 class="w-full uppercase green text-left bold">Resources</h3>
           <div class="w-full flex flex-col items-center justify-start mt-4">
             <div
               v-for="resource in service.resources"
               :key="resource.resources_id!.id"
-              class="w-full flex items-center justify-center flex-col mb-10 p-4 md:p-6 shadow-lg services-section__resource-card"
+              class="flex items-center justify-center flex-col mb-10 p-4 md:p-6 shadow-lg services-section__resource-card"
             >
-              <h5 class="uppercase tracking-widest w-full mb-4 pb-4 navy services-section__resource-card-title">
+              <h5 class="uppercase w-full mb-4 pb-4 navy services-section__resource-card-title">
                 {{ resource.resources_id!.title }}
               </h5>
               <p v-if="resource.resources_id!.description" class="navy services-section__resource-card-description">
@@ -287,5 +287,5 @@ const published = (news: { date_published?: string | null, date_updated?: string
 </template>
 
 <style>
-@import '~/assets/css/pages/services.css';
+@import '~/assets/css/pages/services.css' layer(legacy);
 </style>

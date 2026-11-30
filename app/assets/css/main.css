@@ -1,15 +1,14 @@
 /* Tailwind 4 foundation for the Nuxt 4 port.
 
-   Layer order matters here. The site's own CSS (site.css and assets/css/*, converted from Sass) is unlayered, and on the Nuxt 2 site it won ties with
-   Tailwind 3's utilities by source order and specificity. Tailwind 4 normally puts utilities in a cascade layer, which
-   every unlayered rule then beats outright (an `h3 { margin: 0 }` in that CSS would silently defeat `mb-4`). So theme and
-   preflight stay layered, utilities are imported unlayered, and main.css loads before site.css: the same ties, the same
-   winners as before. Step B of the plan puts that CSS in a `legacy` layer, and then this can go back to
-   `@import 'tailwindcss'`. */
-@layer theme, base, vendor, components, utilities;
-@import 'tailwindcss/theme.css' layer(theme);
-@import 'tailwindcss/preflight.css' layer(base);
-@import 'tailwindcss/utilities.css';
+   Layer order, lowest first: Tailwind's theme and preflight, vendor stylesheets (Swiper, v-calendar, vue-sonner), the
+   site's own CSS converted from Sass (`legacy`: site.css, assets/css/* and the components' style blocks), components,
+   then Tailwind's utilities. So a utility on an element always beats a legacy rule for the same property, whatever the
+   legacy selector's specificity. Two things to know when reading the legacy CSS:
+   - Its `!important` rules now beat a utility's `!` modifier, since important declarations reverse the layer order.
+   - Anything left unlayered beats every layer here. Every style block puts its rules in `@layer legacy { }` and its
+     `@import`s get `layer(legacy)`; keep to that in new blocks, or write utilities instead. */
+@layer theme, base, vendor, legacy, components, utilities;
+@import 'tailwindcss';
 @import 'tw-animate-css';
 
 /* Swiper 12's stylesheet, in a layer below everything else: its `.swiper-slide { display: block }` and
@@ -20,6 +19,9 @@
 
 /* v-calendar's stylesheet, also below the site's CSS: the events page restyles .vc-* classes. */
 @import 'v-calendar/style.css' layer(vendor);
+
+/* vue-sonner's toasts (St8 toaster), also vendor: utilities passed to a toast win over its defaults. */
+@import 'vue-sonner/style.css' layer(vendor);
 
 /* Dark mode follows the `dark` class @nuxtjs/color-mode puts on <html>. It is held on `light` for now. */
 @custom-variant dark (&:is(.dark *));

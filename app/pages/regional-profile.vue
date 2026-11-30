@@ -13,7 +13,7 @@ useShareMeta({
     <div id="regional-intro" class="w-full flex flex-col justify-center items-center relative">
       <LayoutLogoName />
 
-      <h2 id="tag" class="bold uppercase mt-6 tracking-wider">
+      <h2 id="tag" class="bold uppercase tracking-wider">
         <span class="green">8</span> Counties. <span class="green">1</span> Region.
       </h2>
     </div>
@@ -69,14 +69,16 @@ useShareMeta({
 </template>
 
 <style>
-@import '~/assets/css/pageStyles.css';
-@import '~/assets/css/pages/regional.css';
+@import '~/assets/css/pageStyles.css' layer(legacy);
+@import '~/assets/css/pages/regional.css' layer(legacy);
 
-iframe#ceds-iframe {
-  height: 2000px;
-  min-height: 100vh;
-  body {
-    overflow: hidden;
+@layer legacy {
+  iframe#ceds-iframe {
+    height: 2000px;
+    min-height: 100vh;
+    body {
+      overflow: hidden;
+    }
   }
 }
 </style>

@@ -64,42 +64,44 @@ useShareMeta({
 </template>
 
 <style scoped>
-@import '~/assets/css/pages/resources.css';
+@import '~/assets/css/pages/resources.css' layer(legacy);
 
-.resources__title-container {
-  max-width: 800px;
-}
-.resources__title {
-  font-size: 28px;
-  line-height: 24px;
-  padding-left: 5px;
-  padding-right: 15px;
-  border-left: 10px solid var(--color-navy);
-  @media (min-width: 768px) {
-    font-size: 46px;
-    line-height: 36px;
-    border-left: 15px solid var(--color-navy);
+@layer legacy {
+  .resources__title-container {
+    max-width: 800px;
   }
-  .badge {
-    position: absolute;
-    right: -10px;
-    top: -15px;
-    width: 20px;
-    height: 20px;
-    line-height: 20px;
-    background: var(--color-navy);
-    color: var(--color-brand);
-    font-size: 10px;
-    font-family: var(--font-bold);
-    border-radius: 50%;
-    letter-spacing: normal;
+  .resources__title {
+    font-size: 28px;
+    line-height: 24px;
+    padding-left: 5px;
+    padding-right: 15px;
+    border-left: 10px solid var(--color-navy);
+    @media (min-width: 768px) {
+      font-size: 46px;
+      line-height: 36px;
+      border-left: 15px solid var(--color-navy);
+    }
+    .badge {
+      position: absolute;
+      right: -10px;
+      top: -15px;
+      width: 20px;
+      height: 20px;
+      line-height: 20px;
+      background: var(--color-navy);
+      color: var(--color-brand);
+      font-size: 10px;
+      font-family: var(--font-bold);
+      border-radius: 50%;
+      letter-spacing: normal;
+    }
   }
-}
-.resources__title-border {
-  height: 0px;
-  background: color-mix(in srgb, var(--color-grey) 50%, transparent);
-}
-.resource-card-data:nth-of-type(even) {
-  background: #eeeeee;
+  .resources__title-border {
+    height: 0px;
+    background: color-mix(in srgb, var(--color-grey) 50%, transparent);
+  }
+  .resource-card-data:nth-of-type(even) {
+    background: #eeeeee;
+  }
 }
 </style>

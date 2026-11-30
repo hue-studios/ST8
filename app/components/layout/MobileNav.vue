@@ -73,61 +73,63 @@ function openSearch() {
 </template>
 
 <style>
-@import '~/assets/css/layout/mobileNav.css';
+@import '~/assets/css/layout/mobileNav.css' layer(legacy);
 
-/* The old panel positioned and slid itself (translateX); the sheet does that now, so the nav fills the sheet. */
-.mobile-nav-sheet nav#nav-bar,
-.mobile-nav-sheet nav#nav-bar.in-left {
-  position: relative;
-  transform: none;
-  /* The nav is the only thing that scrolls, so the sheet's close button (a child of the sheet) stays put. */
-  height: 100%;
-  min-height: 0;
-  overscroll-behavior: contain;
-  /* Grouped, the list can be taller than a short phone; `safe` keeps its top reachable instead of cut off. */
-  justify-content: safe center;
-  padding: 24px 0;
-}
-.mobile-nav-sheet nav#nav-bar {
-  /* The logo SVG has no width of its own and filled the panel edge to edge; inset it like the links below it. */
-  .logo-name svg {
-    display: block;
-    width: 80%;
-    max-width: 320px;
-    height: auto;
-    margin: 0 auto;
+@layer legacy {
+  /* The old panel positioned and slid itself (translateX); the sheet does that now, so the nav fills the sheet. */
+  .mobile-nav-sheet nav#nav-bar,
+  .mobile-nav-sheet nav#nav-bar.in-left {
+    position: relative;
+    transform: none;
+    /* The nav is the only thing that scrolls, so the sheet's close button (a child of the sheet) stays put. */
+    height: 100%;
+    min-height: 0;
+    overscroll-behavior: contain;
+    /* Grouped, the list can be taller than a short phone; `safe` keeps its top reachable instead of cut off. */
+    justify-content: safe center;
+    padding: 24px 0;
   }
-  .mobile-nav-search {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 8px 20px;
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    border-radius: 999px;
+  .mobile-nav-sheet nav#nav-bar {
+    /* The logo SVG has no width of its own and filled the panel edge to edge; inset it like the links below it. */
+    .logo-name svg {
+      display: block;
+      width: 80%;
+      max-width: 320px;
+      height: auto;
+      margin: 0 auto;
+    }
+    .mobile-nav-search {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 20px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 999px;
+      color: #fff;
+      font-size: 13px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    p.mobile-nav-title:not(:first-of-type) {
+      margin-top: 18px;
+    }
+    p.mobile-nav-extra {
+      margin-top: 22px;
+    }
+  }
+  /* The sheet's own close button, on navy. Above #nav-bar (z-index 100 in layout/mobileNav.css), with a 44px tap area. */
+  .mobile-nav-sheet > button {
     color: #fff;
-    font-size: 13px;
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
-    margin-bottom: 8px;
+    z-index: 101;
+    top: 6px;
+    right: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    opacity: 0.85;
   }
-  p.mobile-nav-title:not(:first-of-type) {
-    margin-top: 18px;
-  }
-  p.mobile-nav-extra {
-    margin-top: 22px;
-  }
-}
-/* The sheet's own close button, on navy. Above #nav-bar (z-index 100 in layout/mobileNav.css), with a 44px tap area. */
-.mobile-nav-sheet > button {
-  color: #fff;
-  z-index: 101;
-  top: 6px;
-  right: 6px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  opacity: 0.85;
 }
 </style>

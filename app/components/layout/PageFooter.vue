@@ -115,12 +115,15 @@ const year = new Date().getFullYear()
 </template>
 
 <style>
-@import '~/assets/css/layout/pageFooter.css';
-#extra-link {
-  opacity: 0;
-  height: 20px;
-  position: absolute;
-  bottom: -20px;
-  left: -20px;
+@import '~/assets/css/layout/pageFooter.css' layer(legacy);
+
+@layer legacy {
+  #extra-link {
+    opacity: 0;
+    height: 20px;
+    position: absolute;
+    bottom: -20px;
+    left: -20px;
+  }
 }
 </style>

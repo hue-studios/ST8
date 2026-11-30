@@ -115,7 +115,7 @@ useShareMeta({
 
 // The intro's Active / Regional / Now panels. Moving to a higher-numbered panel slides the new one in from the right.
 const LINK_CLASS =
-  'green w-full text-center mt-4 tracking-widest uppercase inline-block flex items-center justify-center flex-col link-font'
+  'green w-full text-center mt-4 uppercase inline-block flex items-center justify-center flex-col link-font'
 // The three links under each panel come from the shared nav list (shared/utils/navigation.ts).
 const ACTIVE_LINKS = HOME_HERO_LINKS.active
 const REGIONAL_LINKS = HOME_HERO_LINKS.regional
@@ -212,20 +212,20 @@ onBeforeUnmount(() => {
         <St8LinkArrow class="button" />
       </a>
 
-      <div id="home-intro__navigation" class="w-full flex justify-around items-center absolute home-intro__navigation">
+      <div id="home-intro__navigation" class="flex justify-around items-center absolute home-intro__navigation">
         <a
           :class="[panel === 'active' ? 'current' : '']"
-          class="uppercase tracking-widest home-intro__navigation-btn"
+          class="uppercase max-sm:tracking-widest home-intro__navigation-btn"
           @click.prevent="changePanel('active', 1)"
         >Active</a>
         <a
           :class="[panel === 'regional' ? 'current' : '']"
-          class="uppercase tracking-widest home-intro__navigation-btn"
+          class="uppercase max-sm:tracking-widest home-intro__navigation-btn"
           @click.prevent="changePanel('regional', 2)"
         >Regional</a>
         <a
           :class="[panel === 'now' ? 'current' : '']"
-          class="uppercase tracking-widest home-intro__navigation-btn"
+          class="uppercase max-sm:tracking-widest home-intro__navigation-btn"
           @click.prevent="changePanel('now', 3)"
         >Now</a>
       </div>
@@ -334,7 +334,7 @@ onBeforeUnmount(() => {
           <NowNewsCardVertical :item="item" />
         </template>
       </CardSwiper>
-      <St8LinkArrow to="/regional-news" class="green w-full text-center pt-8 tracking-widest uppercase link-font">
+      <St8LinkArrow to="/regional-news" class="green w-full text-center pt-8 uppercase link-font">
         View All {{ data!.newsCount }} Articles</St8LinkArrow>
     </div>
     <div id="home__funding" class="w-full flex relative justify-center items-center flex-col flex-wrap relative home__section">
@@ -390,7 +390,7 @@ onBeforeUnmount(() => {
           <ProgramsProgramCard :program="item" />
         </template>
       </CardSwiper>
-      <St8LinkArrow to="/economic-development-programs" class="green w-full text-center pt-8 tracking-widest uppercase link-font">
+      <St8LinkArrow to="/economic-development-programs" class="green w-full text-center pt-8 uppercase link-font">
         View All {{ data!.programsCount }} Programs</St8LinkArrow>
     </div>
     <div id="home__data" class="w-full flex relative justify-center items-center flex-col relative shadow-lg home__section">
@@ -401,12 +401,12 @@ onBeforeUnmount(() => {
         <p>The Southern Tier region features 10 major industry sectors.</p>
       </div>
       <IndustryChart />
-      <St8LinkArrow to="/regional-profile" class="green w-full text-center pt-16 tracking-widest uppercase link-font">
+      <St8LinkArrow to="/regional-profile" class="green w-full text-center pt-16 uppercase link-font">
         View Regional Profile</St8LinkArrow>
     </div>
   </div>
 </template>
 
 <style>
-@import '~/assets/css/pages/home.css';
+@import '~/assets/css/pages/home.css' layer(legacy);
 </style>

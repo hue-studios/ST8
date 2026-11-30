@@ -1759,71 +1759,72 @@
 </template>
 
 <style scoped>
-
-#industry-chart {
-  width: 100%;
-  max-width: 800px;
-  .cls-1,
-  .cls-14,
-  .cls-3 {
-    fill: none;
-  }
-  .cls-2 {
-    clip-path: url(#clip-path);
-  }
-  .cls-3 {
-    stroke: #233356;
-    stroke-width: 0.92px;
-  }
-  .cls-4 {
-    fill: #9ccc3b;
-  }
-  .cls-5 {
-    fill: #f29b3d;
-  }
-  .cls-6 {
-    fill: #bcbec0;
-  }
-  .cls-7 {
-    fill: #ec008c;
-  }
-  .cls-8 {
-    fill: #be1e2d;
-  }
-  .cls-9 {
-    fill: #404040;
-  }
-  .cls-10 {
-    fill: #002f53;
-  }
-  .cls-11 {
-    fill: #00a651;
-  }
-  .cls-12 {
-    fill: #27aae1;
-  }
-  .cls-13 {
-    fill: aqua;
-  }
-  .cls-14 {
-    display: none;
-    stroke: #00aeef;
-    stroke-width: 0.46px;
-  }
-  .cls-15 {
-    fill: #00aeef;
-    display: none;
-  }
-  .cls-16 {
-    fill: #233356;
-    display: none;
-  }
-  .cls-17 {
-    fill: #000531;
-    display: none;
-  }
-  .cls-18 {
-    fill: #fff;
+@layer legacy {
+  #industry-chart {
+    width: 100%;
+    max-width: 800px;
+    .cls-1,
+    .cls-14,
+    .cls-3 {
+      fill: none;
+    }
+    .cls-2 {
+      clip-path: url(#clip-path);
+    }
+    .cls-3 {
+      stroke: #233356;
+      stroke-width: 0.92px;
+    }
+    .cls-4 {
+      fill: #9ccc3b;
+    }
+    .cls-5 {
+      fill: #f29b3d;
+    }
+    .cls-6 {
+      fill: #bcbec0;
+    }
+    .cls-7 {
+      fill: #ec008c;
+    }
+    .cls-8 {
+      fill: #be1e2d;
+    }
+    .cls-9 {
+      fill: #404040;
+    }
+    .cls-10 {
+      fill: #002f53;
+    }
+    .cls-11 {
+      fill: #00a651;
+    }
+    .cls-12 {
+      fill: #27aae1;
+    }
+    .cls-13 {
+      fill: aqua;
+    }
+    .cls-14 {
+      display: none;
+      stroke: #00aeef;
+      stroke-width: 0.46px;
+    }
+    .cls-15 {
+      fill: #00aeef;
+      display: none;
+    }
+    .cls-16 {
+      fill: #233356;
+      display: none;
+    }
+    .cls-17 {
+      fill: #000531;
+      display: none;
+    }
+    .cls-18 {
+      fill: #fff;
+    }
   }
 }
 </style>

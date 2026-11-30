@@ -52,12 +52,13 @@ const { open: searchOpen, toggle: toggleSearch } = useSearchOpen()
     <NuxtLink to="/">
       <LayoutLogo />
     </NuxtLink>
-    <div id="page-nav" class="flex flex-row">
+    <div id="page-nav">
       <St8NavMenu :groups="navGroups" :active="activeGroup" />
     </div>
+    <!-- The sizes restate pageHeader.css as utilities, which now outrank it, over the button's own defaults. -->
     <St8Button
       variant="ghost"
-      class="page-header__search"
+      class="page-header__search hidden size-10 gap-[10px] rounded-[999px] p-0 hover:bg-transparent hover:text-brand lg:inline-flex lg:h-9 lg:w-auto lg:rounded-none lg:px-1"
       aria-label="Search"
       aria-haspopup="dialog"
       :aria-expanded="searchOpen"
@@ -71,5 +72,5 @@ const { open: searchOpen, toggle: toggleSearch } = useSearchOpen()
 </template>
 
 <style>
-@import '~/assets/css/layout/pageHeader.css';
+@import '~/assets/css/layout/pageHeader.css' layer(legacy);
 </style>

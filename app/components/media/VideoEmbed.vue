@@ -79,77 +79,79 @@ const label = computed(() => (embed.value?.kind === 'spotify' ? 'Play on Spotify
 </template>
 
 <style>
-.video-embed {
-  position: relative;
-  width: 100%;
-  overflow: hidden;
-  border-radius: 4px;
-  background: var(--color-navy);
-
-  .video-embed__frame {
-    display: block;
-    width: 100%;
-    height: 100%;
-    border: 0;
-  }
-
-  .video-embed__start {
+@layer legacy {
+  .video-embed {
     position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
     width: 100%;
-    height: 100%;
-    min-height: inherit;
-    color: #fff;
+    overflow: hidden;
+    border-radius: 4px;
     background: var(--color-navy);
-    border-radius: inherit;
-    cursor: pointer;
-  }
 
-  .video-embed__poster {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    opacity: 0.35;
+    .video-embed__frame {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .video-embed__start {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      height: 100%;
+      min-height: inherit;
+      color: #fff;
+      background: var(--color-navy);
+      border-radius: inherit;
+      cursor: pointer;
+    }
+
+    .video-embed__poster {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.35;
+    }
+    .video-embed__play {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 22px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      background: var(--color-brand);
+      border-radius: 999px;
+      transition: transform 0.15s ease;
+    }
+    .video-embed__start:hover .video-embed__play,
+    .video-embed__start:focus-visible .video-embed__play { transform: scale(1.05); }
+    .video-embed__note {
+      position: relative;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      opacity: 0.75;
+    }
   }
-  .video-embed__play {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 12px 22px;
-    font-size: 12px;
+  /* Plain CSS nesting has no `&--suffix`, so the modifiers are written out. They follow the rules above so the
+     Spotify radius still wins over `border-radius: inherit`. */
+  .video-embed--youtube,
+  .video-embed--vimeo { aspect-ratio: 16 / 9; }
+  .video-embed--spotify { min-height: 152px; background: transparent; }
+  .video-embed--spotify .video-embed__frame,
+  .video-embed--spotify .video-embed__start { border-radius: 12px; }
+  .video-embed__link {
+    color: var(--color-brand);
     font-weight: 700;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    background: var(--color-brand);
-    border-radius: 999px;
-    transition: transform 0.15s ease;
+    text-decoration: underline;
   }
-  .video-embed__start:hover .video-embed__play,
-  .video-embed__start:focus-visible .video-embed__play { transform: scale(1.05); }
-  .video-embed__note {
-    position: relative;
-    font-size: 10px;
-    letter-spacing: 0.1em;
-    opacity: 0.75;
-  }
-}
-/* Plain CSS nesting has no `&--suffix`, so the modifiers are written out. They follow the rules above so the
-   Spotify radius still wins over `border-radius: inherit`. */
-.video-embed--youtube,
-.video-embed--vimeo { aspect-ratio: 16 / 9; }
-.video-embed--spotify { min-height: 152px; background: transparent; }
-.video-embed--spotify .video-embed__frame,
-.video-embed--spotify .video-embed__start { border-radius: 12px; }
-.video-embed__link {
-  color: var(--color-brand);
-  font-weight: 700;
-  text-decoration: underline;
 }
 </style>

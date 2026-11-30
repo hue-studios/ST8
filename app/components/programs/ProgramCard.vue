@@ -24,7 +24,7 @@ const image = computed(() => {
       <h2 class="uppercase w-full mb-1 md:mb-4 progam-card__title">
         {{ truncate(program.title, 65) }}
       </h2>
-      <div class="w-full flex flex-row items-start justify-start text-xs progam-card__tags">
+      <div class="w-full flex flex-row items-start justify-start leading-4 progam-card__tags">
         <h5 v-if="program.initiatives.length > 0" class="uppercase navy">
           {{ program.initiatives.length }}
           <span class="green">Initiative<span v-if="program.initiatives.length > 1">s</span></span>
@@ -52,5 +52,5 @@ const image = computed(() => {
 </template>
 
 <style>
-@import '~/assets/css/components/programCard.css';
+@import '~/assets/css/components/programCard.css' layer(legacy);
 </style>

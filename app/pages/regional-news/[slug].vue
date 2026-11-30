@@ -118,11 +118,14 @@ useSchemaOrg([
 </template>
 
 <style>
-@import '~/assets/css/pages/article.css';
-/* The live page draws the link arrow 35px with a 4px lead-in; the shared icon is 30px. */
-#article .article__links .link-icon {
-  width: 35px;
-  height: 35px;
-  margin-left: 4px;
+@import '~/assets/css/pages/article.css' layer(legacy);
+
+@layer legacy {
+  /* The live page draws the link arrow 35px with a 4px lead-in; the shared icon is 30px. */
+  #article .article__links .link-icon {
+    width: 35px;
+    height: 35px;
+    margin-left: 4px;
+  }
 }
 </style>

@@ -30,7 +30,7 @@ useScrollLine({ paths: ['straight-line'] })
 <template>
   <div id="apply" class="flex items-center justify-center flex-col">
     <div id="apply-intro" class="pt-24 pb-12 md:py-24 flex flex-col justify-center items-center">
-      <h1 class="uppercase navy pb-3 md:pb-0 md:mb-6 relative thin-font tracking-widest">ARC Opportunities</h1>
+      <h1 class="uppercase navy pb-3 md:pb-0 md:mb-6 relative thin-font">ARC Opportunities</h1>
       <p v-if="apply.introduction" class="whitespace-pre-line">{{ apply.introduction.trim() }}</p>
     </div>
     <div id="apply-info" class="w-full flex items-center flex-col justify-center pt-20 relative px-8 mx-auto">
@@ -70,5 +70,5 @@ useScrollLine({ paths: ['straight-line'] })
 </template>
 
 <style>
-@import '~/assets/css/pages/apply.css';
+@import '~/assets/css/pages/apply.css' layer(legacy);
 </style>

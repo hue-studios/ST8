@@ -27,7 +27,7 @@ const tags = computed(() => props.item.tags || [])
 
     <div
       v-if="tags.length > 0"
-      class="w-full flex flex-row items-start justify-start flex-wrap text-xs mb-4 px-4 md:px-6 news-card-vertical__tags"
+      class="w-full flex-row items-start justify-start flex-wrap leading-4 mb-4 px-4 md:px-6 news-card-vertical__tags"
     >
       <h5 v-for="(tag, index) in tags" :key="index" class="uppercase white mr-2 mb-2 bold">
         {{ tag }}
@@ -63,5 +63,5 @@ const tags = computed(() => props.item.tags || [])
 </template>
 
 <style>
-@import '~/assets/css/components/newsCardVertical.css';
+@import '~/assets/css/components/newsCardVertical.css' layer(legacy);
 </style>

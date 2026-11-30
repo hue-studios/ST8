@@ -87,70 +87,72 @@ watch(activeIndex, (i) => {
 </template>
 
 <style>
-/* Liquid glass: a translucent white pill that blurs and saturates what scrolls under it, with a bright top edge and a
-   soft navy shadow so it lifts off the page. Nearly opaque where backdrop blur is unsupported, so text behind it never
-   reads through. */
-.st8-toolbar {
-  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
-  background: rgb(255 255 255 / 0.55);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  backdrop-filter: blur(20px) saturate(180%);
-  border: 1px solid rgb(255 255 255 / 0.65);
-  box-shadow:
-    0 10px 30px rgb(25 54 88 / 0.18),
-    0 2px 6px rgb(25 54 88 / 0.08),
-    inset 0 1px 0 rgb(255 255 255 / 0.9),
-    inset 0 -1px 0 rgb(25 54 88 / 0.05);
-}
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+@layer legacy {
+  /* Liquid glass: a translucent white pill that blurs and saturates what scrolls under it, with a bright top edge and a
+     soft navy shadow so it lifts off the page. Nearly opaque where backdrop blur is unsupported, so text behind it never
+     reads through. */
   .st8-toolbar {
-    background: rgb(255 255 255 / 0.96);
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    background: rgb(255 255 255 / 0.55);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgb(255 255 255 / 0.65);
+    box-shadow:
+      0 10px 30px rgb(25 54 88 / 0.18),
+      0 2px 6px rgb(25 54 88 / 0.08),
+      inset 0 1px 0 rgb(255 255 255 / 0.9),
+      inset 0 -1px 0 rgb(25 54 88 / 0.05);
   }
-}
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .st8-toolbar {
+      background: rgb(255 255 255 / 0.96);
+    }
+  }
 
-/* The puck: one fifth of the pill wide, moved a whole button-width at a time. The easing overshoots a little and
-   settles, which is the "liquid" in it. */
-.st8-toolbar__puck {
-  width: calc((100% - 12px) / 5);
-  /* A brand tint over bright glass, so it shows over a white page; the icon on it stays navy for contrast. */
-  background:
-    linear-gradient(180deg, rgb(255 255 255 / 0.7), rgb(255 255 255 / 0.25)),
-    color-mix(in srgb, var(--color-brand) 22%, transparent);
-  border: 1px solid color-mix(in srgb, var(--color-brand) 35%, white);
-  box-shadow:
-    0 4px 12px rgb(25 54 88 / 0.14),
-    inset 0 -1px 0 rgb(25 54 88 / 0.06);
-  transition:
-    transform 0.5s cubic-bezier(0.34, 1.4, 0.5, 1),
-    opacity 0.25s ease-out;
-}
+  /* The puck: one fifth of the pill wide, moved a whole button-width at a time. The easing overshoots a little and
+     settles, which is the "liquid" in it. */
+  .st8-toolbar__puck {
+    width: calc((100% - 12px) / 5);
+    /* A brand tint over bright glass, so it shows over a white page; the icon on it stays navy for contrast. */
+    background:
+      linear-gradient(180deg, rgb(255 255 255 / 0.7), rgb(255 255 255 / 0.25)),
+      color-mix(in srgb, var(--color-brand) 22%, transparent);
+    border: 1px solid color-mix(in srgb, var(--color-brand) 35%, white);
+    box-shadow:
+      0 4px 12px rgb(25 54 88 / 0.14),
+      inset 0 -1px 0 rgb(25 54 88 / 0.06);
+    transition:
+      transform 0.5s cubic-bezier(0.34, 1.4, 0.5, 1),
+      opacity 0.25s ease-out;
+  }
 
-.st8-toolbar__button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  height: 48px;
-  border-radius: 999px;
-  color: rgb(25 54 88 / 0.7);
-  transition: color 0.25s ease-out, transform 0.15s ease-out;
-  -webkit-tap-highlight-color: transparent;
-}
-.st8-toolbar__button:active {
-  transform: scale(0.92);
-}
-.st8-toolbar__button.is-active {
-  color: var(--color-navy);
-}
-.st8-toolbar__button:focus-visible {
-  outline: 2px solid var(--color-brand);
-  outline-offset: -2px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .st8-toolbar__puck,
   .st8-toolbar__button {
-    transition: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 48px;
+    border-radius: 999px;
+    color: rgb(25 54 88 / 0.7);
+    transition: color 0.25s ease-out, transform 0.15s ease-out;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .st8-toolbar__button:active {
+    transform: scale(0.92);
+  }
+  .st8-toolbar__button.is-active {
+    color: var(--color-navy);
+  }
+  .st8-toolbar__button:focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: -2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .st8-toolbar__puck,
+    .st8-toolbar__button {
+      transition: none;
+    }
   }
 }
 </style>

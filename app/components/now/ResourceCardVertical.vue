@@ -27,7 +27,7 @@ function onFileClick(event: MouseEvent) {
   >
     <h2
       class="uppercase tracking-widest w-full mb-4 px-4 md:px-6 resource-card__title"
-      :class="{ 'text-xs': tooLong }"
+      :class="{ 'too-long': tooLong }"
     >
       {{ item.title }}
     </h2>
@@ -35,7 +35,7 @@ function onFileClick(event: MouseEvent) {
     <St8LinkArrow
       v-if="isFile"
       :href="fileHref"
-      class="w-full uppercase text-xs green bold tracking-widest px-4 md:px-6 resource-card__link"
+      class="w-full uppercase text-xs [a&]:text-[10px] green bold tracking-widest px-4 md:px-6 resource-card__link"
       :target="fileHref ? '_blank' : undefined"
       :style="gated ? { cursor: 'pointer' } : undefined"
       @click="onFileClick"
@@ -46,12 +46,12 @@ function onFileClick(event: MouseEvent) {
       :href="item.link || undefined"
       target="_blank"
       rel="noreferrer"
-      class="w-full uppercase text-xs green bold tracking-widest px-4 md:px-6 resource-card__link"
+      class="w-full uppercase text-xs [a&]:text-[10px] green bold tracking-widest px-4 md:px-6 resource-card__link"
     >
       Go to Resource</St8LinkArrow>
   </div>
 </template>
 
 <style>
-@import '~/assets/css/components/resourceCardVertical.css';
+@import '~/assets/css/components/resourceCardVertical.css' layer(legacy);
 </style>

@@ -38,7 +38,7 @@ useScrollLine({ paths: ['straight-line', 'initiatives-line'] })
     >
       <h2
         id="initiatives__page-title"
-        class="w-full sm:w-5/6 md:w-full uppercase navy text-center tracking-widest relative thin-font mb-4 md:mb-0"
+        class="w-full sm:w-5/6 md:w-full uppercase navy text-center tracking-widest relative thin-font max-md:mb-4"
         @click="scrollToSection('#initiatives__story')"
       >
         Initiatives
@@ -51,13 +51,13 @@ useScrollLine({ paths: ['straight-line', 'initiatives-line'] })
         v-for="initiative in initiatives"
         :id="'intro-card-' + initiative.sort"
         :key="initiative.sort"
-        class="relative flex flex-row flex-wrap justify-start items-end w-full sm:w-5/6 md:w-1/5 mt-3 mb-3 md:mt-0 md:mb-0 px-12 md:px-4 lg:px-6 md:py-6 initiatives__intro-card"
+        class="relative flex flex-row flex-wrap justify-start items-end max-md:w-full sm:max-md:w-5/6 mt-3 mb-3 md:mt-0 md:mb-0 px-12 md:px-4 lg:px-6 md:py-6 initiatives__intro-card"
         :class="{ show: shown === initiative.sort }"
         @mouseenter="shown = initiative.sort"
         @mouseleave="shown = null"
       >
         <h3 class="green initiatives__intro-card-sort">{{ initiative.sort }}</h3>
-        <h1 class="uppercase tracking-wider navy text-sm bold ml-2 initiatives__intro-card-title">
+        <h1 class="uppercase tracking-wider navy bold ml-2 initiatives__intro-card-title">
           {{ initiative.title }}
         </h1>
         <div class="w-full md:absolute flex flex-col justify-center px-2 initiatives__intro-card-back">
@@ -95,7 +95,7 @@ useScrollLine({ paths: ['straight-line', 'initiatives-line'] })
       </svg>
       <h3 id="what-title" class="uppercase green relative initiatives__title">WHAT ARE INITIATIVES?</h3>
 
-      <div id="what-description" class="relative p-6 initiatives__description">
+      <div id="what-description" class="relative initiatives__description">
         <p>
           Southern Tier 8 regional goals. As an Eight County Regional Economic Development Organization, we've
           analyzed the region's needs and strategically outlined goals of core importance to support, sustain, and
@@ -105,7 +105,7 @@ useScrollLine({ paths: ['straight-line', 'initiatives-line'] })
 
       <h3 id="where-title" class="uppercase green relative initiatives__title">How do these initiatives work?</h3>
 
-      <div id="where-description" class="relative p-6 initiatives__description">
+      <div id="where-description" class="relative initiatives__description">
         <p>
           Our regional initiatives are designed to target the area's challenges with a holistic approach. Our process
           involves developing innovative ideas, aligning the right partnerships, and developing feasible and smart
@@ -121,7 +121,7 @@ useScrollLine({ paths: ['straight-line', 'initiatives-line'] })
           Learn about our programs</St8LinkArrow>
       </div>
       <h3 id="how-title" class="uppercase green relative initiatives__title">Where do these initiatives come from?</h3>
-      <div id="how-description" class="relative p-6 initiatives__description">
+      <div id="how-description" class="relative initiatives__description">
         <p>
           In 2023, the Southern Tier 8 Regional Board and community partners and stakeholders drafted the region's
           Comprehensive Economic Development Strategy (CEDS). The CEDS is designed to serve as our organization's
@@ -148,5 +148,5 @@ useScrollLine({ paths: ['straight-line', 'initiatives-line'] })
 </template>
 
 <style>
-@import '~/assets/css/pages/initiatives.css';
+@import '~/assets/css/pages/initiatives.css' layer(legacy);
 </style>

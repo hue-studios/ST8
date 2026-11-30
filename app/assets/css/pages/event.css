@@ -70,7 +70,7 @@
           letter-spacing: 0.2em;
         }
       }
-      .event__page-title.text-xs {
+      .event__page-title.too-long {
         font-size: 17px;
         line-height: 19px;
         letter-spacing: 0.1em;

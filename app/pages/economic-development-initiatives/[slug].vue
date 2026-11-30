@@ -88,12 +88,12 @@ useScrollLine({ paths: ['straight-line', 'initiative-line'] })
       </svg>
 
       <h3 id="goal-title" class="uppercase green relative initiative__title">The Goal</h3>
-      <div id="goal-description" class="relative p-6 text-justify initiative__description" v-html="initiative.goal" />
+      <div id="goal-description" class="relative text-justify initiative__description" v-html="initiative.goal" />
 
       <h3 id="opportunity-title" class="uppercase green relative initiative__title">The Opportunity</h3>
       <div
         id="opportunity-description"
-        class="relative p-6 text-justify initiative__description"
+        class="relative text-justify initiative__description"
         v-html="initiative.opportunity"
       />
       <St8TimelineDot id="finish-btn" />
@@ -116,5 +116,5 @@ useScrollLine({ paths: ['straight-line', 'initiative-line'] })
 </template>
 
 <style>
-@import '~/assets/css/pages/initiative.css';
+@import '~/assets/css/pages/initiative.css' layer(legacy);
 </style>

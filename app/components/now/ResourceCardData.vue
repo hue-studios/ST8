@@ -54,81 +54,83 @@ function onClick(event: MouseEvent) {
 </template>
 
 <style>
-.resource-card-data {
-  color: var(--color-navy);
-  border-radius: 0px;
-  background: var(--color-white);
-  width: 100%;
-  position: relative;
-  box-shadow: 0px 2px 15px rgba(0, 0, 0, 0);
-  transition: all 0.25s var(--ease-curve);
-  padding-top: 1.5rem;
-  padding-bottom: 1rem;
-  .resource-card-data__container {
+@layer legacy {
+  .resource-card-data {
+    color: var(--color-navy);
+    border-radius: 0px;
+    background: var(--color-white);
     width: 100%;
-    max-width: 600px;
-  }
-  .resource-card-data__program {
-    font-size: 9px;
-    line-height: 10px;
-    font-family: var(--font-bold);
-    color: var(--color-brand);
-    width: 100%;
-    transition: all 0.25s var(--ease-curve) 0.01s;
-    span {
-      color: var(--color-dark-grey);
-      display: block;
+    position: relative;
+    box-shadow: 0px 2px 15px rgba(0, 0, 0, 0);
+    transition: all 0.25s var(--ease-curve);
+    padding-top: 1.5rem;
+    padding-bottom: 1rem;
+    .resource-card-data__container {
+      width: 100%;
+      max-width: 600px;
     }
-  }
-  .resource-card-data__title {
-    font-size: 16px;
-    line-height: 20px;
-    transition: all 0.25s var(--ease-curve) 0s;
-    font-family: var(--font-bold);
-    @media (min-width: 768px) {
-      font-size: 18px;
-    }
-    @media (min-width: 1024px) {
-      font-size: 22px;
-      line-height: 22px;
-    }
-  }
-  .resource-card-data__description {
-    transition: all 0.25s var(--ease-curve) 0.02s;
-    p {
-      font-size: 13px;
-    }
-  }
-  .resource-card-data__link {
-    min-height: 30px;
-    transition: all 0.25s var(--ease-curve) 0.03s;
-    .link-icon {
-      background: none;
+    .resource-card-data__program {
+      font-size: 9px;
+      line-height: 10px;
+      font-family: var(--font-bold);
       color: var(--color-brand);
-      stroke: var(--color-brand);
-      margin-left: 0px;
+      width: 100%;
+      transition: all 0.25s var(--ease-curve) 0.01s;
+      span {
+        color: var(--color-dark-grey);
+        display: block;
+      }
+    }
+    .resource-card-data__title {
+      font-size: 16px;
+      line-height: 20px;
+      transition: all 0.25s var(--ease-curve) 0s;
+      font-family: var(--font-bold);
+      @media (min-width: 768px) {
+        font-size: 18px;
+      }
+      @media (min-width: 1024px) {
+        font-size: 22px;
+        line-height: 22px;
+      }
+    }
+    .resource-card-data__description {
+      transition: all 0.25s var(--ease-curve) 0.02s;
+      p {
+        font-size: 13px;
+      }
+    }
+    .resource-card-data__link {
+      min-height: 30px;
+      transition: all 0.25s var(--ease-curve) 0.03s;
+      .link-icon {
+        background: none;
+        color: var(--color-brand);
+        stroke: var(--color-brand);
+        margin-left: 0px;
+      }
+    }
+    .resource-card-data__description.addBorder {
+      border-top: thin solid var(--color-navy);
+    }
+    a {
+      font-size: 10px;
     }
   }
-  .resource-card-data__description.addBorder {
-    border-top: thin solid var(--color-navy);
-  }
-  a {
-    font-size: 10px;
-  }
-}
-.resource-card-data:hover {
-  z-index: 10;
-  .resource-card-data__title {
-    transform: translateX(10px);
-  }
-  .resource-card-data__program {
-    transform: translateX(13px);
-  }
-  .resource-card-data__description {
-    transform: translateX(16px);
-  }
-  .resource-card-data__link {
-    transform: translateX(19px);
+  .resource-card-data:hover {
+    z-index: 10;
+    .resource-card-data__title {
+      transform: translateX(10px);
+    }
+    .resource-card-data__program {
+      transform: translateX(13px);
+    }
+    .resource-card-data__description {
+      transform: translateX(16px);
+    }
+    .resource-card-data__link {
+      transform: translateX(19px);
+    }
   }
 }
 </style>

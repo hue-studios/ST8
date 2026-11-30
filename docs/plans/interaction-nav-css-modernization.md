@@ -379,3 +379,56 @@ Sessions 1 and 2 answer both things Beth raised and can go to her as one preview
   each difference, one page file at a time, where a utility now beats a legacy rule it used to lose to; watch the 15
   legacy `!important` rules, which now beat utilities' `!` modifier. Log pass or fail here. Sonnet, not Haiku, because
   this step changes which rule wins and every difference needs judging.
+- **Session 7 done (Claude Sonnet 5.5), layering Step B: pass, with two intended differences.**
+  - **Layers.** `main.css` declares `@layer theme, base, vendor, legacy, components, utilities;` and imports
+    `tailwindcss` whole; the unlayered-utilities workaround is gone. vue-sonner's stylesheet moved from `nuxt.config.ts`
+    into `main.css` as `vendor`. `site.css` puts its imports in `layer(legacy)` and its own rules in `@layer legacy { }`,
+    and so do all 38 component style blocks (21 wrap their own rules; 17 only import).
+  - **Two traps found and fixed.** (1) The Fonts.com `@import url(…)` in `site.css` stays unlayered: the build hoists it
+    to the very top of the CSS, and with `layer(legacy)` it named `legacy` first, making it the lowest layer, below
+    preflight. (2) Nuxt inlines some components' `<style>@layer legacy{…}` in `<head>` before the link to the entry CSS,
+    which did the same thing. So `app.head` in `nuxt.config.ts` now starts the page with
+    `<style>@layer properties, theme, base, vendor, legacy, components, utilities;</style>` (`tagPriority: 'critical'`).
+    `properties` (Tailwind's fallbacks for browsers without `@property`) has to come first, or it would be the highest
+    layer. Keep that list in step with `main.css`. Checked in the build and in `nuxt dev`: the order is the same.
+  - **The comparison is in the repo now:** `scripts/compare-computed.mjs` (headless Chrome over CDP, nothing to install).
+    It reads about 75 computed properties, the box, `::before` and `::after` of every element, matched by DOM path. Any
+    page width with differences is loaded twice more and only the repeatable ones are kept, so embeds and sliders still
+    loading don't count. Root causes are marked `ROOT`: a differing property that both a utility and a legacy rule set on
+    that element. Self-check (baseline against itself): 0 differences once the two fixes for loading noise were in.
+  - **What changed which rule wins.** Every difference came from a utility that a legacy rule used to override, not
+    from the `!important` rules: no template uses a utility `!` modifier (the one `!inline` in the CSS is Tailwind
+    reading `!inline` from the JavaScript in `SearchBar.vue`). A sweep at nine widths (375 to 1536, every breakpoint
+    the CSS uses) recorded, for each utility on each element, where a legacy rule also set that property. Fixes, in
+    the templates:
+    - Where legacy set the property at every width, the utility had never applied, so it came out: `w-full`, `text-xs`,
+      `text-sm`, `p-6`, `flex`, `tracking-widest`/`-wider`, `mt-6`, `md:opacity-25`, `bg-transparent`, `w-5/6`,
+      `border-gray-100` and so on across the home page, CoreServices, NewsCard, NewsCardVertical, ProgramCard,
+      ResourceCardVertical, ReportCard, the programs, housing, services, initiatives, initiative, events, housing
+      forecast, organization, partnerships, profile and how-to-apply pages. Only pairs that actually differed were
+      touched; utilities that legacy overrode with the same value were left.
+    - Where legacy overrode only part of a utility, the rest stays: `text-xs` became `leading-4` where legacy set only
+      the font size (program, news and service tags), and `text-[0.75rem]` where it set only the line height (housing
+      forecast program link). The resource card's link keeps `text-xs` plus `[a&]:text-[10px]`, because it renders as
+      a `<span>` when the file is gated and the legacy font size only reaches the `<a>`.
+    - Where legacy covered only some widths, the utility is now limited to the others: `sm:p-4` (home core services),
+      `max-sm:tracking-widest` (home intro links), `max-md:mb-4` and `max-md:w-full sm:max-md:w-5/6` (initiatives).
+    - `text-xs` was also a legacy hook for long titles (`.program__page-title.text-xs` and the event and resource-card
+      equivalents). The class is now `too-long` in the templates and in `program.css`, `event.css` and
+      `resourceCardVertical.css`.
+    - The header search button restates its legacy sizes as utilities over the shadcn button's own (`size-10`,
+      `rounded-[999px]`, `gap-[10px]`, `lg:h-9 lg:w-auto lg:px-1`, and so on); `rounded-full` would have been an
+      infinite radius rather than 999px. `#page-nav` lost a `flex flex-row` that only restated the legacy rule.
+    - The partnerships page's `bg-cover` flag for two logo groups never took effect (the legacy 80% size always won,
+      on the Nuxt 2 site too), so it is gone and the logos keep their 80%.
+  - **Result.** Same 21 pages at 375 and 1440 against the `dc9aee5` build: 34 of 42 page widths have 0 differences.
+    The other 8 show only the two changes kept on purpose:
+    - The arrow after "Learn what initiatives are and how they are created": the legacy `#initiatives__page-title span`
+      rule also caught the `St8LinkArrow` inside the caption and squashed it into a 10px pill at the left edge. The rule
+      is now `> span`, so it styles the caption only, and the arrow shows as the brand circle after the text
+      (screenshots at 375 and 1440 checked).
+    - Search results and the Related links (`a.group…`) use their own `transition` (0.15s) instead of the global link
+      rule's 0.25s. That is utilities winning as intended.
+  - **Not checked:** hover and focus states (the comparison reads the page at rest) and widths other than 375 and
+    1440 in the comparison (the nine-width sweep covered which rules apply, not computed values). `pnpm build` passes.
+    Not committed.

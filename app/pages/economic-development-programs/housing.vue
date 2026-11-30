@@ -167,7 +167,7 @@ useScrollLine({ paths: ['straight-line', 'program-line'] })
             <NuxtImg v-if="heroImage" :src="heroImage" width="1000" quality="80" sizes="(min-width: 1024px) 40vw, 80vw" :alt="title" />
           </div>
           <div class="w-1/2 pl-4">
-            <h1 class="uppercase green text-left program__page-title" :class="{ 'text-xs': tooLong }">
+            <h1 class="uppercase green text-left program__page-title" :class="{ 'too-long': tooLong }">
               <span class="navy">Program: </span>
               {{ title }}
             </h1>
@@ -246,13 +246,13 @@ useScrollLine({ paths: ['straight-line', 'program-line'] })
       <h3 id="purpose-title" class="uppercase green relative program__title">About the Program</h3>
       <div
         id="purpose-description"
-        class="relative p-6 program__description"
+        class="relative program__description"
         :class="{ tooLong: tooLongContent }"
         v-html="whatItIs"
       />
 
       <h3 id="accomplishes-title" class="uppercase green relative program__title">What the Framework Delivers</h3>
-      <div id="accomplishes-description" class="relative p-6 program__description">
+      <div id="accomplishes-description" class="relative program__description">
         <div :class="{ tooLong: tooLongContent }" v-html="whatItAccomplishes" />
         <div v-if="program.accomplishes_links && program.accomplishes_links.length" class="mt-2">
           <St8LinkArrow
@@ -394,6 +394,6 @@ useScrollLine({ paths: ['straight-line', 'program-line'] })
 </template>
 
 <style>
-@import '~/assets/css/pages/program.css';
-@import '~/assets/css/pages/housing.css';
+@import '~/assets/css/pages/program.css' layer(legacy);
+@import '~/assets/css/pages/housing.css' layer(legacy);
 </style>

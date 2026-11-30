@@ -113,12 +113,12 @@ useScrollLine({ paths: ['straight-line'] })
   <div id="organization">
     <div id="mission-section" class="w-full flex items-center justify-center flex-col relative">
       <div id="mission-section__counties" class="absolute left-0">
-        <h1 v-for="county in filteredCounties" :key="county.id" class="uppercase grey block md:opacity-25 bold">
+        <h1 v-for="county in filteredCounties" :key="county.id" class="uppercase grey block bold">
           {{ county.title }}
         </h1>
       </div>
       <div class="flex flex-col justify-center items-start statement">
-        <h2 class="uppercase green tracking-widest thin-font">Mission</h2>
+        <h2 class="uppercase green thin-font">Mission</h2>
         <!-- Plain text from the CMS: keep staff's line breaks. -->
         <p class="navy whitespace-pre-line" v-text="text(organization.mission_statement)" />
       </div>
@@ -147,7 +147,7 @@ useScrollLine({ paths: ['straight-line'] })
         <div class="mb-20 pb-4 text-justify whitespace-pre-line" v-text="text(organization.our_history)" />
 
         <p class="w-full text-center mb-20 py-4 tracking-widest uppercase bold text-xs">View our 5 year plan 2023-2028:</p>
-        <div class="w-full text-center bg-transparent">
+        <div class="w-full text-center">
           <a
             class="inline-block px-12 py-6 uppercase green bold tracking-widest font-medium"
             :href="orgAsset('ceds_document')"
@@ -186,7 +186,7 @@ useScrollLine({ paths: ['straight-line'] })
         <div class="people-card__info">
           <div class="flex flex-row justify-between items-center tracking-widest bold people-card__name">
             <h3 class="uppercase">{{ person.name }}</h3>
-            <div class="flex flex-col justify-end items-end people-card__links">
+            <div class="flex-col justify-end items-end people-card__links">
               <a v-if="person.phone" :href="`tel:${person.phone}`" class="uppercase" target="_blank">{{ person.phone }}</a>
               <a v-if="person.email" :href="`mailto:${person.email}`" class="uppercase" target="_blank">{{ person.email }}</a>
             </div>
@@ -244,6 +244,6 @@ useScrollLine({ paths: ['straight-line'] })
 </template>
 
 <style>
-@import '~/assets/css/pageStyles.css';
-@import '~/assets/css/pages/organization.css';
+@import '~/assets/css/pageStyles.css' layer(legacy);
+@import '~/assets/css/pages/organization.css' layer(legacy);
 </style>

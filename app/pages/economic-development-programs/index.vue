@@ -97,5 +97,5 @@ useScrollLine({ paths: ['straight-line'] })
 </template>
 
 <style>
-@import '~/assets/css/pages/programs.css';
+@import '~/assets/css/pages/programs.css' layer(legacy);
 </style>

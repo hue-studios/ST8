@@ -35,31 +35,33 @@ const asset = useAsset()
 </template>
 
 <style>
-.events__event {
-  width: 96%;
-  border: thin solid color-mix(in srgb, var(--color-grey) 20%, transparent);
-  background: var(--color-white);
+@layer legacy {
+  .events__event {
+    width: 96%;
+    border: thin solid color-mix(in srgb, var(--color-grey) 20%, transparent);
+    background: var(--color-white);
 
-  .events__event-image {
-    width: 100px;
-    height: 100px;
-    flex-shrink: 0;
-    background-color: var(--color-navy);
-  }
-
-  .events__event-description {
-    border-left: thin solid color-mix(in srgb, var(--color-grey) 50%, transparent);
-    padding: 20px;
-    font-size: 12px;
-    line-height: 1.2em;
-    width: calc(100% - 150px);
-    h4 {
-      font-size: 10px;
+    .events__event-image {
+      width: 100px;
+      height: 100px;
+      flex-shrink: 0;
+      background-color: var(--color-navy);
     }
-  }
-  .events__event-link {
-    width: 50px;
-    flex-shrink: 0;
+
+    .events__event-description {
+      border-left: thin solid color-mix(in srgb, var(--color-grey) 50%, transparent);
+      padding: 20px;
+      font-size: 12px;
+      line-height: 1.2em;
+      width: calc(100% - 150px);
+      h4 {
+        font-size: 10px;
+      }
+    }
+    .events__event-link {
+      width: 50px;
+      flex-shrink: 0;
+    }
   }
 }
 </style>

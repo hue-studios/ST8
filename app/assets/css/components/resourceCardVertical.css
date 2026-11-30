@@ -18,7 +18,7 @@
       font-size: 18px;
     }
   }
-  .resource-card__title.text-xs {
+  .resource-card__title.too-long {
     font-size: 12px;
     line-height: 16px;
 

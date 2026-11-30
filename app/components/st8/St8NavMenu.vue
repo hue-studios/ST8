@@ -79,27 +79,29 @@ const open = ref('')
 </template>
 
 <style>
-/* The drawn green line, kept as a short underline on the open heading. */
-.st8-nav-menu__trigger::after {
-  content: '';
-  position: absolute;
-  left: 50%;
-  bottom: 2px;
-  width: 24px;
-  margin-left: -12px;
-  border-bottom: 1px solid var(--color-brand);
-  transform: scaleX(0);
-  transition: transform 0.15s ease-out;
-}
-.st8-nav-menu__trigger[data-state='open']::after {
-  transform: scaleX(1);
-}
-.st8-nav-menu__link.router-link-exact-active span:first-child {
-  color: var(--color-brand);
-}
-@media (prefers-reduced-motion: reduce) {
+@layer legacy {
+  /* The drawn green line, kept as a short underline on the open heading. */
   .st8-nav-menu__trigger::after {
-    transition: none;
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 2px;
+    width: 24px;
+    margin-left: -12px;
+    border-bottom: 1px solid var(--color-brand);
+    transform: scaleX(0);
+    transition: transform 0.15s ease-out;
+  }
+  .st8-nav-menu__trigger[data-state='open']::after {
+    transform: scaleX(1);
+  }
+  .st8-nav-menu__link.router-link-exact-active span:first-child {
+    color: var(--color-brand);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .st8-nav-menu__trigger::after {
+      transition: none;
+    }
   }
 }
 </style>

@@ -71,17 +71,20 @@ useShareMeta({
 </template>
 
 <style>
-@import '~/assets/css/pages/news.css';
-.list {
-  transition: all 0.3s var(--curve);
-}
-.list-enter-active,
-.list-leave-active {
-  transition: all 0.25s var(--curve);
-}
-.list-leave-to,
-.list-enter-from {
-  opacity: 0;
-  transform: translateY(15px);
+@import '~/assets/css/pages/news.css' layer(legacy);
+
+@layer legacy {
+  .list {
+    transition: all 0.3s var(--curve);
+  }
+  .list-enter-active,
+  .list-leave-active {
+    transition: all 0.25s var(--curve);
+  }
+  .list-leave-to,
+  .list-enter-from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
 }
 </style>

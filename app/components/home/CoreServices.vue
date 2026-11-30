@@ -32,13 +32,13 @@ defineProps<{
         v-for="core in cores"
         :key="core.id"
         :to="'/economic-development-services#' + core.url"
-        class="flex flex-col p-4 shadow-lg home__core-service"
+        class="flex flex-col sm:p-4 shadow-lg home__core-service"
       >
-        <span class="uppercase green bold tracking-widest home__core-service-title">{{ core.title }}</span>
+        <span class="uppercase green bold home__core-service-title">{{ core.title }}</span>
         <span v-if="core.need" class="navy mt-2 hidden sm:block home__core-service-need">“{{ core.need }}”</span>
       </NuxtLink>
     </nav>
-    <St8LinkArrow to="/economic-development-services" class="green w-full text-center pt-8 tracking-widest uppercase link-font">
+    <St8LinkArrow to="/economic-development-services" class="green w-full text-center pt-8 uppercase link-font">
       View All Services</St8LinkArrow>
   </div>
 </template>
