@@ -657,9 +657,7 @@ Session 7 stays marked as passing.**
 - Checked from computed styles, not a screenshot: the browser pane's emulated frame kept changing size, so no
   screenshot confirmed the look. A visual check is still worth one look on a real phone.
 
-Next session (Haiku 5.5): take one screenshot of the home page's phone bar at 375px after scrolling past the hero to confirm the look that the computed-style check could not show.
-
-Next session (Haiku 5.5): finish the search-services-podcast plan by running the Session 13 launch check on the Vercel preview at desktop and phone widths for the "done when" lines of Sessions 7 to 12, confirm Session 12's Ask ST8 flow with `ANTHROPIC_API_KEY` set on Vercel, and report what still fails or is waiting on Peter (the summit recording link, the duplicate `people` record 41, and the TEST podcast drafts).
+Next session (Haiku 5.5): finish the search-services-podcast plan by running the Session 13 launch check on the Vercel preview at desktop and phone widths for the "done when" lines of Sessions 7 to 12, including one screenshot of the home page's phone bar at 375px after scrolling past the hero (the computed-style check could not show the look), confirm Session 12's Ask ST8 flow with `ANTHROPIC_API_KEY` set on Vercel, and report what still fails or is waiting on Peter (the summit recording link, the duplicate `people` record 41, and the TEST podcast drafts).
 
 ---
 
