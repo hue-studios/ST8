@@ -33,6 +33,7 @@ const emit = defineEmits<{
 const query = ref(props.initial)
 watch(() => props.initial, v => (query.value = v))
 const results = ref<SearchResult[]>([])
+const suggestions = ref<string[]>([])
 const pending = ref(false)
 const failed = ref(false)
 const searched = ref('')
@@ -45,6 +46,7 @@ watch(debounced, async (value) => {
   const q = value.trim()
   if (q.length < SEARCH_MIN_LENGTH) {
     results.value = []
+    suggestions.value = []
     searched.value = ''
     failed.value = false
     return
@@ -55,12 +57,14 @@ watch(debounced, async (value) => {
     // A slower earlier request must not overwrite a newer query's results.
     if (debounced.value.trim() !== q) return
     results.value = data.results
+    suggestions.value = data.suggestions ?? []
     searched.value = q
     failed.value = false
   }
   catch {
     if (debounced.value.trim() !== q) return
     results.value = []
+    suggestions.value = []
     searched.value = q
     failed.value = true
   }
@@ -100,6 +104,12 @@ function choosePrompt(prompt: SearchPrompt) {
   focus()
 }
 
+/** Choosing a completion fills the field with it, the same way. */
+function chooseSuggestion(text: string) {
+  query.value = text
+  focus()
+}
+
 function submit() {
   const q = query.value.trim()
   if (q.length < SEARCH_MIN_LENGTH) return
@@ -119,18 +129,36 @@ watch(query, () => (dropOpen.value = true))
 // (panel, before a search), else the core-service tiles (panel, nothing matched). Up and Down move the highlight,
 // Enter opens it; with nothing highlighted Enter submits the search as before.
 const hasResults = computed(() => showResults.value && !failed.value && results.value.length > 0)
+// Completions sit above the results, and come first in the arrow-key order.
+const shownSuggestions = computed(() => (showResults.value && !failed.value ? suggestions.value : []))
+const sugCount = computed(() => shownSuggestions.value.length)
+
+// A search that found nothing goes to the miss log once it has stood for a moment, so a half-typed word is not sent.
+let missTimer: ReturnType<typeof setTimeout> | undefined
+watch([showResults, results, failed], () => {
+  clearTimeout(missTimer)
+  if (!showResults.value || failed.value || results.value.length) return
+  const q = searched.value
+  missTimer = setTimeout(() => {
+    if (searched.value === q && query.value.trim() === q && !results.value.length) reportSearchMiss(q)
+  }, 1500)
+})
+onBeforeUnmount(() => clearTimeout(missTimer))
 // Six prompts at a time: the staff-written ones first, then the core-service lines. Tiles are the core ones only.
 const shownPrompts = computed(() => (showPrompts.value && !showResults.value && !pending.value ? prompts.value.slice(0, 6) : []))
 const shownTiles = computed(() => (showPrompts.value && showResults.value && !failed.value && !results.value.length
   ? prompts.value.filter(p => p.kind !== 'saved')
   : []))
 const optionCount = computed(() => {
-  if (hasResults.value) return results.value.length
-  return shownPrompts.value.length || shownTiles.value.length
+  if (hasResults.value) return sugCount.value + results.value.length
+  return sugCount.value + (shownPrompts.value.length || shownTiles.value.length)
 })
 const active = ref(-1)
 watch([query, results], () => (active.value = -1))
-const optionId = (i: number) => `${props.id}-opt-${i}`
+// Completions are `-sug-0…`; results, prompts and tiles after them keep `-opt-0…`, counted from the first of their own.
+const optionId = (i: number) => (i < sugCount.value ? `${props.id}-sug-${i}` : `${props.id}-opt-${i - sugCount.value}`)
+/** The highlight's position within the results, prompts or tiles (−1 while it is on a completion). */
+const listActive = computed(() => (active.value >= sugCount.value ? active.value - sugCount.value : -1))
 const activeDescendant = computed(() => (active.value >= 0 && active.value < optionCount.value ? optionId(active.value) : undefined))
 const listOpen = computed(() => optionCount.value > 0 && (!props.inline || dropOpen.value))
 
@@ -153,9 +181,11 @@ function onKeydown(e: KeyboardEvent) {
   }
   if (e.key === 'Enter' && active.value >= 0 && active.value < n) {
     e.preventDefault()
-    if (hasResults.value) openResult(results.value[active.value]!)
-    else if (shownPrompts.value.length) choosePrompt(shownPrompts.value[active.value]!)
-    else openResult({ url: shownTiles.value[active.value]?.url ?? '/economic-development-services', external: false })
+    if (active.value < sugCount.value) return chooseSuggestion(shownSuggestions.value[active.value]!)
+    const i = listActive.value
+    if (hasResults.value) openResult(results.value[i]!)
+    else if (shownPrompts.value.length) choosePrompt(shownPrompts.value[i]!)
+    else openResult({ url: shownTiles.value[i]?.url ?? '/economic-development-services', external: false })
   }
 }
 
@@ -201,11 +231,18 @@ function onKeydown(e: KeyboardEvent) {
       class="absolute inset-x-0 top-full z-30 mt-2 max-h-[60vh] overflow-y-auto rounded-lg bg-white p-2 text-left shadow-xl ring-1 ring-navy/10"
     >
       <template v-if="showResults">
+        <SearchSuggestions
+          v-if="shownSuggestions.length"
+          :suggestions="shownSuggestions"
+          :id-base="`${id}-sug`"
+          :active-index="active < sugCount ? active : -1"
+          @choose="chooseSuggestion"
+        />
         <p v-if="failed" class="px-3 py-4 text-center text-sm text-navy/70">
           Search is not available right now. Please try again in a moment.
         </p>
         <template v-else-if="results.length">
-          <SearchResultList :results="results" :id-base="`${id}-opt`" :active-index="active" @choose="emit('choose', $event)" />
+          <SearchResultList :results="results" :id-base="`${id}-opt`" :active-index="listActive" @choose="emit('choose', $event)" />
           <NuxtLink
             :to="{ path: '/search', query: { q: searched } }"
             class="mt-1 flex items-center gap-2 rounded-md px-3 py-2.5 text-sm text-navy hover:bg-navy/5"
@@ -225,11 +262,18 @@ function onKeydown(e: KeyboardEvent) {
       <!-- Kept mounted while the visitor types: it waits for the query to settle before asking. -->
       <SearchAnswer :query="showResults && !failed && results.length ? searched : ''" @choose="emit('choose', $event)" />
       <template v-if="showResults">
+        <SearchSuggestions
+          v-if="shownSuggestions.length"
+          :suggestions="shownSuggestions"
+          :id-base="`${id}-sug`"
+          :active-index="active < sugCount ? active : -1"
+          @choose="chooseSuggestion"
+        />
         <p v-if="failed" class="px-3 py-6 text-center text-sm text-navy/70">
           Search is not available right now. Please try again in a moment.
         </p>
         <template v-else-if="results.length">
-          <SearchResultList :results="results" :id-base="`${id}-opt`" :active-index="active" @choose="emit('choose', $event)" />
+          <SearchResultList :results="results" :id-base="`${id}-opt`" :active-index="listActive" @choose="emit('choose', $event)" />
           <NuxtLink
             :to="{ path: '/search', query: { q: searched } }"
             class="mt-1 flex items-center gap-2 rounded-md px-3 py-2.5 text-sm text-navy hover:bg-navy/5"
@@ -248,7 +292,7 @@ function onKeydown(e: KeyboardEvent) {
             v-if="shownTiles.length"
             :tiles="shownTiles"
             :id-base="`${id}-opt`"
-            :active-index="active"
+            :active-index="listActive"
             class="text-left"
             @choose="emit('choose', $event)"
           />
@@ -265,12 +309,12 @@ function onKeydown(e: KeyboardEvent) {
           <ul :aria-labelledby="`${id}-prompts-label`" role="listbox" class="-mx-3">
             <li v-for="(prompt, i) in shownPrompts" :key="`${prompt.kind}:${prompt.need}`" role="presentation">
               <button
-                :id="optionId(i)"
+                :id="optionId(sugCount + i)"
                 type="button"
                 role="option"
-                :aria-selected="active === i"
+                :aria-selected="listActive === i"
                 class="flex w-full items-start gap-3 rounded-md px-3 py-2.5 text-left text-sm text-navy hover:bg-navy/5 focus-visible:bg-navy/5 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand"
-                :class="active === i ? 'bg-navy/5 ring-2 ring-brand' : ''"
+                :class="listActive === i ? 'bg-navy/5 ring-2 ring-brand' : ''"
                 @click="choosePrompt(prompt)"
               >
                 <Icon name="lucide:message-circle" class="mt-0.5 size-4 shrink-0 text-navy/50" />

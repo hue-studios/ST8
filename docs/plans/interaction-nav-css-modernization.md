@@ -1,6 +1,6 @@
 # Modernization: finding things, desktop navigation, buttons, and retiring Sass
 
-Status: sessions 1 to 5 built 2026-11-30 (see Progress at the end); 6 and 7 not started. Written 2026-11-30 from Beth's reaction to the home page's
+Status: sessions 1 to 6 built 2026-11-30 (see Progress at the end); 7 not started. Written 2026-11-30 from Beth's reaction to the home page's
 "How We Help" section ("Love this!", "Shouldn't this be on the top?", "Are you working on new
 buttons?"), her note that the desktop dropdowns are hard to use, and Peter's question about
 leaving SCSS. Follows `search-services-podcast-updates.md`, which built the search this plan
@@ -334,3 +334,40 @@ Sessions 1 and 2 answer both things Beth raised and can go to her as one preview
 - **Next session (Sonnet 5.5):** build session 6 from the order table (optional): search suggestions while typing, the
   miss log (a Directus collection, so it waits for a yes), and related links on content pages. Session 7, layering
   Step B, is now unblocked too and can go first if the CSS work matters more.
+- **Session 6 done (Claude Sonnet 5.5), search suggestions, miss log, related links: pass, except the miss log's
+  collection, which is not created yet.**
+  - **Suggestions while typing (item 5).** `/api/search` now returns `suggestions`: up to three titles or search phrases
+    of core services, services, programs and initiatives that start with the query, or have a later word that does
+    (`suggest` in `server/utils/searchIndex.ts`). They show as chips above the results in the panel and the home field
+    (`SearchSuggestions`). Choosing one fills the field and searches. They come first in the arrow-key order, with
+    their own option ids (`-sug-0…`). Checked: "bro" offers broadband and Broadband Infrastructure Improvement Planning,
+    "grant" offers grant development and grant administration, "hous" offers housing and the housing framework. On `/`
+    Down highlights the first chip (`aria-activedescendant` is `home-search-input-sug-0`), and Enter fills the field
+    with "housing".
+  - **Miss log (item 6), code done, collection not created.** `POST /api/search/miss` searches the query again and saves
+    it to `search_misses` only if it really finds nothing. It saves the query text only; Directus adds the date.
+    Limits: once per query an hour per instance, six posts a minute per address, and no token. The panel and the home
+    field post after a no-match has stood 1.5s, so half-typed words are not sent. `/search` posts its own query.
+    Each query is posted once per page load (`reportSearchMiss`). Checked: typing "qqhomemiss" on `/` made one
+    search and one miss post, and `/search?q=zzqxwv` posted once. A query that matches ("broadband") is refused.
+    Until the collection exists, the post to Directus fails and the route quietly returns `ok: false`.
+    `scripts/directus/search-misses-setup.mjs` makes the collection: `query` and `date_created`. The public role
+    may create rows (query field only) and cannot read them; staff may read and delete. Dry run against
+    manage.southerntier8.org: 4 changes, nothing applied. The editing guide has a new section, "Reading the searches
+    that found nothing".
+  - **Related links (item 7).** `GET /api/search/related?url=` ranks the other rows for a page's title, need and search
+    phrases, leaving out people and the page itself, and returns three (`related` in `searchIndex.ts`). `SearchRelated`
+    shows them under a "Related" heading at the foot of program and initiative pages. It loads on the client, so it
+    never holds the page up, and it hides when there is nothing to show. Checked: the broadband program page shows
+    Invest, Planning and a broadband news article. The workforce initiative returns Invest, the housing framework and
+    the SUD Recovery-to-Work program. An unknown address returns nothing. No console errors. Services have no page of
+    their own (they are sections of the Services page), so they get no Related block.
+  - `vue-tsc` is clean for the changed files. Not committed.
+- **Miss log collection created (Claude Sonnet 5.5), pass.** `search-misses-setup.mjs --apply` ran on
+  manage.southerntier8.org: 4 changes made, schema snapshot saved to `scripts/directus/backups/`, and a second dry run
+  reports no changes. A test miss posted through the local dev server became row 1 with its query and date. A public
+  read of `/items/search_misses` gets 403. The test row was then deleted, so the log starts empty. **Not checked:** a
+  miss from the live site, which needs this work deployed.
+- **Next session (Haiku 5.5):** once the session 6 commit is live on southerntier8.org, search for nonsense there,
+  confirm one row appears under Search Misses in Directus, delete it, and log pass or fail here. Session 7, layering
+  Step B, comes after it and should be Sonnet 5.5, because each page needs a careful before-and-after check.

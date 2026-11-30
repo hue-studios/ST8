@@ -242,6 +242,7 @@ useScrollLine({ paths: ['straight-line', 'program-line'] })
         </CardSwiper>
       </div>
     </div>
+    <SearchRelated :url="`/economic-development-programs/${slug}`" />
   </div>
 </template>
 

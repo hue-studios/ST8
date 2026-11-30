@@ -111,6 +111,7 @@ useScrollLine({ paths: ['straight-line', 'initiative-line'] })
         </CardSwiper>
       </div>
     </div>
+    <SearchRelated :url="`/economic-development-initiatives/${slug}`" />
   </div>
 </template>
 

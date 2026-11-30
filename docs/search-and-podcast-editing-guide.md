@@ -69,6 +69,19 @@ For the Housing page's **Videos and Events** section, the recordings are listed 
 
 - An event with no program attached appears only on the Events listing, not on a program page.
 
+## Reading the searches that found nothing
+
+When a visitor's search finds nothing, the site saves the words they typed under **Search Misses**. It saves only the words and the date, never who searched. These are the places where visitors use different words from ours.
+
+1. In the left sidebar, click **Content**, then **Search Misses**. The newest are at the top.
+2. For each search, decide where the visitor should have landed. For example, "help with a grant" belongs under the grant service.
+3. Open that service, program or initiative and add the visitor's words to its **Search phrases**. Click **Save**.
+4. Back in **Search Misses**, select the rows you have dealt with and delete them, so the list only holds new ones.
+
+- Typos and nonsense also land here. Delete them.
+- The same search is saved at most once an hour, so a repeated row means several visitors tried it.
+- Search phrases also feed the suggestions that appear under the search box while visitors type, and the **Related** links at the foot of program and initiative pages.
+
 ## Turning Ask ST8 on and off
 
 Ask ST8 is the short AI-written answer that can appear above the search results. It is built from ST8's own pages only. It has its own switch, so you can stop it without a developer and without a deploy.

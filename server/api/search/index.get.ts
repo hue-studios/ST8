@@ -15,5 +15,5 @@ export default defineEventHandler(async (event): Promise<SearchResponse> => {
   if (query.trim().length < SEARCH_MIN_LENGTH) return { query, results: [] }
 
   const entries = await getSearchIndex()
-  return { query, results: rank(entries, query, max) }
+  return { query, results: rank(entries, query, max), suggestions: suggest(entries, query) }
 })

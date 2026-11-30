@@ -32,6 +32,8 @@ export interface SearchResult {
 export interface SearchResponse {
   query: string
   results: SearchResult[]
+  /** Up to three titles or search phrases that complete what was typed (see server/utils/searchIndex.ts `suggest`). */
+  suggestions?: string[]
 }
 
 /**

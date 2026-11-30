@@ -16,6 +16,13 @@ const { data, pending, error } = await useFetch<SearchResponse>('/api/search', {
 const results = computed(() => data.value?.results ?? [])
 const ready = computed(() => query.value.trim().length >= SEARCH_MIN_LENGTH)
 
+// A query that found nothing goes to the miss log (once per query per page load).
+onMounted(() => {
+  watch([ready, pending, results], () => {
+    if (ready.value && !pending.value && !error.value && !results.value.length) reportSearchMiss(query.value)
+  }, { immediate: true })
+})
+
 // The core services, shown as tiles when nothing matched.
 const { data: prompts } = await useFetch<SearchPrompt[]>('/api/search/prompts', { default: () => [] })
 const tiles = computed(() => (prompts.value ?? []).filter(p => p.kind !== 'saved'))

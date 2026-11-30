@@ -19,6 +19,10 @@ export interface SearchEntry extends Omit<SearchResult, 'score'> {
   haystacks: { text: string, weight: number }[]
   /** Readable plain text about the row, for Ask ST8 (server/api/ask.post.ts). Never sent to the browser. */
   context?: string
+  /** The row's title and search phrases as written, offered as completions while typing (see `suggest`). */
+  completions?: string[]
+  /** The row's own words for finding related rows (see `related`): title, need and search phrases. */
+  about?: string
 }
 
 const INDEX_TTL = 5 * 60 * 1000
@@ -66,6 +70,10 @@ const plain = (...values: unknown[]) => blurb(values.filter(Boolean).join(' '), 
 
 const phrases = (value: unknown) => (Array.isArray(value) ? value.join(' ') : '')
 
+/** The title and search phrases as written, for completions. */
+const completionsOf = (title: unknown, list: unknown) =>
+  [title, ...(Array.isArray(list) ? list : [])].map(v => String(v ?? '').trim()).filter(Boolean)
+
 const PUBLISHED = { status: { _eq: 'published' } }
 
 type Row = Record<string, any>
@@ -112,6 +120,8 @@ function entriesFrom(rows: Record<Collection, Row[]>): SearchEntry[] {
       url: `/economic-development-services#${c.url}`,
       need: c.need ?? undefined,
       summary: blurb(c.summary),
+      completions: completionsOf(c.title, c.search_phrases),
+      about: [c.title, c.need, phrases(c.search_phrases)].filter(Boolean).join(' '),
       haystacks: [
         { text: norm(c.need), weight: W.need },
         { text: norm(phrases(c.search_phrases)), weight: W.phrases },
@@ -131,6 +141,8 @@ function entriesFrom(rows: Record<Collection, Row[]>): SearchEntry[] {
       url: `/economic-development-services#service-${index}`,
       need: s.need ?? undefined,
       summary: blurb(s.purpose),
+      completions: completionsOf(s.title, s.search_phrases),
+      about: [s.title, s.need, phrases(s.search_phrases)].filter(Boolean).join(' '),
       parent: s.core_service?.title ?? undefined,
       haystacks: [
         { text: norm(s.need), weight: W.need },
@@ -152,6 +164,8 @@ function entriesFrom(rows: Record<Collection, Row[]>): SearchEntry[] {
       url: `/economic-development-programs/${p.url}`,
       need: p.need ?? undefined,
       summary: blurb(p.what_is_it),
+      completions: completionsOf(p.title, p.search_phrases),
+      about: [p.title, p.need, phrases(p.search_phrases)].filter(Boolean).join(' '),
       parent: parents || undefined,
       haystacks: [
         { text: norm(p.need), weight: W.need },
@@ -172,6 +186,8 @@ function entriesFrom(rows: Record<Collection, Row[]>): SearchEntry[] {
       url: `/economic-development-initiatives/${i.url}`,
       need: i.need ?? undefined,
       summary: blurb(i.caption),
+      completions: completionsOf(i.title, i.search_phrases),
+      about: [i.title, i.need, phrases(i.search_phrases)].filter(Boolean).join(' '),
       haystacks: [
         { text: norm(i.need), weight: W.need },
         { text: norm(phrases(i.search_phrases)), weight: W.phrases },
@@ -361,7 +377,7 @@ export function rank(entries: SearchEntry[], query: string, limit: number): Sear
   const wholeWord = new Map(tokens.map(t => [t, new RegExp(`\\b${escape(t)}\\b`)]))
 
   const scored: SearchResult[] = []
-  for (const { haystacks, context: _context, ...entry } of entries) {
+  for (const { haystacks, context: _context, completions: _completions, about: _about, ...entry } of entries) {
     let score = 0
     for (const { text, weight } of haystacks) {
       if (!text) continue
@@ -379,4 +395,42 @@ export function rank(entries: SearchEntry[], query: string, limit: number): Sear
   return scored
     .sort((a, b) => b.score - a.score || a.title.localeCompare(b.title))
     .slice(0, limit)
+}
+
+/**
+ * Completions while typing (plan Part 4, item 5): up to `limit` titles and search phrases that the query is the start
+ * of, or whose words start with the query's last, unfinished word once the words before it match. Titles of news,
+ * events and the rest are left out: only the rows people look for by name or need (core services, services, programs,
+ * initiatives) offer completions. A prefix match over the index already in memory, so it costs no CMS request.
+ */
+export function suggest(entries: SearchEntry[], query: string, limit = 3): string[] {
+  const q = norm(query)
+  if (q.length < 2) return []
+  const found = new Map<string, { text: string, rank: number }>()
+  for (const entry of entries) {
+    for (const text of entry.completions ?? []) {
+      const n = norm(text)
+      if (!n || n === q || found.has(n)) continue
+      // 0: the whole text starts with the query; 1: a later word in it does.
+      const rank = n.startsWith(q) ? 0 : n.includes(` ${q}`) ? 1 : -1
+      if (rank < 0) continue
+      found.set(n, { text, rank })
+    }
+  }
+  return [...found.values()]
+    .sort((a, b) => a.rank - b.rank || a.text.length - b.text.length || a.text.localeCompare(b.text))
+    .slice(0, limit)
+    .map(s => s.text)
+}
+
+/**
+ * Related rows for a content page (plan Part 4, item 7): the highest-scoring other rows for the page's own title,
+ * need and search phrases. People are left out (a staff name is not a related page), and so is any row at the same
+ * address. Returns nothing for an address the index does not hold.
+ */
+export function related(entries: SearchEntry[], url: string, limit = 3): SearchResult[] {
+  const self = entries.find(e => e.url === url)
+  if (!self?.about) return []
+  const others = entries.filter(e => e.url !== url && e.kind !== 'person')
+  return rank(others, self.about, limit)
 }
