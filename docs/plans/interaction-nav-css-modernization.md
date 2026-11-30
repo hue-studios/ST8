@@ -265,3 +265,10 @@ Sessions 1 and 2 answer both things Beth raised and can go to her as one preview
   scrolls, and the wave starts quickly on open.
 - **Next session (Claude Haiku 5.5):** on a real iPhone, open the phone menu on a short and a tall screen. Confirm the
   close button stays put while the links scroll and the logo wave starts quickly on open, then log pass or fail here.
+- **Phone menu on a device check (Haiku 5.5, iOS 27.2 simulator, not a physical iPhone): pass, with limits.** Tall: iPhone 17
+  in portrait (402x874). The sheet opens, and the close button sits at the top right. The nav only overflows by about 15px,
+  so the scroll test is weak there. Short: the same iPhone 17 rotated to landscape (874x402), where the links do overflow.
+  Swiping the links moved them up while the close button stayed at the top right. Logo wave: two frames captured about 0.4s
+  apart after the tap. The first shows the sheet still sliding in and the wave not yet complete. By the second, the logo is
+  fully drawn and every link is in. **Not done:** a real iPhone, and a true short-height device (no SE-class simulator is
+  installed; the simulator was only allowed for iPhone 17 and 18 Pro).
