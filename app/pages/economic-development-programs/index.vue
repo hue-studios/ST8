@@ -75,7 +75,7 @@ useScrollLine({ paths: ['straight-line'] })
       class="relative w-full flex items-center justify-center flex-col pb-60 mb-20 pt-20"
     >
       <St8TimelineDot id="start-btn" />
-      <svg id="straightLineSVG" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 695.51">
+      <svg id="straightLineSVG" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 695.51" preserveAspectRatio="none">
         <path
           id="straight-line"
           data-name="Path 6808"

@@ -114,8 +114,11 @@ useShareMeta({
 })
 
 // The intro's Active / Regional / Now panels. Moving to a higher-numbered panel slides the new one in from the right.
+// Every link in a panel breaks the same way: label over its arrow on phones (where some labels would wrap and others
+// not), label and arrow on one row from the small breakpoint, where they all fit. The arrow's own side margin and
+// nudge are for the one-row layout, so stacked it gets a gap above instead.
 const LINK_CLASS =
-  'green w-full text-center mt-4 uppercase inline-block flex items-center justify-center flex-col link-font'
+  'green w-full text-center mt-4 uppercase flex flex-col items-center justify-center sm:flex-row link-font max-sm:[&>span]:ml-0 max-sm:[&>span]:mt-2'
 // The three links under each panel come from the shared nav list (shared/utils/navigation.ts).
 const ACTIVE_LINKS = HOME_HERO_LINKS.active
 const REGIONAL_LINKS = HOME_HERO_LINKS.regional

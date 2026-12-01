@@ -26,6 +26,10 @@
         /* max-width: 1024px; */
       }
       .program__page-title {
+        /* Half the row beside the image is narrow on the smallest phones; a long word (INFRASTRUCTURE) breaks rather */
+        /* than spilling out and widening the page. */
+        overflow-wrap: break-word;
+        hyphens: auto;
         font-size: 20px;
         line-height: 22px;
         letter-spacing: 0.1em;

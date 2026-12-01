@@ -72,7 +72,7 @@ useScrollLine({ paths: ['straight-line', 'initiatives-line'] })
     </div>
     <div id="initiatives__story" class="flex flex-col justify-start items-center relative initiatives__story">
       <St8TimelineDot id="start-btn" />
-      <svg id="straightLineSVG" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 695.51">
+      <svg id="straightLineSVG" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 695.51" preserveAspectRatio="none">
         <path
           id="straight-line"
           data-name="Path 6808"
@@ -116,7 +116,7 @@ useScrollLine({ paths: ['straight-line', 'initiatives-line'] })
         </p>
         <St8LinkArrow
           to="/economic-development-programs"
-          class="w-full absolute uppercase tracking-wider green text-center lg:text-left lg:px-0"
+          class="w-full absolute max-lg:left-0 uppercase tracking-wider green text-center lg:text-left lg:px-0"
         >
           Learn about our programs</St8LinkArrow>
       </div>

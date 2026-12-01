@@ -4,12 +4,19 @@ const initiatives = useFooterInitiatives()
 
 const socialLinks = computed(() => organization.value.social_links || [])
 const locations = computed(() => organization.value.locations || [])
+// Solid single-colour brand marks from simple-icons: they take the link's text colour (currentColor), so the footer
+// CSS sets their colour. Keyed by the CMS platform name, lower-cased; anything unknown falls back to a plain link icon.
 const socialIcons: Record<string, string> = {
-  Linkedin: 'lucide:linkedin',
-  Facebook: 'lucide:facebook',
-  Twitter: 'lucide:twitter',
-  Instagram: 'lucide:instagram',
+  linkedin: 'simple-icons:linkedin',
+  facebook: 'simple-icons:facebook',
+  twitter: 'simple-icons:x',
+  x: 'simple-icons:x',
+  instagram: 'simple-icons:instagram',
+  youtube: 'simple-icons:youtube',
+  threads: 'simple-icons:threads',
+  bluesky: 'simple-icons:bluesky',
 }
+const socialIcon = (platform?: string) => socialIcons[(platform || '').trim().toLowerCase()] || 'lucide:link'
 const year = new Date().getFullYear()
 </script>
 
@@ -80,7 +87,7 @@ const year = new Date().getFullYear()
             :aria-label="item.platform"
             class="rounded-full w-10 h-10 flex justify-center items-center mr-1 ml-1 md:mr-2 md:ml-0"
           >
-            <Icon :name="socialIcons[item.platform] || 'lucide:link'" size="20" :class="{ instagram: item.platform === 'Instagram' }" />
+            <Icon :name="socialIcon(item.platform)" size="18" />
           </a>
         </div>
       </div>

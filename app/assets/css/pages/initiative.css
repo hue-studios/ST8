@@ -38,7 +38,8 @@
         max-width: 740px;
       }
       .initiative__title {
-        font-size: 28px;
+        /* A little smaller on the narrowest phones, so a long word in the title doesn't widen the page. */
+        font-size: min(28px, 8.4vw);
         line-height: 26px;
         letter-spacing: 0.17em;
         padding-left: 10px;

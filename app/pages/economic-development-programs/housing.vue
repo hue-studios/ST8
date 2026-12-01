@@ -221,7 +221,7 @@ useScrollLine({ paths: ['straight-line', 'program-line'] })
 
     <div id="program__story" class="flex flex-col justify-start items-center relative program__story">
       <St8TimelineDot id="start-btn" />
-      <svg id="straightLineSVG" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 695.51">
+      <svg id="straightLineSVG" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 695.51" preserveAspectRatio="none">
         <path
           id="straight-line"
           data-name="Path 6808"
@@ -258,7 +258,7 @@ useScrollLine({ paths: ['straight-line', 'program-line'] })
           <St8LinkArrow
             v-if="!program.accomplishes_links[0]!.external"
             :to="program.accomplishes_links[0]!.link"
-            class="w-full absolute uppercase tracking-wider green bold text-center lg:text-left lg:px-0"
+            class="w-full absolute max-lg:left-0 uppercase tracking-wider green bold text-center lg:text-left lg:px-0"
           >
             {{ program.accomplishes_links[0]!.title }}</St8LinkArrow>
           <St8LinkArrow
@@ -266,7 +266,7 @@ useScrollLine({ paths: ['straight-line', 'program-line'] })
             :href="program.accomplishes_links[0]!.link"
             target="_blank"
             rel="noopener"
-            class="w-full absolute uppercase tracking-wider green bold text-center lg:text-left lg:px-0"
+            class="w-full absolute max-lg:left-0 uppercase tracking-wider green bold text-center lg:text-left lg:px-0"
           >
             {{ program.accomplishes_links[0]!.title }}</St8LinkArrow>
         </div>

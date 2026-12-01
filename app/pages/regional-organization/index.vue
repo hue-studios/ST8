@@ -125,7 +125,7 @@ useScrollLine({ paths: ['straight-line'] })
     </div>
     <div id="organization-info" class="w-full flex items-center flex-col justify-center py-20 relative">
       <St8TimelineDot id="start-btn" />
-      <svg id="straightLineSVG" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 695.51">
+      <svg id="straightLineSVG" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 695.51" preserveAspectRatio="none">
         <path
           id="straight-line"
           data-name="Path 6808"

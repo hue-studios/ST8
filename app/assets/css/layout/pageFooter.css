@@ -57,19 +57,15 @@
       }
     }
     .footer-col__contact-section.social {
+      /* The icons are single-colour marks drawn in currentColor: `color` here is their colour. */
       a {
         background: var(--color-navy);
-        color: var(--color-brand) !important;
+        color: var(--color-brand);
         cursor: pointer;
         z-index: 5;
-        svg {
-          fill: var(--color-brand) !important;
-          path {
-            stroke: var(--color-brand);
-          }
-        }
-        svg.instagram {
-          fill: color-mix(in srgb, var(--color-grey) 1%, transparent) !important;
+        &:hover,
+        &:focus-visible {
+          color: var(--color-white);
         }
       }
     }

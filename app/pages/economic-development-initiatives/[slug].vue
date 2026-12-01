@@ -65,7 +65,7 @@ useScrollLine({ paths: ['straight-line', 'initiative-line'] })
     </div>
     <div id="initiative__story" class="flex flex-col justify-start items-center relative initiative__story">
       <St8TimelineDot id="start-btn" />
-      <svg id="straightLineSVG" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 695.51">
+      <svg id="straightLineSVG" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 695.51" preserveAspectRatio="none">
         <path
           id="straight-line"
           data-name="Path 6808"

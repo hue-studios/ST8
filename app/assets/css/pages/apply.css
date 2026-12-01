@@ -14,7 +14,9 @@
     }
 
     h1 {
-      font-size: 36px;
+      /* OPPORTUNITIES is one long word; on the narrowest phones the size follows the screen so it fits (it widened */
+      /* the page, pushing the timeline dot and line off-centre). */
+      font-size: min(36px, calc((100vw - 64px) / 8.6));
       line-height: 32px;
       letter-spacing: 0.1em;
       @media (min-width: 640px) {
@@ -82,15 +84,18 @@
     #line-container {
       position: absolute;
     }
+    /* Starts at the start dot's centre and runs to the bottom of the section, like the other timeline pages. It was */
+    /* fixed to the viewport, 370px down, so it poked out above the dot and slid past it as the page scrolled. */
     #straightLineSVG {
-      position: fixed;
+      position: absolute;
       z-index: -1;
-      top: 370px;
+      top: -60px;
       left: calc(50% - 1px);
-      height: calc(100% - 70px);
-
+      height: calc(100% + 60px);
       width: 3px;
       @media (min-width: 1024px) {
+        top: -50px;
+        height: calc(100% + 50px);
       }
     }
     #apply-info__container {
