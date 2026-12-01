@@ -474,3 +474,19 @@ Sessions 1 and 2 answer both things Beth raised and can go to her as one preview
 - **Real-iPhone checks from session 2: already done.** The "Real iPhone check … all pass" entry above covers the phone
   menu and the glass toolbar; the session 7 note listing them as open was out of date. Nothing is open from earlier
   sessions now.
+- **Header expands only at the top (`ab0e3b1`, Claude Sonnet 5.5).** At Peter's request the compact header no longer
+  grows back on scroll up. It is compact past the first 80px and returns to full size only within 80px of the top
+  (`PageHeader.vue`: `compact` is now the same as `.scrolled`; the scroll-direction tracking is gone).
+  - **Desktop, pass:** in `nuxt dev` at 1440, scrolling to 1200 and back up through 1000, 600, 300, 120 and 85 stayed
+    compact; 79 and 0 were full size.
+  - **Touch, pass (iPhone 18 Pro simulator, portrait, Safari):** after scrolling down the news page the header is the
+    compact wordmark; a short scroll up kept it compact; one fast flick back to the top (no pull-to-refresh) brought
+    the full-size logo back.
+- **Staff search prompt (search_prompts), pass (Claude Sonnet 5.5, with Peter's yes).** A published row ("How do I
+  apply for a grant?", link `/how-to-apply`) added on manage.southerntier8.org showed first under "Try one of these" in
+  the search panel (`nuxt dev`, restarted to skip the 5-minute prompt cache). Clicking it fills the field and runs the
+  search. The row was then deleted, so the collection is empty again. **Note:** the row's `link` field is not used:
+  the panel always puts a prompt's question in the field and never follows its link.
+- **Desktop-menu tap on a landscape iPad: still not checked.** Simulator access to the iPad Pro 13-inch was asked for
+  twice and not granted. Needs the iPad simulator (allow it from the simulator panel) or a real iPad: a first tap on a
+  heading opens its menu, a second tap closes it.
