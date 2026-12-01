@@ -241,10 +241,12 @@
       }
       @media (min-width: 768px) {
       }
+      /* From the start dot's centre (41px dot at top: -70px) to the finish dot's centre (bottom: 25px). */
+      /* The drawing stretches to fit (preserveAspectRatio="none"), so both ends land on their dots whatever the text's length. */
       @media (min-width: 1024px) {
-        top: -50px;
+        top: -49.5px;
         left: calc(50% - 456px);
-        height: 100%;
+        height: calc(100% + 4px);
         width: 912px;
         display: block;
       }

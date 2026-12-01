@@ -76,7 +76,16 @@ useScrollLine({ paths: ['straight-line', 'initiative-line'] })
           d="M.5,0V695.51"
         />
       </svg>
-      <svg id="lineSVG" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 963 2018.24">
+      <!-- Stretched to its box (sized in initiative.css to run from the start dot to the finish dot), so it meets both
+           dots however long the text is. (No non-scaling-stroke: it makes the browser dash in screen pixels, which breaks
+           the scroll drawing.) -->
+      <svg
+        id="lineSVG"
+        data-name="Layer 1"
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 963 2018.24"
+        preserveAspectRatio="none"
+      >
         <path
           id="initiative-line"
           class="cls-1"
