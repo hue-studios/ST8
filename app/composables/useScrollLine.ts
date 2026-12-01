@@ -5,14 +5,22 @@
  * bottom): the line therefore stays at the visitor's eye level however tall or winding the drawing is, and finishes
  * when its end reaches that point. Browser-only: the paths are sampled in onMounted, and useEventListener removes
  * the scroll and resize listeners when the page unmounts on navigation.
+ *
+ * The scroll sets where the tip should be; the line then draws toward it no faster than MAX_SPEED. Following the
+ * scroll alone, a horizontal run (all at one height) appeared the instant the tip reached it; capped, it sweeps across
+ * in about half a second, and the line catches up with a fast scroll instead of jumping. Reduced motion skips the cap.
  */
 const SAMPLES = 240
+/** The fastest the tip may travel, in screen pixels per millisecond (a 912px run takes about 0.6s). */
+const MAX_SPEED = 1.5
 
 interface Line {
   el: SVGPathElement
   length: number
   /** Running maximum of the path's y (in its own coordinates) at SAMPLES + 1 evenly spaced lengths. */
   reach: number[]
+  /** The length drawn now, in the path's own units; it moves toward the scroll's target at MAX_SPEED. */
+  drawn: number
 }
 
 export function useScrollLine(options: { paths: string[], tip?: number }) {
@@ -33,9 +41,10 @@ export function useScrollLine(options: { paths: string[], tip?: number }) {
         max = Math.max(max, el.getPointAtLength((length * i) / SAMPLES).y)
         reach.push(max)
       }
-      lines.push({ el, length, reach })
+      lines.push({ el, length, reach, drawn: 0 })
     }
-    update()
+    // The first frame jumps straight to the scroll position, so a page opened part-way down doesn't replay the line.
+    update(true)
   })
 
   function drawnFraction({ el, reach }: Line) {
@@ -57,19 +66,41 @@ export function useScrollLine(options: { paths: string[], tip?: number }) {
     return (i - 1 + (span > 0 ? (target - reach[i - 1]!) / span : 0)) / SAMPLES
   }
 
-  function update() {
+  const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)')
+  let frame = 0
+  let last = 0
+
+  /** Moves each line toward its target; returns true while any line is still on its way. */
+  function update(jump = false, dt = 0) {
+    let moving = false
     for (const line of lines) {
-      line.el.style.strokeDashoffset = String(line.length - line.length * drawnFraction(line))
+      const target = line.length * drawnFraction(line)
+      const m = line.el.getScreenCTM()
+      // Path units per screen pixel, so the cap is the same speed on screen whatever the drawing's scale. The vertical
+      // scale: the straight lines are stretched sideways, and on the curves the two scales are within a few percent.
+      const perPixel = m && m.d ? 1 / Math.abs(m.d) : 1
+      const step = MAX_SPEED * dt * perPixel
+      const gap = target - line.drawn
+      if (jump || reducedMotion.value || Math.abs(gap) <= step) line.drawn = target
+      else {
+        line.drawn += Math.sign(gap) * step
+        moving = true
+      }
+      line.el.style.strokeDashoffset = String(line.length - line.drawn)
     }
+    return moving
   }
 
-  let frame = 0
+  function tick(now: number) {
+    // Capped, so a frame after the tab was in the background doesn't leap.
+    const dt = last ? Math.min(now - last, 50) : 16
+    last = now
+    frame = update(false, dt) ? requestAnimationFrame(tick) : 0
+    if (!frame) last = 0
+  }
   function schedule() {
     if (!lines.length || frame) return
-    frame = requestAnimationFrame(() => {
-      frame = 0
-      update()
-    })
+    frame = requestAnimationFrame(tick)
   }
   useEventListener('scroll', schedule, { passive: true })
   useEventListener('resize', schedule, { passive: true })
