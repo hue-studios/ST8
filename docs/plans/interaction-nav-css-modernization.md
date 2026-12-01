@@ -490,3 +490,35 @@ Sessions 1 and 2 answer both things Beth raised and can go to her as one preview
 - **Desktop-menu tap on a landscape iPad: still not checked.** Simulator access to the iPad Pro 13-inch was asked for
   twice and not granted. Needs the iPad simulator (allow it from the simulator panel) or a real iPad: a first tap on a
   heading opens its menu, a second tap closes it.
+- **Hero and timeline alignment (`629b520`, Claude Sonnet 5.5): pass.** Measured in `nuxt dev` at 320, 360, 375, 414,
+  640, 768, 1024 and 1280.
+  - **Home hero arrow** was 6px left of its line at every width (centred for the old 42px pulse; St8LinkArrow is 30px).
+    Now centred on the line.
+  - **Hero panel links** all break the same way: label over arrow below 640px, one row from 640px. `LINK_CLASS` had
+    `inline-block` beating `flex`, so `flex-col` never applied and each label wrapped on its own.
+  - **Scroll indicator** is a true 48px circle (it was 45 × 51, sized by padding around the inline icon).
+  - **Straight timeline lines** (`#straightLineSVG`, seven pages) use `preserveAspectRatio="none"`, so they start at the
+    start dot however tall the section is; on a long section the default `meet` shrank the line and centred it
+    (how-to-apply started about 740px below its dot on a phone). How-to-apply's line was `position: fixed` 370px down
+    the viewport; it is now attached to the section. The initiatives list's finish dot sits on the line's end.
+  - **Page overflow on phones** pushed everything centred off-centre: the full-width absolute links under the program,
+    housing and initiatives descriptions (+20px at 375), and at 320 the PARTNERSHIPS, OPPORTUNITIES, initiative title
+    and program title (INFRASTRUCTURE) words. No timeline page or home is wider than the screen at 320 or 375 now.
+  - **Footer social icons** are simple-icons brand marks in `currentColor` instead of Lucide outlines with a forced fill
+    and stroke; their colour is the link's `color` (brand, white on hover and focus). Each is a 40px circle with the
+    18px mark centred, checked at 320, 375, 834 and 1280.
+- **Desktop timeline curves end on their dots (`ebcd06b`, Claude Sonnet 5.5): pass.** The `#lineSVG` curves (initiative
+  and program detail, housing, initiatives list) kept their drawing's proportions and were centred in their box, so
+  where they ended depended on the text's length (the initiative detail curve stopped 49px above its finish dot). Each
+  now uses `preserveAspectRatio="none"` with its box running from the start dot's centre to the finish dot's centre.
+  Both ends within 1px on all five initiatives, all eleven programs, housing and the initiatives list at 1024 and 1440.
+  No `vector-effect="non-scaling-stroke"`: tried, and the browser then dashes in screen pixels, which put the scroll
+  drawing about 150px ahead of the tip. The stretch is 3–5%, so the stroke still reads as 2px.
+- **Scroll line drawing speed cap (`6965eba`, Claude Sonnet 5.5): pass.** `useScrollLine` drew to the scroll position
+  alone, so a horizontal run appeared the instant the tip reached its height. The scroll now sets the target and the
+  line draws toward it at no more than `MAX_SPEED` (1.5px/ms); the first frame jumps to the current position and
+  reduced motion skips the cap.
+  - **Desktop:** on `/economic-development-initiatives` at 1280 the 900px run sweeps across in about 650ms, then the tip
+    settles at the 60% eye line.
+  - **Phone (375, 60fps driven by a 16ms timer; the hidden pane throttled real frames to 3 a second):** a 1px/ms scroll
+    tracks the eye line exactly; a 2.5px/ms scroll trails about 140px and catches up within 0.5s.
