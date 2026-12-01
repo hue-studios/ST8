@@ -1,12 +1,10 @@
 <script setup lang="ts">
 import { NAV_GROUPS, activeNavGroup, visibleLinks } from '#shared/utils/navigation'
 
-// The bar stays put. Scrolling down compacts it (shorter, smaller logo, the New York graphic folded away) and scrolling
-// up, or getting back near the top, restores it. `.scrolled` (after 80px) still hands the home page's hero treatment
-// over to the normal bar.
+// The bar stays put. Past the first 80px it is compact (shorter, smaller logo, the New York graphic folded away), and
+// it stays compact while scrolling up; only getting back to the top restores it. `.scrolled` hands the home page's
+// hero treatment over to the normal bar at the same point.
 const SCROLLED_AT = 80
-// How far the page must travel in one direction before the bar changes, so a jittery trackpad doesn't flicker it.
-const TRAVEL = 12
 
 const { y } = useWindowScroll()
 // The server renders the top-of-page bar; reading the scroll only once mounted keeps hydration matching it.
@@ -14,25 +12,7 @@ const mounted = useMounted()
 const top = computed(() => (mounted.value ? Math.max(y.value, 0) : 0))
 
 const isScrolled = computed(() => top.value > SCROLLED_AT)
-const compact = ref(false)
-// The furthest point reached in the current direction: the lowest while full, the highest while compact.
-let turn = 0
-
-watch(top, (current) => {
-  if (current <= SCROLLED_AT) {
-    compact.value = false
-    turn = current
-    return
-  }
-  const travelled = current - turn
-  if (compact.value ? travelled <= -TRAVEL : travelled >= TRAVEL) {
-    compact.value = !compact.value
-    turn = current
-  }
-  else if (compact.value ? current > turn : current < turn) {
-    turn = current
-  }
-})
+const compact = isScrolled
 
 // Pages that pin things under the bar (sticky titles, a table of contents) read its current height from
 // `--st8-header`, which this class switches to the compact value.
