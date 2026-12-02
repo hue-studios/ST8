@@ -81,63 +81,69 @@
 
 <style>
 @layer legacy {
+  /* A slow shimmer: every 8s a soft dip in brightness travels across the name, letter by letter (0.15s apart), then */
+  /* the name rests. It animates opacity, not the fill, so the colour each page gives the logo (navy on the home hero, */
+  /* white on the regional profile) holds throughout. The green 8 stays still. */
   .logo-name {
     .blue-fill {
       fill: var(--color-dark-blue);
-      animation: animateBlueFill 2s var(--ease-curve) infinite;
+      animation: logoNameShimmer 8s ease-in-out infinite;
     }
     .green-fill {
       fill: var(--color-brand);
-      transition-delay: 0.12s;
-      animation-delay: 0.12s;
     }
     .blue-fill:nth-of-type(1) {
-      transition-delay: 0s;
-      animation-delay: 0s;
+      animation-delay: 0.00s;
     }
     .blue-fill:nth-of-type(2) {
-      transition-delay: 0.01s;
-      animation-delay: 0.03s;
-    }
-    .blue-fill:nth-of-type(3) {
-      transition-delay: 0.02s;
-      animation-delay: 0.06s;
-    }
-    .blue-fill:nth-of-type(4) {
-      transition-delay: 0.03s;
-      animation-delay: 0.09s;
-    }
-    .blue-fill:nth-of-type(5) {
-      transition-delay: 0.04s;
-      animation-delay: 0.12s;
-    }
-    .blue-fill:nth-of-type(6) {
-      transition-delay: 0.05s;
       animation-delay: 0.15s;
     }
-    .blue-fill:nth-of-type(7) {
-      transition-delay: 0.06s;
-      animation-delay: 0.18s;
-    }
-    .blue-fill:nth-of-type(8) {
-      transition-delay: 0.07s;
-      animation-delay: 0.21s;
-    }
-    .blue-fill:nth-of-type(9) {
-      transition-delay: 0.08s;
-      animation-delay: 0.24s;
-    }
-    .blue-fill:nth-of-type(10) {
-      transition-delay: 0.09s;
-      animation-delay: 0.27s;
-    }
-    .blue-fill:nth-of-type(11) {
-      transition-delay: 0.1s;
+    .blue-fill:nth-of-type(3) {
       animation-delay: 0.30s;
     }
+    .blue-fill:nth-of-type(4) {
+      animation-delay: 0.45s;
+    }
+    .blue-fill:nth-of-type(5) {
+      animation-delay: 0.60s;
+    }
+    .blue-fill:nth-of-type(6) {
+      animation-delay: 0.75s;
+    }
+    .blue-fill:nth-of-type(7) {
+      animation-delay: 0.90s;
+    }
+    .blue-fill:nth-of-type(8) {
+      animation-delay: 1.05s;
+    }
+    .blue-fill:nth-of-type(9) {
+      animation-delay: 1.20s;
+    }
+    .blue-fill:nth-of-type(10) {
+      animation-delay: 1.35s;
+    }
+    .blue-fill:nth-of-type(11) {
+      animation-delay: 1.50s;
+    }
     .blue-fill:nth-of-type(12) {
-      transition-delay: 0.11s;
-      animation-delay: 0.33s;
+      animation-delay: 1.65s;
+    }
+  }
+
+  @keyframes logoNameShimmer {
+    0%,
+    40%,
+    100% {
+      opacity: 1;
+    }
+    20% {
+      opacity: 0.55;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .logo-name .blue-fill {
+      animation: none;
     }
   }
 }

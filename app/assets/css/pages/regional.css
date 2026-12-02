@@ -35,7 +35,8 @@
         width: 900px;
       }
       svg {
-        filter: drop-shadow(0px 2px 4px color-mix(in srgb, var(--color-black) 50%, transparent));
+        /* A faint, tight edge: just enough to trace the white letters where they sit on the white page beyond the photo. */
+        filter: drop-shadow(0px 1px 2px color-mix(in srgb, var(--color-black) 20%, transparent));
         width: 100%;
         height: auto;
         display: inline-block;
