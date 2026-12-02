@@ -44,7 +44,7 @@ const open = ref('')
       <NavigationMenuItem v-for="(group, i) in props.groups" :key="group.key" :value="group.key">
         <NavigationMenuTrigger
           :class="cn(
-            'st8-nav-menu__trigger relative h-9 rounded-full bg-transparent px-4 text-[12px] font-light uppercase tracking-[0.3em] text-navy',
+            'st8-nav-menu__trigger relative h-9 rounded-full bg-transparent px-4 font-[family-name:var(--font-bold)] text-[12px] uppercase tracking-[0.3em] text-navy',
             'hover:bg-navy/5 hover:text-navy focus:bg-transparent focus:text-navy focus-visible:bg-navy/5 focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none',
             'data-[state=open]:bg-navy/5 data-[state=open]:text-navy data-[state=open]:hover:bg-navy/5 data-[state=open]:focus:bg-navy/5',
             group.key === props.active && 'text-brand hover:text-brand focus:text-brand data-[state=open]:text-brand',
@@ -66,8 +66,8 @@ const open = ref('')
                   class="st8-nav-menu__link block rounded-md px-3 py-2.5 no-underline outline-none hover:bg-navy/5 focus:bg-navy/5 focus-visible:ring-2 focus-visible:ring-brand"
                   @click="open = ''"
                 >
-                  <span class="block text-[12px] uppercase tracking-[0.25em] text-navy">{{ link.label }}</span>
-                  <span class="mt-0 block text-sm leading-tight font-light text-navy/70">{{ link.description }}</span>
+                  <span class="block font-[family-name:var(--font-bold)] text-[12px] leading-4 uppercase tracking-[0.25em] text-navy">{{ link.label }}</span>
+                  <span class="mt-0.5 block font-[family-name:var(--font-light)] text-sm leading-snug text-navy/70">{{ link.description }}</span>
                 </NuxtLink>
               </NavigationMenuLink>
             </li>

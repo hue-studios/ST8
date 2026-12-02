@@ -49,7 +49,7 @@ if (error.value || !data.value) {
   throw createError({ statusCode: 503, statusMessage: 'Services could not be loaded', fatal: true })
 }
 // `anchor` keeps each service's old section id (#service-0, #service-1, … in sort order), which search and older links
-// still use. `dark` alternates down the page as before, now counted across the groups.
+// still use.
 const services = computed(() => data.value!.services.map((service, index) => ({
   ...service,
   anchor: 'service-' + index,
@@ -61,18 +61,16 @@ type Service = (typeof services.value)[number]
 
 const groups = computed(() => {
   const coreIds = new Set(data.value!.cores.map(core => core.id))
-  const list: Array<{ core: CoreServiceItem | null, services: Array<Service & { dark: boolean }> }> = []
-  let count = 0
-  const withShade = (items: Service[]) => items.map(service => ({ ...service, dark: count++ % 2 === 0 }))
+  const list: Array<{ core: CoreServiceItem | null, services: Service[] }> = []
   for (const core of data.value!.cores) {
     list.push({
       core: { ...core, programs: core.programs.filter(p => p.programs_id) },
-      services: withShade(services.value.filter(service => service.core_service === core.id)),
+      services: services.value.filter(service => service.core_service === core.id),
     })
   }
   // A service with no core service (or an unpublished one) still shows, after the five.
   const loose = services.value.filter(service => !service.core_service || !coreIds.has(service.core_service))
-  if (loose.length) list.push({ core: null, services: withShade(loose) })
+  if (loose.length) list.push({ core: null, services: loose })
   return list
 })
 
@@ -117,171 +115,173 @@ const published = (news: { date_published?: string | null, date_updated?: string
       :aria-labelledby="group.core ? 'core-' + group.core.url : undefined"
       class="w-full core-section"
     >
-      <div v-if="group.core" class="w-full flex flex-col md:flex-row md:items-start px-4 py-10 md:px-8 md:py-16 core-section__header">
-        <div class="md:w-1/2 md:pr-8">
-          <p class="uppercase text-xs green bold tracking-widest mb-2">Core service</p>
-          <h2 :id="'core-' + group.core.url" class="uppercase navy thin-font core-section__title">{{ group.core.title }}</h2>
-          <p v-if="group.core.summary" class="navy mt-4 core-section__summary">{{ group.core.summary }}</p>
-          <p v-if="group.core.need" class="navy mt-3 italic core-section__need">“{{ group.core.need }}”</p>
+      <header v-if="group.core" class="w-full core-section__header">
+        <div class="core-section__inner md:grid md:gap-12">
+          <div>
+            <p class="core-section__eyebrow">Core service</p>
+            <h2 :id="'core-' + group.core.url" class="uppercase thin-font core-section__title">{{ group.core.title }}</h2>
+            <p v-if="group.core.summary" class="mt-4 core-section__summary">{{ group.core.summary }}</p>
+            <p v-if="group.core.need" class="mt-3 core-section__need">“{{ group.core.need }}”</p>
+          </div>
+          <div class="mt-8 md:mt-0">
+            <template v-if="group.services.length">
+              <h3 class="core-section__eyebrow">Services</h3>
+              <ul class="mb-6 core-section__list">
+                <li v-for="service in group.services" :key="service.id">
+                  <a :href="'#' + service.anchor" @click.prevent="scrollToSection('#' + service.anchor)">
+                    {{ service.title }}
+                  </a>
+                </li>
+              </ul>
+            </template>
+            <template v-if="group.core.programs.length">
+              <h3 class="core-section__eyebrow">Programs</h3>
+              <ul class="core-section__list">
+                <li v-for="program in group.core.programs" :key="program.programs_id!.id">
+                  <NuxtLink :to="'/economic-development-programs/' + program.programs_id!.url">
+                    {{ program.programs_id!.title }}
+                  </NuxtLink>
+                </li>
+              </ul>
+            </template>
+          </div>
         </div>
-        <div class="md:w-1/2 mt-6 md:mt-0">
-          <template v-if="group.services.length">
-            <h3 class="uppercase text-xs green bold tracking-widest mb-2">Services</h3>
-            <ul class="mb-5 core-section__list">
-              <li v-for="service in group.services" :key="service.id">
-                <a :href="'#' + service.anchor" class="navy" @click.prevent="scrollToSection('#' + service.anchor)">
-                  {{ service.title }}
-                </a>
-              </li>
-            </ul>
-          </template>
-          <template v-if="group.core.programs.length">
-            <h3 class="uppercase text-xs green bold tracking-widest mb-2">Programs</h3>
-            <ul class="core-section__list">
-              <li v-for="program in group.core.programs" :key="program.programs_id!.id">
-                <NuxtLink :to="'/economic-development-programs/' + program.programs_id!.url" class="navy">
-                  {{ program.programs_id!.title }}
-                </NuxtLink>
-              </li>
-            </ul>
-          </template>
+      </header>
+      <header v-else class="w-full core-section__header">
+        <div class="core-section__inner">
+          <h2 class="uppercase thin-font core-section__title">More services</h2>
         </div>
-      </div>
-      <div v-else class="w-full px-4 py-10 md:px-8 core-section__header">
-        <h2 class="uppercase navy thin-font core-section__title">More services</h2>
-      </div>
-      <div
+      </header>
+      <article
         v-for="service in group.services"
         :id="service.anchor"
         :key="service.id"
-        :class="{ dark: service.dark }"
-        class="w-full flex items-start justify-start flex-col relative py-12 md:py-0 services-section"
+        class="w-full services-section"
       >
-        <h3 class="uppercase green thin-font md:sticky services-section__title">{{ service.title }}</h3>
-
-        <div v-if="service.purpose" class="w-full md:w-1/2 services-section__content">
-          <h3 class="w-full uppercase green text-left bold">Purpose</h3>
-          <div v-html="service.purpose" />
-        </div>
-        <div v-if="service.how_we_help" class="w-full md:w-1/2 services-section__content">
-          <h3 class="w-full uppercase green text-left bold">How we help</h3>
-          <div v-html="service.how_we_help" />
-          <!-- The live page's relative link resolved to /economic-development-services/how-to-apply, which does not exist. -->
-          <St8LinkArrow
-            v-if="service.title.includes('Funding')"
-            to="/how-to-apply"
-            class="green bold tracking-widest uppercase button-link"
-          >
-            How to Apply</St8LinkArrow>
-        </div>
-        <div v-if="service.who_it_is_for" class="w-full md:w-1/2 services-section__content">
-          <h3 class="w-full uppercase green text-left bold">Who is this for?</h3>
-          <div v-html="service.who_it_is_for" />
-        </div>
-        <div
-          v-if="service.example_programs.length > 0 || service.news.length > 0"
-          class="w-full md:w-1/2 services-section__content"
-        >
-          <h3 class="w-full uppercase green text-left bold">Recent Investment</h3>
-          <div class="w-full flex flex-col items-center justify-start mt-4">
-            <NuxtLink
-              v-for="program in service.example_programs"
-              :key="program.programs_id.id"
-              :to="'/economic-development-programs/' + program.programs_id.url"
-              class="flex flex-row items-center justify-start mb-6 shadow-lg services-section__program"
-            >
-              <div
-                v-if="program.programs_id.images.length > 0"
-                class="services-section__program-image"
-                :style="{ backgroundImage: `url(${asset(program.programs_id.images[0]!.directus_files_id.id)})` }"
-              />
-              <div class="flex flex-col services-section__program-content">
-                <h4 class="uppercase mb-2">{{ program.programs_id.title }}</h4>
-                <div class="w-full flex flex-row items-start justify-start leading-4 services-section__program-tags">
-                  <h5 v-if="program.programs_id.initiatives.length > 0" class="uppercase navy bold">
-                    {{ program.programs_id.initiatives.length }}
-                    <span class="green">Initiative<span v-if="program.programs_id.initiatives.length > 1">s</span> </span>
-                  </h5>
-                  <span v-if="program.programs_id.counties.length > 0" class="ml-1 mr-1">/</span>
-                  <h5 v-if="program.programs_id.counties.length > 0" class="uppercase navy bold">
-                    {{ program.programs_id.counties.length }}
-                    <span class="green">Count<span v-if="program.programs_id.counties.length > 1">ies</span><span v-else>y</span> </span>
-                  </h5>
-                  <span
-                    v-if="program.programs_id.counties.length > 0 && program.programs_id.partners.length > 0"
-                    class="ml-1 mr-1"
-                  >/</span>
-                  <h5 v-if="program.programs_id.partners.length > 0" class="uppercase navy bold">
-                    {{ program.programs_id.partners.length }}
-                    <span class="green">Partner<span v-if="program.programs_id.partners.length > 1">s</span> </span>
-                  </h5>
-                </div>
-              </div>
-              <div class="items-center justify-center services-section__program-link">
-                <St8LinkArrow />
-              </div>
-            </NuxtLink>
-            <NuxtLink
-              v-for="article in service.news"
-              :key="article.id"
-              :to="'/regional-news/' + article.news_id!.url"
-              class="flex flex-row items-center justify-start mb-6 shadow-lg services-section__program"
-            >
-              <div
-                v-if="article.news_id!.cover_image"
-                class="services-section__program-image"
-                :style="{ backgroundImage: `url(${asset(article.news_id!.cover_image.id)})` }"
-              />
-              <div class="flex flex-col services-section__program-content">
-                <h4 class="uppercase mb-2">{{ article.news_id!.title }}</h4>
-                <div class="w-full flex flex-row items-start justify-start leading-4 services-section__program-tags">
-                  <h5 class="uppercase navy bold">
-                    <span class="green">Published </span>
-                    {{ published(article.news_id!) }}
-                  </h5>
-                </div>
-              </div>
-              <div class="items-center justify-center services-section__program-link">
-                <St8LinkArrow />
-              </div>
-            </NuxtLink>
+        <div class="services-section__inner md:grid md:gap-12">
+          <div class="services-section__aside">
+            <p v-if="group.core" class="services-section__eyebrow">{{ group.core.title }}</p>
+            <h3 class="uppercase thin-font services-section__title">{{ service.title }}</h3>
           </div>
-        </div>
-        <div v-if="service.resources.length > 0" class="w-full md:w-1/2 services-section__content">
-          <h3 class="w-full uppercase green text-left bold">Resources</h3>
-          <div class="w-full flex flex-col items-center justify-start mt-4">
+
+          <div class="services-section__body">
+            <div v-if="service.purpose" class="services-section__content">
+              <h4 class="services-section__label">Purpose</h4>
+              <div class="services-section__prose" v-html="service.purpose" />
+            </div>
+            <div v-if="service.how_we_help" class="services-section__content">
+              <h4 class="services-section__label">How we help</h4>
+              <div class="services-section__prose" v-html="service.how_we_help" />
+              <!-- The live page's relative link resolved to /economic-development-services/how-to-apply, which does not exist. -->
+              <St8LinkArrow
+                v-if="service.title.includes('Funding')"
+                to="/how-to-apply"
+                class="green bold tracking-widest uppercase button-link"
+              >
+                How to Apply</St8LinkArrow>
+            </div>
+            <div v-if="service.who_it_is_for" class="services-section__content">
+              <h4 class="services-section__label">Who is this for?</h4>
+              <div class="services-section__prose" v-html="service.who_it_is_for" />
+            </div>
             <div
-              v-for="resource in service.resources"
-              :key="resource.resources_id!.id"
-              class="flex items-center justify-center flex-col mb-10 p-4 md:p-6 shadow-lg services-section__resource-card"
+              v-if="service.example_programs.length > 0 || service.news.length > 0"
+              class="services-section__content"
             >
-              <h5 class="uppercase w-full mb-4 pb-4 navy services-section__resource-card-title">
-                {{ resource.resources_id!.title }}
-              </h5>
-              <p v-if="resource.resources_id!.description" class="navy services-section__resource-card-description">
-                {{ resource.resources_id!.description }}
-              </p>
-              <St8LinkArrow
-                v-if="resource.resources_id!.type === 'Internal File / PDF' && resource.resources_id!.file"
-                :href="resource.resources_id!.require_info ? undefined : asset(resource.resources_id!.file.id)"
-                class="w-full uppercase text-xs green bold tracking-widest text-right services-section__resource-card-link"
-                :target="resource.resources_id!.require_info ? undefined : '_blank'"
-                :style="resource.resources_id!.require_info ? { cursor: 'pointer' } : undefined"
-                @click="askForFile($event, resource.resources_id!)"
-              >
-                View File</St8LinkArrow>
-              <St8LinkArrow
-                v-if="resource.resources_id!.type === 'External Link'"
-                :href="resource.resources_id!.link || undefined"
-                target="_blank"
-                rel="noreferrer"
-                class="w-full uppercase text-xs green bold tracking-widest text-right services-section__resource-card-link"
-              >
-                Go to Resource</St8LinkArrow>
+              <h4 class="services-section__label">Recent Investment</h4>
+              <div class="services-section__cards">
+                <NuxtLink
+                  v-for="program in service.example_programs"
+                  :key="program.programs_id.id"
+                  :to="'/economic-development-programs/' + program.programs_id.url"
+                  class="services-section__program"
+                >
+                  <div
+                    v-if="program.programs_id.images.length > 0"
+                    class="services-section__program-image"
+                    :style="{ backgroundImage: `url(${asset(program.programs_id.images[0]!.directus_files_id.id)})` }"
+                  />
+                  <div class="services-section__program-content">
+                    <h5 class="services-section__program-title">{{ program.programs_id.title }}</h5>
+                    <p class="services-section__program-tags">
+                      <span v-if="program.programs_id.initiatives.length > 0">
+                        {{ program.programs_id.initiatives.length }}
+                        <span class="green">Initiative<span v-if="program.programs_id.initiatives.length > 1">s</span></span>
+                      </span>
+                      <span v-if="program.programs_id.counties.length > 0">
+                        {{ program.programs_id.counties.length }}
+                        <span class="green">Count<span v-if="program.programs_id.counties.length > 1">ies</span><span v-else>y</span></span>
+                      </span>
+                      <span v-if="program.programs_id.partners.length > 0">
+                        {{ program.programs_id.partners.length }}
+                        <span class="green">Partner<span v-if="program.programs_id.partners.length > 1">s</span></span>
+                      </span>
+                    </p>
+                  </div>
+                  <div class="services-section__program-link">
+                    <St8LinkArrow />
+                  </div>
+                </NuxtLink>
+                <NuxtLink
+                  v-for="article in service.news"
+                  :key="article.id"
+                  :to="'/regional-news/' + article.news_id!.url"
+                  class="services-section__program"
+                >
+                  <div
+                    v-if="article.news_id!.cover_image"
+                    class="services-section__program-image"
+                    :style="{ backgroundImage: `url(${asset(article.news_id!.cover_image.id)})` }"
+                  />
+                  <div class="services-section__program-content">
+                    <h5 class="services-section__program-title">{{ article.news_id!.title }}</h5>
+                    <p class="services-section__program-tags">
+                      <span><span class="green">Published</span> {{ published(article.news_id!) }}</span>
+                    </p>
+                  </div>
+                  <div class="services-section__program-link">
+                    <St8LinkArrow />
+                  </div>
+                </NuxtLink>
+              </div>
+            </div>
+            <div v-if="service.resources.length > 0" class="services-section__content">
+              <h4 class="services-section__label">Resources</h4>
+              <div class="services-section__cards">
+                <div
+                  v-for="resource in service.resources"
+                  :key="resource.resources_id!.id"
+                  class="services-section__resource-card"
+                >
+                  <h5 class="services-section__resource-card-title">
+                    {{ resource.resources_id!.title }}
+                  </h5>
+                  <p v-if="resource.resources_id!.description" class="services-section__resource-card-description">
+                    {{ resource.resources_id!.description }}
+                  </p>
+                  <St8LinkArrow
+                    v-if="resource.resources_id!.type === 'Internal File / PDF' && resource.resources_id!.file"
+                    :href="resource.resources_id!.require_info ? undefined : asset(resource.resources_id!.file.id)"
+                    class="uppercase text-xs green bold tracking-widest services-section__resource-card-link"
+                    :target="resource.resources_id!.require_info ? undefined : '_blank'"
+                    :style="resource.resources_id!.require_info ? { cursor: 'pointer' } : undefined"
+                    @click="askForFile($event, resource.resources_id!)"
+                  >
+                    View File</St8LinkArrow>
+                  <St8LinkArrow
+                    v-if="resource.resources_id!.type === 'External Link'"
+                    :href="resource.resources_id!.link || undefined"
+                    target="_blank"
+                    rel="noreferrer"
+                    class="uppercase text-xs green bold tracking-widest services-section__resource-card-link"
+                  >
+                    Go to Resource</St8LinkArrow>
+                </div>
+              </div>
             </div>
           </div>
         </div>
-      </div>
+      </article>
     </section>
   </div>
 </template>
