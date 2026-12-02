@@ -101,7 +101,8 @@ export default defineNuxtConfig({
       // `properties` first: Tailwind's fallbacks for browsers without @property, which must stay below everything.
       style: [{ innerHTML: '@layer properties, theme, base, vendor, legacy, components, utilities;', tagPriority: 'critical' }],
     },
-    // Pages cross-fade, as on the Nuxt 2 site (`.page-*` in assets/css/transitions.css).
+    // Visitors who ask for reduced motion cross-fade (`.page-*` in assets/css/transitions.css). Other navigation
+    // slides like a native app's stack: plugins/page-slide.client.ts sets each route's transition.
     pageTransition: { name: 'page', mode: 'out-in' },
   },
 

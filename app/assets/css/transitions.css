@@ -10,6 +10,40 @@
   opacity: 0;
 }
 
+/* Native-app navigation (plugins/page-slide.client.ts picks the direction). Forward: the new page slides in from the */
+/* right over the old one, which drifts a third of the way left. Back: the reverse. The old page is pinned in place by */
+/* the plugin (position absolute), so the two overlap; each is opaque, and the one on top casts a shadow on the other. */
+#page-container {
+  position: relative;
+  /* The off-screen page must not widen the document. `clip` (not `hidden`) leaves sticky positioning working. */
+  overflow-x: clip;
+}
+.slide-enter-active,
+.slide-leave-active {
+  transition: transform 480ms cubic-bezier(0.32, 0.72, 0, 1);
+  background: var(--color-white);
+  will-change: transform;
+}
+/* The page on top: the new one going forward, the old one going back. */
+[data-page-nav='forward'] .slide-enter-active,
+[data-page-nav='back'] .slide-leave-active {
+  position: relative;
+  z-index: 2;
+  box-shadow: -12px 0 32px -8px color-mix(in srgb, var(--color-navy) 22%, transparent);
+}
+[data-page-nav='forward'] .slide-leave-active,
+[data-page-nav='back'] .slide-enter-active {
+  z-index: 1;
+}
+[data-page-nav='forward'] .slide-enter-from,
+[data-page-nav='back'] .slide-leave-to {
+  transform: translate3d(100%, 0, 0);
+}
+[data-page-nav='forward'] .slide-leave-to,
+[data-page-nav='back'] .slide-enter-from {
+  transform: translate3d(-30%, 0, 0);
+}
+
 .fade-enter-active,
 .fade-leave-active {
   transition-property: opacity;

@@ -94,3 +94,24 @@ export function activeNavGroup(path: string): NavGroup['key'] | null {
   }
   return best?.key ?? null
 }
+
+/**
+ * Where a page sits in the navigation's order: 0 for the home page, then each link in turn (Initiatives, Programs,
+ * Services, Partnerships, …, the phone menu's extras last). A page under a link takes its rank, by the longest matching
+ * path as in activeNavGroup. Null for a page the navigation does not list (search, the catch-all). Page transitions
+ * slide forward to a higher rank and back to a lower one (plugins/page-slide.client.ts); the phone toolbar keeps the
+ * same order.
+ */
+export function navRank(path: string): number | null {
+  const clean = (p: string) => p.split('#')[0]!.replace(/\/+$/, '') || '/'
+  const here = clean(path)
+  if (here === '/') return 0
+  let best: { rank: number, length: number } | null = null
+  for (const [i, link] of ALL_LINKS.entries()) {
+    const base = clean(link.to)
+    if ((here === base || here.startsWith(base + '/')) && base.length > (best?.length ?? 0)) {
+      best = { rank: i + 1, length: base.length }
+    }
+  }
+  return best?.rank ?? null
+}

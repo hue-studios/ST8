@@ -1,8 +1,9 @@
 <script setup lang="ts">
-// The phone and tablet toolbar (under 1024px): a floating frosted-glass pill at the bottom of the screen with five icon
-// buttons. Home, News and Initiatives are links; Search opens the search panel (it moved here from the phone header);
+// The phone and tablet toolbar (under 1024px): a floating frosted-glass pill at the bottom of the screen with six icon
+// buttons. Home, Initiatives, Programs and News are links, in the main navigation's order (pages slide forward and back
+// by that order: plugins/page-slide.client.ts); Search opens the search panel (it moved here from the phone header);
 // Menu opens the phone menu. A glass "puck" sits behind the current section's button and slides to the new one when
-// the route changes; on a page outside those three it fades out where it was.
+// the route changes; on a page outside those four it fades out where it was.
 const menuOpen = defineModel<boolean>('menuOpen', { default: false })
 const { open: searchOpen } = useSearchOpen()
 const route = useRoute()
@@ -14,11 +15,14 @@ interface Item {
   to?: string
   /** Paths under `to` also count as this section (not for Home, which matches only itself). */
   prefix?: boolean
+  /** Paths under `to` that belong to another menu group instead. */
+  except?: string[]
 }
 const ITEMS: Item[] = [
   { key: 'home', label: 'Home', icon: 'lucide:house', to: '/' },
-  { key: 'news', label: 'News', icon: 'lucide:newspaper', to: '/regional-news', prefix: true },
   { key: 'initiatives', label: 'Initiatives', icon: 'lucide:flag', to: '/economic-development-initiatives', prefix: true },
+  { key: 'programs', label: 'Programs', icon: 'lucide:layers', to: '/economic-development-programs', prefix: true, except: ['/economic-development-programs/housing'] },
+  { key: 'news', label: 'News', icon: 'lucide:newspaper', to: '/regional-news', prefix: true },
   { key: 'search', label: 'Search', icon: 'lucide:search' },
   { key: 'menu', label: 'Menu', icon: 'lucide:menu' },
 ]
@@ -26,7 +30,8 @@ const ITEMS: Item[] = [
 const activeIndex = computed(() => {
   const path = route.path.replace(/\/+$/, '') || '/'
   return ITEMS.findIndex(item =>
-    item.to && (path === item.to || (item.prefix && path.startsWith(item.to + '/'))))
+    item.to && (path === item.to || (item.prefix && path.startsWith(item.to + '/')))
+    && !item.except?.some(e => path === e || path.startsWith(e + '/')))
 })
 // Where the puck last was, so it fades out in place (rather than jumping) when the page is in none of the sections.
 const puckIndex = ref(Math.max(activeIndex.value, 0))
@@ -38,7 +43,7 @@ watch(activeIndex, (i) => {
 <template>
   <nav
     aria-label="Toolbar"
-    class="st8-toolbar fixed inset-x-0 z-40 mx-auto w-[calc(100%-32px)] max-w-[380px] rounded-full p-1.5 lg:hidden"
+    class="st8-toolbar fixed inset-x-0 z-40 mx-auto w-[calc(100%-32px)] max-w-[420px] rounded-full p-1.5 lg:hidden"
   >
     <span
       aria-hidden="true"
@@ -46,7 +51,7 @@ watch(activeIndex, (i) => {
       :class="{ 'opacity-0': activeIndex < 0 }"
       :style="{ transform: `translateX(${puckIndex * 100}%)` }"
     />
-    <ul class="relative grid grid-cols-5">
+    <ul class="relative grid grid-cols-6">
       <li v-for="(item, i) in ITEMS" :key="item.key">
         <NuxtLink
           v-if="item.to"
@@ -109,10 +114,10 @@ watch(activeIndex, (i) => {
     }
   }
 
-  /* The puck: one fifth of the pill wide, moved a whole button-width at a time. The easing overshoots a little and
+  /* The puck: one sixth of the pill wide (six buttons), moved a whole button-width at a time. The easing overshoots a little and
      settles, which is the "liquid" in it. */
   .st8-toolbar__puck {
-    width: calc((100% - 12px) / 5);
+    width: calc((100% - 12px) / 6);
     /* A brand tint over bright glass, so it shows over a white page; the icon on it stays navy for contrast. */
     background:
       linear-gradient(180deg, rgb(255 255 255 / 0.7), rgb(255 255 255 / 0.25)),
