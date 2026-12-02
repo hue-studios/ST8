@@ -2,7 +2,6 @@
   position: fixed;
   top: 0px;
   left: 0px;
-  z-index: 100;
   transform: translate3d(0, 0, 0);
   /* On a phone only the height and the shadow animate. The home page's phone bar is hidden (opacity 0) over the hero */
   /* and appears once `.scrolled`; fading that in let the page show through behind the logo and search icon for the */
@@ -22,8 +21,10 @@
   /* from off-screen over the home hero cannot widen the page. (overflow-x: clip alone clipped the panels in Chrome.) */
   overflow: visible;
   height: 70px;
-  /* Above the page's own positioned content (the home mission link is z-index 20), so the bar stays on top on phones too. */
-  z-index: 60;
+  /* Above the page's own positioned content (the home mission link is z-index 20) and the phone toolbar (40), so the bar */
+  /* stays on top on phones too, but below the dialogs and sheets (50 and up): the search panel and its dimmed backdrop */
+  /* cover the bar rather than sit under it. */
+  z-index: 45;
 
   /* Frosted rather than solid, so the page reads through it as it scrolls under. */
   background: color-mix(in srgb, var(--color-white) 72%, transparent);
@@ -40,7 +41,6 @@
 
   @media (min-width: 1024px) {
     height: 100px;
-    z-index: 60;
   }
 
   .logo {
