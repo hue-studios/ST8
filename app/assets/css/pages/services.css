@@ -42,6 +42,14 @@
     }
     .services-intro__core {
       background: var(--color-white);
+      .services-intro__core-number {
+        font-family: var(--font-bold);
+        font-size: 12px;
+        letter-spacing: 0.25em;
+        color: var(--color-navy);
+        opacity: 0.5;
+        margin-bottom: 6px;
+      }
       border-top: 3px solid var(--color-brand);
       transition: transform 0.2s var(--ease-curve);
       &:hover,
@@ -59,9 +67,19 @@
       }
     }
   }
-  /* Each core service opens with a navy band, the one strong break down the page; its services follow on white. */
-  .core-section__inner,
-  .services-section__inner {
+  /* One core service, one section, on one white surface: the left column says which service this is and stays pinned
+     while its details scroll on the right. Only the five sections are divided, by a rule and space; the number ties
+     each back to its tile at the top. */
+  .core-section {
+    background: var(--color-white);
+    color: var(--color-navy);
+    padding: 56px 0;
+    border-top: 1px solid color-mix(in srgb, var(--color-navy) 15%, transparent);
+    @media (min-width: 768px) {
+      padding: 96px 0;
+    }
+  }
+  .core-section__inner {
     max-width: 1200px;
     margin: 0 auto;
     padding: 0 16px;
@@ -70,95 +88,102 @@
       padding: 0 32px;
     }
   }
-  .core-section__header {
-    background: var(--color-navy);
-    color: var(--color-white);
-    padding: 56px 0;
+  .core-section__aside {
+    margin-bottom: 40px;
     @media (min-width: 768px) {
-      padding: 80px 0;
+      margin-bottom: 0;
     }
-    .core-section__eyebrow {
-      font-family: var(--font-bold);
-      font-size: 12px;
-      letter-spacing: 0.25em;
-      text-transform: uppercase;
-      color: var(--color-brand);
-      margin-bottom: 12px;
+    /* Pinned only where the column fits the screen, so nothing in it is ever out of reach. */
+    @media (min-width: 768px) and (min-height: 760px) {
+      position: sticky;
+      top: calc(var(--st8-header) + 32px);
+      align-self: start;
     }
-    .core-section__title {
-      font-size: 40px;
-      line-height: 1;
-      letter-spacing: 0.1em;
-      @media (min-width: 768px) {
-        font-size: 60px;
-      }
+  }
+  .core-section__number {
+    font-family: var(--font-bold);
+    font-size: 14px;
+    letter-spacing: 0.25em;
+    color: var(--color-brand);
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+    border-bottom: 2px solid var(--color-navy);
+    width: 48px;
+  }
+  .core-section__title {
+    font-size: 44px;
+    line-height: 1;
+    letter-spacing: 0.08em;
+    color: var(--color-navy);
+    @media (min-width: 1024px) {
+      font-size: 56px;
     }
-    .core-section__summary {
+  }
+  .core-section__need {
+    font-family: var(--font-light);
+    font-style: italic;
+    font-size: 18px;
+    line-height: 1.5;
+    margin-top: 16px;
+    color: color-mix(in srgb, var(--color-navy) 80%, transparent);
+  }
+  .core-section__summary {
+    font-family: var(--font-light);
+    font-size: 16px;
+    line-height: 1.6;
+    margin-top: 12px;
+    max-width: 30rem;
+    color: color-mix(in srgb, var(--color-navy) 80%, transparent);
+  }
+  .core-section__meta {
+    margin-top: 28px;
+  }
+  .core-section__eyebrow {
+    font-family: var(--font-bold);
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--color-brand);
+    margin-bottom: 6px;
+  }
+  .core-section__service {
+    font-family: var(--font-bold);
+    font-size: 15px;
+    color: var(--color-navy);
+  }
+  .core-section__list li {
+    border-bottom: 1px solid color-mix(in srgb, var(--color-navy) 10%, transparent);
+    &:last-child {
+      border-bottom: 0;
+    }
+    a {
+      display: block;
+      padding: 8px 0;
       font-family: var(--font-light);
-      font-size: 18px;
-      line-height: 1.6;
-      max-width: 34rem;
-    }
-    .core-section__need {
-      font-family: var(--font-light);
-      font-style: italic;
-      font-size: 16px;
-      color: color-mix(in srgb, var(--color-white) 75%, transparent);
-    }
-    .core-section__list li {
-      border-bottom: 1px solid color-mix(in srgb, var(--color-white) 15%, transparent);
-      a {
-        display: block;
-        padding: 10px 0;
-        font-family: var(--font-light);
-        font-size: 15px;
-        color: var(--color-white);
-        &:hover,
-        &:focus-visible {
-          color: var(--color-brand);
-        }
+      font-size: 14px;
+      line-height: 1.4;
+      color: var(--color-navy);
+      &:hover,
+      &:focus-visible {
+        color: var(--color-brand);
       }
     }
   }
 
-  /* One service: its name pinned on the left while its details scroll on the right, closed off by a rule. */
+  /* A service's details, in the right column. A second service in the same core starts under its own title. */
   .services-section {
-    background: var(--color-white);
     color: var(--color-navy);
-    padding: 56px 0;
-    @media (min-width: 768px) {
-      padding: 96px 0;
-    }
     & + .services-section {
+      margin-top: 72px;
+      padding-top: 48px;
       border-top: 1px solid color-mix(in srgb, var(--color-navy) 12%, transparent);
     }
-    .services-section__aside {
-      margin-bottom: 32px;
-      @media (min-width: 768px) {
-        position: sticky;
-        top: calc(var(--st8-header) + 32px);
-        align-self: start;
-        margin-bottom: 0;
-      }
-    }
-    .services-section__eyebrow {
-      font-family: var(--font-bold);
-      font-size: 12px;
-      letter-spacing: 0.25em;
-      text-transform: uppercase;
-      color: var(--color-brand);
-      margin-bottom: 12px;
-    }
     .services-section__title {
-      font-size: 34px;
-      line-height: 1.05;
+      font-size: 32px;
+      line-height: 1.1;
       letter-spacing: 0.05em;
       color: var(--color-navy);
-      padding-bottom: 20px;
-      border-bottom: 2px solid var(--color-brand);
-      @media (min-width: 1024px) {
-        font-size: 44px;
-      }
+      margin-bottom: 32px;
     }
     .services-section__content {
       & + .services-section__content {

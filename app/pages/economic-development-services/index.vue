@@ -96,75 +96,73 @@ const published = (news: { date_published?: string | null, date_updated?: string
       </p>
       <nav aria-label="Core services" class="w-full grid gap-3 px-4 md:px-8 services-intro__cores">
         <a
-          v-for="group in groups.filter(g => g.core)"
+          v-for="(group, index) in groups.filter(g => g.core)"
           :key="group.core!.id"
           :href="'#' + group.core!.url"
           class="flex flex-col p-4 shadow-lg services-intro__core"
           @click.prevent="scrollToSection('#' + group.core!.url)"
         >
+          <span class="services-intro__core-number">{{ String(index + 1).padStart(2, '0') }}</span>
           <span class="uppercase green bold services-intro__core-title">{{ group.core!.title }}</span>
           <span v-if="group.core!.need" class="navy mt-2 services-intro__core-need">“{{ group.core!.need }}”</span>
         </a>
       </nav>
     </div>
 
+    <!-- One section per core service: who it is for and where it leads pinned on the left, the details on the right.
+         Each core has one service today; a second would stack in the same column under its own title. -->
     <section
-      v-for="group in groups"
+      v-for="(group, index) in groups"
       :id="group.core?.url"
       :key="group.core?.id ?? 'more'"
-      :aria-labelledby="group.core ? 'core-' + group.core.url : undefined"
+      :aria-labelledby="'core-' + (group.core?.url ?? 'more')"
       class="w-full core-section"
     >
-      <header v-if="group.core" class="w-full core-section__header">
-        <div class="core-section__inner md:grid md:gap-12">
-          <div>
-            <p class="core-section__eyebrow">Core service</p>
-            <h2 :id="'core-' + group.core.url" class="uppercase thin-font core-section__title">{{ group.core.title }}</h2>
-            <p v-if="group.core.summary" class="mt-4 core-section__summary">{{ group.core.summary }}</p>
-            <p v-if="group.core.need" class="mt-3 core-section__need">“{{ group.core.need }}”</p>
-          </div>
-          <div class="mt-8 md:mt-0">
-            <template v-if="group.services.length">
-              <h3 class="core-section__eyebrow">Services</h3>
-              <ul class="mb-6 core-section__list">
-                <li v-for="service in group.services" :key="service.id">
-                  <a :href="'#' + service.anchor" @click.prevent="scrollToSection('#' + service.anchor)">
-                    {{ service.title }}
-                  </a>
-                </li>
-              </ul>
-            </template>
-            <template v-if="group.core.programs.length">
-              <h3 class="core-section__eyebrow">Programs</h3>
-              <ul class="core-section__list">
-                <li v-for="program in group.core.programs" :key="program.programs_id!.id">
-                  <NuxtLink :to="'/economic-development-programs/' + program.programs_id!.url">
-                    {{ program.programs_id!.title }}
-                  </NuxtLink>
-                </li>
-              </ul>
-            </template>
-          </div>
-        </div>
-      </header>
-      <header v-else class="w-full core-section__header">
-        <div class="core-section__inner">
-          <h2 class="uppercase thin-font core-section__title">More services</h2>
-        </div>
-      </header>
-      <article
-        v-for="service in group.services"
-        :id="service.anchor"
-        :key="service.id"
-        class="w-full services-section"
+      <div
+        :id="group.services.length === 1 ? group.services[0]!.anchor : undefined"
+        class="core-section__inner md:grid md:gap-16"
       >
-        <div class="services-section__inner md:grid md:gap-12">
-          <div class="services-section__aside">
-            <p v-if="group.core" class="services-section__eyebrow">{{ group.core.title }}</p>
-            <h3 class="uppercase thin-font services-section__title">{{ service.title }}</h3>
-          </div>
+        <div class="core-section__aside">
+          <p v-if="group.core" class="core-section__number">{{ String(index + 1).padStart(2, '0') }}</p>
+          <h2 :id="'core-' + (group.core?.url ?? 'more')" class="uppercase thin-font core-section__title">
+            {{ group.core?.title ?? 'More services' }}
+          </h2>
+          <p v-if="group.core?.need" class="core-section__need">“{{ group.core.need }}”</p>
+          <p v-if="group.core?.summary" class="core-section__summary">{{ group.core.summary }}</p>
 
-          <div class="services-section__body">
+          <div v-if="group.core && group.services.length" class="core-section__meta">
+            <h3 class="core-section__eyebrow">Service</h3>
+            <p v-if="group.services.length === 1" class="core-section__service">{{ group.services[0]!.title }}</p>
+            <ul v-else class="core-section__list">
+              <li v-for="service in group.services" :key="service.id">
+                <a :href="'#' + service.anchor" @click.prevent="scrollToSection('#' + service.anchor)">
+                  {{ service.title }}
+                </a>
+              </li>
+            </ul>
+          </div>
+          <div v-if="group.core?.programs.length" class="core-section__meta">
+            <h3 class="core-section__eyebrow">Programs</h3>
+            <ul class="core-section__list">
+              <li v-for="program in group.core.programs" :key="program.programs_id!.id">
+                <NuxtLink :to="'/economic-development-programs/' + program.programs_id!.url">
+                  {{ program.programs_id!.title }}
+                </NuxtLink>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="core-section__body">
+          <article
+            v-for="service in group.services"
+            :id="group.services.length > 1 ? service.anchor : undefined"
+            :key="service.id"
+            class="services-section"
+          >
+            <h3 v-if="group.services.length > 1 || !group.core" class="uppercase thin-font services-section__title">
+              {{ service.title }}
+            </h3>
             <div v-if="service.purpose" class="services-section__content">
               <h4 class="services-section__label">Purpose</h4>
               <div class="services-section__prose" v-html="service.purpose" />
@@ -279,9 +277,9 @@ const published = (news: { date_published?: string | null, date_updated?: string
                 </div>
               </div>
             </div>
-          </div>
+          </article>
         </div>
-      </article>
+      </div>
     </section>
   </div>
 </template>
