@@ -39,13 +39,9 @@ useScrollLine({ paths: ['straight-line', 'initiatives-line'] })
       <h2
         id="initiatives__page-title"
         class="w-full sm:w-5/6 md:w-full uppercase navy text-center tracking-widest relative thin-font max-md:mb-4"
-        @click="scrollToSection('#initiatives__story')"
       >
         Initiatives
-        <span class="tracking-wider">
-          Learn what initiatives are and how they are created
-          <St8LinkArrow class="ml-2" />
-        </span>
+        <span class="tracking-wider">Learn what initiatives are and how they are created</span>
       </h2>
       <div
         v-for="initiative in initiatives"

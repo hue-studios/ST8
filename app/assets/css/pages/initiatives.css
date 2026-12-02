@@ -32,7 +32,7 @@
       margin-top: -50px;
       margin-bottom: -100px;
     }
-    /* The caption only: a bare `span` also caught the link arrow inside it and squashed it to a 10px pill. */
+    /* The caption under the title. */
     > span {
       height: 10px;
       font-size: 9px;
@@ -42,12 +42,6 @@
       @media (min-width: 640px) {
         font-size: 12px;
         margin-top: -15px;
-      }
-      svg {
-        margin-left: -10px;
-        margin-top: -2px;
-        @media (min-width: 1024px) {
-        }
       }
     }
   }
