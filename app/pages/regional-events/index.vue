@@ -7,7 +7,7 @@ import type { CalendarEvent, EventListItem } from '#shared/types/st8'
 
 const directus = useDirectus()
 
-// Featured events: everything from a year back, as before.
+// Events from a year back: the calendar marks all of them, the Featured Events slider only the upcoming ones.
 const oneYearAgo = formatDate(subYears(nowInNewYork(), 1), 'yyyy-MM-dd')
 const { data, error } = await useAsyncData('events-index', () =>
   directus.request(readItems('events', {
@@ -19,7 +19,10 @@ const { data, error } = await useAsyncData('events-index', () =>
 if (error.value || !data.value) {
   throw createError({ statusCode: 503, statusMessage: 'Events could not be loaded', fatal: true })
 }
-const featuredEvents = computed(() => data.value!)
+const allEvents = computed(() => data.value!)
+// An event stays featured through its own day (New York time), so one nobody unfeatures drops off by itself.
+const today = formatDate(nowInNewYork(), 'yyyy-MM-dd')
+const featuredEvents = computed(() => allEvents.value.filter(event => event.date.slice(0, 10) >= today))
 
 // The organizational calendar (Google Calendar, through the server route). It fills in after the page; a failure
 // leaves the featured events and an empty calendar.
@@ -61,7 +64,7 @@ const attributes = computed(() => {
         location: event.location ?? '',
       } satisfies DayEvent,
     }))
-  const featured = featuredEvents.value.map(event => ({
+  const featured = allEvents.value.map(event => ({
     key: `featured-event.${event.id}`,
     // A date-only value is local midnight here, so it lands on its own day in any time zone.
     dates: parseISO(event.date.slice(0, 10)),
@@ -105,6 +108,7 @@ useShareMeta({
           <h3 id="title" class="uppercase navy w-full text-center mt-3">Featured Events</h3>
 
           <Swiper
+            v-if="featuredEvents.length"
             :modules="[Pagination]"
             :slides-per-view="1"
             centered-slides
@@ -116,6 +120,9 @@ useShareMeta({
               <EventsEventCard :event="item" class="mx-4" />
             </SwiperSlide>
           </Swiper>
+          <p v-else class="navy uppercase text-xs text-center px-8 py-6">
+            There are no upcoming featured events. Check the calendar for what's scheduled.
+          </p>
         </div>
         <Transition
           enter-active-class="uk-animation-slide-left uk-animation-fast"
