@@ -93,16 +93,24 @@
     @media (min-width: 768px) {
       margin-bottom: 0;
     }
-    /* Pinned only where the column fits the screen, so nothing in it is ever out of reach. */
-    @media (min-width: 768px) and (min-height: 760px) {
+    /* Pinned on large screens while its details scroll. The tallest column (about 600px) fits under the compact bar
+       on a laptop window, and one that runs past the bottom comes into view as its section ends. */
+    @media (min-width: 1024px) {
       position: sticky;
-      top: calc(var(--st8-header) + 32px);
+      top: calc(var(--st8-header) + 24px);
       align-self: start;
+    }
+  }
+  /* The details start level with the section's title rather than its number: the number's own height, line and gap. */
+  .core-section__body {
+    @media (min-width: 768px) {
+      padding-top: calc(21px + 12px + 2px + 16px);
     }
   }
   .core-section__number {
     font-family: var(--font-bold);
     font-size: 14px;
+    line-height: 21px;
     letter-spacing: 0.25em;
     color: var(--color-brand);
     padding-bottom: 12px;
