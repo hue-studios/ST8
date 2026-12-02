@@ -522,3 +522,18 @@ Sessions 1 and 2 answer both things Beth raised and can go to her as one preview
     settles at the 60% eye line.
   - **Phone (375, 60fps driven by a 16ms timer; the hidden pane throttled real frames to 3 a second):** a 1px/ms scroll
     tracks the eye line exactly; a 2.5px/ms scroll trails about 140px and catches up within 0.5s.
+- **Search panel over the header on phones (`1063b27`, Claude Opus 5.5): pass.** At 375 on `/regional-news` the
+  toolbar's Search opens the panel over the header, which dims with the rest of the page behind the backdrop.
+- **Native-app page transitions and the six-button toolbar (`8ec66ad`, Claude Opus 5.5): pass.** Checked at 375 in
+  `nuxt dev`, with the slide slowed to 6s to inspect it mid-way.
+  - **Forward** (news list → article): the article slides in from the right over the list, which stays at its scroll
+    spot and drifts left.
+  - **Back** (browser back): the article slides off to the right; the list returns at the spot it was left (300px), not
+    the top, with no jump at the end. Vue Router 5 keeps saved scroll positions to itself, so the plugin records its own
+    per history entry.
+  - **Toolbar order**: News, Initiatives, Programs, Home, News, Programs slid forward, back, forward, back, forward,
+    back; into a program forward, Programs back up to the list.
+  - **Not checked:** a real iPhone's edge-swipe back (Safari animates its own swipe, so the slide may play after it).
+- **Initiatives hero scroll button removed (`f93adcd`, Claude Opus 5.5).**
+- **Logo name shimmer and profile hero shadow (`3edfdd9`, Claude Opus 5.5): pass.** Sampled over a full 8s cycle: on
+  the home hero the dip crosses the name in about 3s and the logo stays navy; on the regional profile it stays white.
